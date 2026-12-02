@@ -1,0 +1,48 @@
+# Credits Websites & Brand Kit (`xcr-web`)
+
+Official static websites, shared design system tokens, brand kit, and research reports for **Credits (`XCR`)**:
+
+| Domain | Folder | Cloudflare Worker | Purpose |
+| :--- | :--- | :--- | :--- |
+| **`xcr-credits.com`** | `web/com/` | `xcr-credits-com` | Product site, downloads, safety guides, and help center |
+| **`xcr-credits.org`** | `web/org/` | `xcr-credits-org` | Project overview, whitepaper, protocol specs, governance, and brand kit |
+| **`xcr-credits.dev`** | `web/dev/` | `xcr-credits-dev` | Developer guides and source-generated CLI, RPC, HTTP, and `xcr-sdk` references |
+| **`xcr-credits.net`** | `web/net/` | `xcr-credits-net` | Live network status, explorer, validator map, and release directory |
+
+Shared stylesheets, fonts, theme toggle, and icons live in `web/shared/` and are assembled into each site's `/shared/` directory by `scripts/build-sites.sh`.
+
+## Related Repositories
+
+- **[`xcr-org/xcr-credits`](https://github.com/xcr-org/xcr-credits)** — Zero-dependency core protocol, node (`xcr-node`), CLI (`xcr-cli`), SDK (`xcr-sdk`), and protocol specifications (`docs/`).
+- **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway)** — Merchant HTTP/JSON-RPC gateway, live web wallet, and the `explorer-data` network snapshot feed consumed by `xcr-credits.net`.
+- **[`xcr-org/xcr-apps`](https://github.com/xcr-org/xcr-apps)** — Credits Desktop (`xcr-desktop`), Credits Mobile (`xcr-mobile`), and shared `egui` design system (`xcr-ui`).
+
+## Building & Previewing Locally
+
+Assemble and link-check all four static sites:
+
+```bash
+bash scripts/build-sites.sh
+```
+
+Rebuild or verify the source-generated developer site (`web/dev/`) against sibling checkouts of `xcr-credits` and `xcr-gateway` (or custom paths via `XCR_CORE_DIR` and `XCR_GATEWAY_DIR`):
+
+```bash
+rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
+./target/dev-site build        # regenerate CLI, RPC, HTTP & SDK reference blocks
+./target/dev-site check        # verify zero drift and run HTML lints
+./target/dev-site serve 8000   # preview at http://127.0.0.1:8000/dev/
+```
+
+Rebuild the project & specification pages on `web/org/` from `xcr-credits/docs/`:
+
+```bash
+rustc --edition 2021 -O web/org/tools/build.rs -o target/org-build
+./target/org-build
+```
+
+See [`docs/WEBSITES.md`](docs/WEBSITES.md) and [`docs/DESIGN.md`](docs/DESIGN.md) for deployment details (Cloudflare Workers Builds via `web/wrangler/*.jsonc`) and visual guidelines.
+
+## License
+
+Licensed under **GNU AGPLv3-or-later** ([`LICENSE`](LICENSE)); brand assets are governed by [`TRADEMARK.md`](TRADEMARK.md).

@@ -1,37 +1,63 @@
-# Builds and checks the four Credits websites whenever they change on main, and can publish them
-# to Cloudflare Workers (static assets, web/wrangler/<tld>.jsonc). Normally Cloudflare publishes
-# them itself through its GitHub connection (Workers Builds); this publish step is the fallback.
+# Builds and checks the four Credits websites whenever they change on main, verifies that
+# xcr-credits.dev matches the live Rust sources in xcr-org/xcr-credits + xcr-org/xcr-gateway,
+# and can publish static assets to Cloudflare Workers (web/wrangler/<tld>.jsonc).
 #
 #   xcr-credits.com  web/com  Worker xcr-credits-com
 #   xcr-credits.org  web/org  Worker xcr-credits-org
 #   xcr-credits.dev  web/dev  Worker xcr-credits-dev
 #   xcr-credits.net  web/net  Worker xcr-credits-net
-#
-# scripts/build-sites.sh assembles each site (with web/shared copied in as /shared) and checks
-# every internal link first; a broken link fails the run before anything is published.
-#
-# Setup is in docs/WEBSITES.md, "Publishing". This workflow only publishes if the repository
-# secrets CLOUDFLARE_API_TOKEN (permission: Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID
-# exist; without them it builds and checks the sites and skips publishing.
 name: Websites
 
 on:
   push:
     branches: [main]
-    paths:
-      - "web/**"
-      - "scripts/build-sites.sh"
-      - ".github/workflows/sites.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: websites
+  group: websites-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  verify-dev-reference:
+    name: Verify xcr-credits.dev Reference Drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout xcr-web
+        uses: actions/checkout@v5
+        with:
+          path: xcr-web
+
+      - name: Checkout xcr-credits
+        uses: actions/checkout@v5
+        with:
+          repository: xcr-org/xcr-credits
+          path: xcr-credits
+
+      - name: Checkout xcr-gateway
+        uses: actions/checkout@v5
+        with:
+          repository: xcr-org/xcr-gateway
+          path: xcr-gateway
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check dev-site generated blocks & HTML lints
+        working-directory: xcr-web
+        env:
+          XCR_CORE_DIR: ../xcr-credits
+          XCR_GATEWAY_DIR: ../xcr-gateway
+        run: |
+          mkdir -p target
+          rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
+          ./target/dev-site check
+
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -49,7 +75,7 @@ jobs:
         run: bash scripts/build-sites.sh ${{ matrix.site }}
 
       - name: Publish to Cloudflare Workers
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -57,5 +83,5 @@ jobs:
           command: deploy --config web/wrangler/${{ matrix.site }}.jsonc
 
       - name: Note that publishing is not set up yet
-        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
-        run: echo "::notice::xcr-credits.${{ matrix.site }} was built and checked but not published; add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to publish it."
+        if: github.event_name != 'pull_request' && (env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '')
+        run: echo "::notice::xcr-credits.${{ matrix.site }} was built and checked but not published; add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets (or connect Cloudflare Workers Builds to xcr-org/xcr-web) to publish it."

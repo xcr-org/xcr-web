@@ -170,11 +170,32 @@ fn doc_route(repo_path: &str) -> Option<&'static str> {
 // Main
 // ---------------------------------------------------------------------------------------------
 
+fn core_root(root: &Path) -> PathBuf {
+    if let Ok(p) = std::env::var("XCR_CORE_DIR") {
+        if !p.is_empty() {
+            return PathBuf::from(p);
+        }
+    }
+    for cand in [".", "../xcr-credits", "../credit"] {
+        let p = root.join(cand);
+        if p.join("docs/WHITEPAPER.md").exists() {
+            return p;
+        }
+    }
+    root.join("../xcr-credits")
+}
+
 fn main() {
-    let args: Vec<String> = std::env::args().collect();
+    let mut args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("-C") {
+        let dir = args.get(2).cloned().expect("missing path after -C");
+        std::env::set_current_dir(&dir).expect("chdir to -C path");
+        args.drain(1..3);
+    }
     let root = PathBuf::from(".");
-    if !root.join("docs/WHITEPAPER.md").exists() || !root.join("web/org").exists() {
-        eprintln!("Run this from the repository root (the folder with docs/ and web/).");
+    let core = core_root(&root);
+    if !root.join("web/org").exists() {
+        eprintln!("Run this from the xcr-web repository root.");
         std::process::exit(2);
     }
     if args.get(1).map(String::as_str) == Some("serve") {
@@ -182,9 +203,13 @@ fn main() {
         serve(&root.join("web"), port);
         return;
     }
+    if !core.join("docs/WHITEPAPER.md").exists() {
+        eprintln!("Can't find xcr-credits docs/WHITEPAPER.md; set XCR_CORE_DIR or clone xcr-credits alongside xcr-web.");
+        std::process::exit(2);
+    }
     let icons = load_icons(&root.join("web/org/src/icons"));
     for page in PAGES {
-        let html = render_page(&root, page, &icons);
+        let html = render_page(&root, &core, page, &icons);
         let out = root.join("web/org").join(page.dir).join("index.html");
         fs::create_dir_all(out.parent().unwrap()).expect("create output folder");
         fs::write(&out, html).expect("write page");
@@ -252,14 +277,14 @@ fn root_rel(dir: &str) -> String {
 // Page shell
 // ---------------------------------------------------------------------------------------------
 
-fn render_page(root: &Path, page: &Page, icons: &HashMap<String, String>) -> String {
+fn render_page(root: &Path, core: &Path, page: &Page, icons: &HashMap<String, String>) -> String {
     let rr = root_rel(page.dir);
     let main = match &page.body {
         Body::Hand(file) => read(&root.join("web/org/src").join(file)),
         Body::Doc { sources, intro, outro } => {
             let intro = intro.map(|f| read(&root.join("web/org/src").join(f)));
             let outro = outro.map(|f| read(&root.join("web/org/src").join(f)));
-            render_doc_page(root, page, sources, intro.as_deref(), outro.as_deref(), &rr)
+            render_doc_page(core, root, page, sources, intro.as_deref(), outro.as_deref(), &rr)
         }
     };
     let full_title = if page.dir.is_empty() {
@@ -281,12 +306,13 @@ fn render_page(root: &Path, page: &Page, icons: &HashMap<String, String>) -> Str
     expand(&html, &rr, icons)
 }
 
-fn render_doc_page(root: &Path, page: &Page, sources: &[&str], intro: Option<&str>, outro: Option<&str>, rr: &str) -> String {
+fn render_doc_page(core: &Path, root: &Path, page: &Page, sources: &[&str], intro: Option<&str>, outro: Option<&str>, rr: &str) -> String {
     let mut body = String::new();
     let mut toc: Vec<(String, String)> = Vec::new();
     let mut ids = Ids::default();
     for (i, src) in sources.iter().enumerate() {
-        let md = read(&root.join(src));
+        let doc_file = if core.join(src).exists() { core.join(src) } else { root.join(src) };
+        let md = read(&doc_file);
         let ctx = Ctx { src, rr: rr.to_string() };
         let mut doc = Doc { ctx: &ctx, ids: &mut ids, headings: Vec::new(), shift: usize::from(i > 0) };
         let lines: Vec<&str> = md.lines().collect();

@@ -36,7 +36,7 @@ nav: download
               <li>Updates itself, checking every update's signature</li>
             </ul>
             <div class="actions">
-              <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://raw.githubusercontent.com/xcr-org/xcr-credits/desktop-binaries/xcr-desktop-windows-x86_64.exe">{{i:download-simple}}Download for Windows</a>
+              <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://raw.githubusercontent.com/xcr-org/xcr-apps/desktop-binaries/xcr-desktop-windows-x86_64.exe">{{i:download-simple}}Download for Windows</a>
               <a class="btn btn-ghost" href="#check">Check it</a>
             </div>
           </article>
@@ -128,7 +128,7 @@ nav: download
             <pre class="cmd"><code>Get-FileHash .\xcr-desktop-windows-x86_64.exe -Algorithm SHA256</code></pre>
             <p class="mb-0">It should print exactly this, for version 0.4.119:</p>
             <code class="hash cmd">9b03183f5b5049d422c7a90dc3be05fe9ca8728c8e3ebcbdd72e259cdd4f0977</code>
-            <p>If a newer version is out, the current checksum is the <code>windows_x86_64_sha256</code> line of the <a href="https://raw.githubusercontent.com/xcr-org/xcr-credits/desktop-binaries/desktop-update.manifest">signed release manifest</a>. PowerShell prints it in capitals; that's the same value.</p>
+            <p>If a newer version is out, the current checksum is the <code>windows_x86_64_sha256</code> line of the <a href="https://raw.githubusercontent.com/xcr-org/xcr-apps/desktop-binaries/desktop-update.manifest">signed release manifest</a>. PowerShell prints it in capitals; that's the same value.</p>
             <p class="mb-0">On a Mac or Linux, for future downloads: <code>shasum -a 256 &lt;file&gt;</code> or <code>sha256sum &lt;file&gt;</code>.</p>
           </div>
           <div>
@@ -136,7 +136,7 @@ nav: download
             <p>Every release manifest is signed with the Credits release key, which is kept offline. Credits Desktop has the key built in: it checks the signature <em>and</em> the checksum of every update before it offers to restart, and refuses anything that doesn't match.</p>
             <p class="mb-0">The release key is:</p>
             <code class="hash cmd">5209f3b3 72912a03 d185bfa8 c0523bd3 8dc09d5c 7b62a735 74ae380f a0f79902</code>
-            <p>It replaced an earlier key on 30 November 2026. The same key is in the app's source code, in <a href="https://github.com/xcr-org/xcr-credits/blob/main/crates/xcr-desktop/src/updater.rs"><code>updater.rs</code></a>.</p>
+            <p>It replaced an earlier key on 30 November 2026. The same key is in the app's source code, in <a href="https://github.com/xcr-org/xcr-apps/blob/main/crates/xcr-desktop/src/updater.rs"><code>updater.rs</code></a>.</p>
             <div class="banner">
               {{i:info}}
               <p><strong>Placeholder:</strong> a stand-alone command to check a download's signature yourself isn't published yet. Until it is, compare the checksum above with the signed manifest. Instructions will go here.</p>

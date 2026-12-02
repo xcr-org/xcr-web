@@ -539,8 +539,50 @@ fn slug(s: &str) -> String {
     o.trim_end_matches('-').to_owned()
 }
 
+fn core_root() -> PathBuf {
+    if let Ok(p) = std::env::var("XCR_CORE_DIR")
+        && !p.is_empty()
+    {
+        return PathBuf::from(p);
+    }
+    for cand in [".", "../xcr-credits", "../credit"] {
+        let p = PathBuf::from(cand);
+        if p.join("crates/xcr-cli/src/main.rs").exists() {
+            return p;
+        }
+    }
+    PathBuf::from("../xcr-credits")
+}
+
+fn gateway_root() -> PathBuf {
+    if let Ok(p) = std::env::var("XCR_GATEWAY_DIR")
+        && !p.is_empty()
+    {
+        return PathBuf::from(p);
+    }
+    for cand in [".", "../xcr-gateway"] {
+        let p = PathBuf::from(cand);
+        if p.join("crates/xcr-gateway/src/jsonrpc.rs").exists() {
+            return p;
+        }
+    }
+    core_root()
+}
+
+fn resolve_source_path(path: &str) -> PathBuf {
+    if path.starts_with("crates/xcr-gateway/") {
+        gateway_root().join(path)
+    } else if path.starts_with("crates/") {
+        core_root().join(path)
+    } else {
+        PathBuf::from(path)
+    }
+}
+
 fn read(path: &str) -> String {
-    fs::read_to_string(path).unwrap_or_else(|e| die(&format!("can't read {path}: {e}")))
+    let resolved = resolve_source_path(path);
+    fs::read_to_string(&resolved)
+        .unwrap_or_else(|e| die(&format!("can't read {} ({path}): {e}", resolved.display())))
 }
 
 fn die(msg: &str) -> ! {
@@ -1384,7 +1426,7 @@ fn parse_sdk() -> Vec<SdkModule> {
         s = end;
     }
 
-    let mut files: Vec<PathBuf> = fs::read_dir("crates/xcr-sdk/src")
+    let mut files: Vec<PathBuf> = fs::read_dir(resolve_source_path("crates/xcr-sdk/src"))
         .unwrap_or_else(|e| die(&format!("xcr-sdk: {e}")))
         .filter_map(|e| e.ok().map(|e| e.path()))
         .filter(|p| p.extension().is_some_and(|x| x == "rs"))
@@ -1855,8 +1897,14 @@ fn paragraph_after(page: &str, from: usize) -> String {
 }
 
 fn build(check_only: bool) {
-    if !Path::new("crates/xcr-cli/src/main.rs").exists() {
-        die("run this from the repository root");
+    if !Path::new("web/dev").exists() {
+        die("run this from the xcr-web repository root");
+    }
+    if !resolve_source_path("crates/xcr-cli/src/main.rs").exists() {
+        die("can't find xcr-credits sources; set XCR_CORE_DIR or clone xcr-credits alongside xcr-web");
+    }
+    if !resolve_source_path("crates/xcr-gateway/src/jsonrpc.rs").exists() {
+        die("can't find xcr-gateway sources; set XCR_GATEWAY_DIR or clone xcr-gateway alongside xcr-web");
     }
     let mut search: Vec<SearchEntry> = Vec::new();
     let cli = parse_cli();
@@ -2234,7 +2282,13 @@ fn serve(port: u16) {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some("-C") {
+        let dir = args.get(1).cloned().unwrap_or_else(|| die("missing path after -C"));
+        std::env::set_current_dir(&dir)
+            .unwrap_or_else(|e| die(&format!("can't chdir to {dir}: {e}")));
+        args.drain(0..2);
+    }
     match args.first().map(String::as_str).unwrap_or("build") {
         "build" => build(false),
         "check" => build(true),

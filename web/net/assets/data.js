@@ -10,7 +10,7 @@
 // /api/explorer, and address and transaction lookups at /api/inspect, so nothing else changes.
 
 const GATEWAY = null; // e.g. "https://gateway.example" once one is public
-const SNAPSHOT_URL = "https://raw.githubusercontent.com/xcr-org/xcr-credits/explorer-data/explorer.json";
+const SNAPSHOT_URL = "https://raw.githubusercontent.com/xcr-org/xcr-gateway/explorer-data/explorer.json";
 
 /** Seconds after which a snapshot counts as out of date (the job runs every 10 minutes). */
 export const STALE_AFTER_S = 30 * 60;
