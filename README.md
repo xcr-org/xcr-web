@@ -15,7 +15,10 @@ Shared stylesheets, fonts, theme toggle, and icons live in `web/shared/` and are
 
 - **[`xcr-org/xcr-core`](https://github.com/xcr-org/xcr-core)** — Zero-dependency core protocol, node (`xcr-node`), CLI (`xcr-cli`), SDK (`xcr-sdk`), and protocol specifications (`docs/`).
 - **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway)** — Merchant HTTP/JSON-RPC gateway, live web wallet, and the `explorer-data` network snapshot feed consumed by `xcr-credits.net`.
-- **[`xcr-org/xcr-apps`](https://github.com/xcr-org/xcr-apps)** — Credits Desktop (`xcr-desktop`), Credits Mobile (`xcr-mobile`), and shared `egui` design system (`xcr-ui`).
+- **[`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop)** — Credits Desktop (`xcr-desktop`) for Windows, macOS, and Linux, plus signed desktop release manifests.
+- **[`xcr-org/xcr-ios`](https://github.com/xcr-org/xcr-ios)** — Credits for iPhone & iPad (`xcr-ios`: UIKit, Keychain/Face ID, AVFoundation camera).
+- **[`xcr-org/xcr-android`](https://github.com/xcr-org/xcr-android)** — Credits for Android (`xcr-android`: NativeActivity, Android Keystore JNI, NDK Camera2).
+- **[`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui)** — Shared `#![forbid(unsafe_code)]` design system (`xcr-ui`) and mobile light-client engine (`xcr-mobile`).
 
 ## Building & Previewing Locally
 
