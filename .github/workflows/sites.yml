@@ -1,5 +1,5 @@
 # Builds and checks the four Credits websites whenever they change on main, verifies that
-# xcr-credits.dev matches the live Rust sources in xcr-org/xcr-credits + xcr-org/xcr-gateway,
+# xcr-credits.dev matches the live Rust sources in xcr-org/xcr-core + xcr-org/xcr-gateway,
 # and can publish static assets to Cloudflare Workers (web/wrangler/<tld>.jsonc).
 #
 #   xcr-credits.com  web/com  Worker xcr-credits-com
@@ -33,11 +33,11 @@ jobs:
         with:
           path: xcr-web
 
-      - name: Checkout xcr-credits
+      - name: Checkout xcr-core
         uses: actions/checkout@v5
         with:
-          repository: xcr-org/xcr-credits
-          path: xcr-credits
+          repository: xcr-org/xcr-core
+          path: xcr-core
 
       - name: Checkout xcr-gateway
         uses: actions/checkout@v5
@@ -51,7 +51,7 @@ jobs:
       - name: Check dev-site generated blocks & HTML lints
         working-directory: xcr-web
         env:
-          XCR_CORE_DIR: ../xcr-credits
+          XCR_CORE_DIR: ../xcr-core
           XCR_GATEWAY_DIR: ../xcr-gateway
         run: |
           mkdir -p target

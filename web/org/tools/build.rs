@@ -22,7 +22,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const GITHUB_BLOB: &str = "https://github.com/xcr-org/xcr-credits/blob/main/";
+const GITHUB_BLOB: &str = "https://github.com/xcr-org/xcr-core/blob/main/";
 const SITE_TITLE: &str = "Credits Project";
 
 // ---------------------------------------------------------------------------------------------
@@ -176,13 +176,13 @@ fn core_root(root: &Path) -> PathBuf {
             return PathBuf::from(p);
         }
     }
-    for cand in [".", "../xcr-credits", "../credit"] {
+    for cand in [".", "../xcr-core", "../credit"] {
         let p = root.join(cand);
         if p.join("docs/WHITEPAPER.md").exists() {
             return p;
         }
     }
-    root.join("../xcr-credits")
+    root.join("../xcr-core")
 }
 
 fn main() {
@@ -204,7 +204,7 @@ fn main() {
         return;
     }
     if !core.join("docs/WHITEPAPER.md").exists() {
-        eprintln!("Can't find xcr-credits docs/WHITEPAPER.md; set XCR_CORE_DIR or clone xcr-credits alongside xcr-web.");
+        eprintln!("Can't find xcr-core docs/WHITEPAPER.md; set XCR_CORE_DIR or clone xcr-core alongside xcr-web.");
         std::process::exit(2);
     }
     let icons = load_icons(&root.join("web/org/src/icons"));

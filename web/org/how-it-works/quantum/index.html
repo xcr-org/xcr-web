@@ -390,7 +390,7 @@
 <tr><td>Validator vote</td><td>65 B per transaction</td><td>about 3.4 KB <strong>per batch</strong> (adaptive, D6)</td></tr>
 <tr><td>k-of-n multisig spend</td><td>65 B (FROST)</td><td>policy (2 + 33n B) + k × about 5.4 KB; 2-of-3 is about 10.8 KB, 8-of-8 at most 43,164 B</td></tr>
 <tr><td>Shielded pool spend (2 in, 2 out)</td><td>about 1.1 KB (the removed RingCT pool)</td><td>about <strong>53 KB</strong> STARK proof; about 55 KB for the whole transaction</td></tr>
-<tr><td>Offline payment, or relayed payment (<a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/OFFLINE.md">OFFLINE.md</a>)</td><td>—</td><td>about <strong>5.5 KB</strong> with the key bundle, so it checks with no network: about 7,400 characters, shown as about 10 QR codes in turn or sent as about 57 text messages</td></tr>
+<tr><td>Offline payment, or relayed payment (<a href="https://github.com/xcr-org/xcr-core/blob/main/docs/OFFLINE.md">OFFLINE.md</a>)</td><td>—</td><td>about <strong>5.5 KB</strong> with the key bundle, so it checks with no network: about 7,400 characters, shown as about 10 QR codes in turn or sent as about 57 text messages</td></tr>
 </tbody>
 </table>
 </div>
@@ -597,7 +597,7 @@
 <li><strong>What was classical:</strong> Credits Desktop originally verified updates solely against the Curve25519 Schnorr key pinned in <code>OFFICIAL_RELEASE_PUBKEY_HEX</code> (<code>xcr-desktop/src/updater.rs</code>), with no ML-DSA half.</li>
 <li><strong>Why it matters:</strong> the public key is published in the source and in every installed app. A quantum computer running Shor's algorithm could recover a classical-only private key from it and sign a manifest that every Credits Desktop would install. Signed updates are the channel most nodes receive upgrades through, including protocol version and required-by-epoch metadata (<a href="../../upgrades/">UPGRADES.md</a>).</li>
 <li><strong>Implemented (<code>xcr-sdk/src/desktop_update.rs</code>, <code>xcr-desktop/src/updater.rs</code>):</strong> <code>DesktopUpdateManifest</code> now supports optional <strong>V3 hybrid signing</strong> (<code>XCR.DESKTOP.UPDATE_MANIFEST.V3</code>, <code>sign_v3_hybrid</code> / <code>attach_v3_hybrid</code> / <code>verify_v3_hybrid</code>), carrying <code>hybrid_commitment_v3</code> (32-byte <code>HybridKeyBundle</code> commitment) and <code>hybrid_sig_v3</code> (5,359-byte self-contained <code>HybridSchnorr25519MlDsa65</code> signature embedding the 1,984-byte key bundle) alongside backward-compatible V1 and V2 lines so older updaters continue parsing and verifying releases. <code>xcr-desktop/src/updater.rs</code> verifies any present V3 hybrid signature immediately and enforces <code>OFFICIAL_HYBRID_RELEASE_COMMITMENT_HEX</code> once pinned during the handover release.</li>
-<li><strong>Remaining operator step (not genesis-critical):</strong> publish a handover release signed under the current key that pins <code>OFFICIAL_HYBRID_RELEASE_COMMITMENT_HEX</code>, the same way build 117 rotated the classical key (§3.4). Release signing can also later adopt k-of-n <code>HybridMultisig</code> (<a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/HARD_LESSONS.md">HARD_LESSONS.md</a> §10.5).</li>
+<li><strong>Remaining operator step (not genesis-critical):</strong> publish a handover release signed under the current key that pins <code>OFFICIAL_HYBRID_RELEASE_COMMITMENT_HEX</code>, the same way build 117 rotated the classical key (§3.4). Release signing can also later adopt k-of-n <code>HybridMultisig</code> (<a href="https://github.com/xcr-org/xcr-core/blob/main/docs/HARD_LESSONS.md">HARD_LESSONS.md</a> §10.5).</li>
 </ul>
 <hr>
 <h2 id="10-references">10. References <a class="heading-anchor" href="#10-references" aria-label="Link to this section">#</a></h2>
@@ -610,7 +610,7 @@
 <li>NIST SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes (state management)</li>
 <li>NIST IR 8547: Transition to Post-Quantum Cryptography Standards</li>
 </ul>
-<p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/QUANTUM_READINESS.md"><code>docs/QUANTUM_READINESS.md</code></a> in the Credits repository, which is the source of truth.</p>
+<p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/QUANTUM_READINESS.md"><code>docs/QUANTUM_READINESS.md</code></a> in the Credits repository, which is the source of truth.</p>
 </article>
 </div>
 
@@ -646,7 +646,7 @@
         <h2 class="footer-title">Help</h2>
         <ul>
           <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
-          <li><a href="https://github.com/xcr-org/xcr-credits">Source code</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
         </ul>
       </div>
     </div>

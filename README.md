@@ -13,7 +13,7 @@ Shared stylesheets, fonts, theme toggle, and icons live in `web/shared/` and are
 
 ## Related Repositories
 
-- **[`xcr-org/xcr-credits`](https://github.com/xcr-org/xcr-credits)** — Zero-dependency core protocol, node (`xcr-node`), CLI (`xcr-cli`), SDK (`xcr-sdk`), and protocol specifications (`docs/`).
+- **[`xcr-org/xcr-core`](https://github.com/xcr-org/xcr-core)** — Zero-dependency core protocol, node (`xcr-node`), CLI (`xcr-cli`), SDK (`xcr-sdk`), and protocol specifications (`docs/`).
 - **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway)** — Merchant HTTP/JSON-RPC gateway, live web wallet, and the `explorer-data` network snapshot feed consumed by `xcr-credits.net`.
 - **[`xcr-org/xcr-apps`](https://github.com/xcr-org/xcr-apps)** — Credits Desktop (`xcr-desktop`), Credits Mobile (`xcr-mobile`), and shared `egui` design system (`xcr-ui`).
 
@@ -25,7 +25,7 @@ Assemble and link-check all four static sites:
 bash scripts/build-sites.sh
 ```
 
-Rebuild or verify the source-generated developer site (`web/dev/`) against sibling checkouts of `xcr-credits` and `xcr-gateway` (or custom paths via `XCR_CORE_DIR` and `XCR_GATEWAY_DIR`):
+Rebuild or verify the source-generated developer site (`web/dev/`) against sibling checkouts of `xcr-core` and `xcr-gateway` (or custom paths via `XCR_CORE_DIR` and `XCR_GATEWAY_DIR`):
 
 ```bash
 rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
@@ -34,7 +34,7 @@ rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
 ./target/dev-site serve 8000   # preview at http://127.0.0.1:8000/dev/
 ```
 
-Rebuild the project & specification pages on `web/org/` from `xcr-credits/docs/`:
+Rebuild the project & specification pages on `web/org/` from `xcr-core/docs/`:
 
 ```bash
 rustc --edition 2021 -O web/org/tools/build.rs -o target/org-build

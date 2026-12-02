@@ -87,7 +87,7 @@ The four sites are hosted on Cloudflare as static-asset Workers, one per domain,
 
 Setting up a site in the Cloudflare dashboard (once per domain; the domains are registered with Cloudflare, so their DNS is already there):
 
-1. Workers & Pages → Create → Continue with GitHub → `xcr-org` / `xcr-credits`.
+1. Workers & Pages → Create → Continue with GitHub → `xcr-org` / `xcr-web`.
 2. Project name: `xcr-credits-<tld>` (it must match `name` in `web/wrangler/<tld>.jsonc`).
 3. Build command: `bash scripts/build-sites.sh <tld>`.
 4. Deploy command: `npx wrangler deploy --config web/wrangler/<tld>.jsonc`.

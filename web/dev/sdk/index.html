@@ -78,7 +78,7 @@
     <a href="../run-a-node/">Run a node</a>
     <h4>Elsewhere</h4>
     <a href="https://xcr-credits.net/">Network status</a>
-    <a href="https://github.com/xcr-org/xcr-credits">Source code</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
   </details>
 </aside>
 <!-- /gen:sidebar -->
@@ -90,7 +90,7 @@
 <h2 id="add">Add it to a project</h2>
 <p>The SDK isn't on crates.io yet. Add it from the repository, and pin a commit with <code>rev</code> once your integration works, so updates arrive only when you choose.</p>
 <div class="code-block"><span class="code-title">Cargo.toml</span><pre><code>[dependencies]
-xcr-sdk = { git = "https://github.com/xcr-org/xcr-credits", branch = "main" }</code></pre></div>
+xcr-sdk = { git = "https://github.com/xcr-org/xcr-core", branch = "main" }</code></pre></div>
 <p>It needs current stable Rust (edition 2024) and builds with no other dependencies outside the repository. This reference follows the <code>main</code> branch, which can be ahead of the latest release.</p>
 
 <h2 id="first-request">A first payment request</h2>
@@ -108,7 +108,7 @@ fn main() {
 <p>Amounts are <code>xcr_types::Amount</code>, a whole number of bits: 1 XCR = 100 chips = 1,000,000 bits. <code>parse_decimal_xcr("4.95")</code> reads decimal XCR, and <code>Amount::from_chips</code>, <code>from_credits</code> (whole XCR) and <code>from_bits</code> build them from integers. Never use floating point for money.</p>
 
 <h2 id="licence">Licence</h2>
-<p>The SDK is under AGPL-3.0-or-later with an integration exception: exchanges, wallets, payment processors, merchant systems, accounting tools, explorers and other software that works with XCR may use <code>xcr-sdk</code> and the crates it's built from under Apache-2.0 instead, as part of the integration. The exception doesn't cover nodes, validators, miners or other implementations of the protocol. <a href="https://github.com/xcr-org/xcr-credits/blob/main/LICENSING.md">LICENSING.md</a> has the exact terms.</p>
+<p>The SDK is under AGPL-3.0-or-later with an integration exception: exchanges, wallets, payment processors, merchant systems, accounting tools, explorers and other software that works with XCR may use <code>xcr-sdk</code> and the crates it's built from under Apache-2.0 instead, as part of the integration. The exception doesn't cover nodes, validators, miners or other implementations of the protocol. <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSING.md">LICENSING.md</a> has the exact terms.</p>
 
 <h2 id="modules">Modules</h2>
 <p>Each module page lists its public types, functions and constants, with signatures and the first paragraph of their documentation, generated from <code>crates/xcr-sdk/src</code>. Items you can import from the crate root are shown with their short path.</p>
@@ -204,7 +204,7 @@ fn main() {
         <h4>Help</h4>
         <ul>
           <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
-          <li><a href="https://github.com/xcr-org/xcr-credits">Source code</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
         </ul>
       </div>
     </div>

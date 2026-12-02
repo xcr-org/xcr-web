@@ -80,7 +80,7 @@
     </ul>
     <h4>Elsewhere</h4>
     <a href="https://xcr-credits.net/">Network status</a>
-    <a href="https://github.com/xcr-org/xcr-credits">Source code</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
   </details>
 </aside>
 <!-- /gen:sidebar -->
@@ -101,8 +101,8 @@
 
 <h2 id="install">Install</h2>
 <p>Each release has a node-only download for Linux with its SHA-256 checksum. These names always point at the latest release:</p>
-<div class="code-block"><span class="code-title">Linux (use aarch64 in place of x86_64 on ARM64)</span><pre><code>curl -fsSLO https://github.com/xcr-org/xcr-credits/releases/latest/download/xcr-node-linux-x86_64.tar.gz
-curl -fsSLO https://github.com/xcr-org/xcr-credits/releases/latest/download/xcr-node-linux-x86_64.tar.gz.sha256
+<div class="code-block"><span class="code-title">Linux (use aarch64 in place of x86_64 on ARM64)</span><pre><code>curl -fsSLO https://github.com/xcr-org/xcr-core/releases/latest/download/xcr-node-linux-x86_64.tar.gz
+curl -fsSLO https://github.com/xcr-org/xcr-core/releases/latest/download/xcr-node-linux-x86_64.tar.gz.sha256
 sha256sum -c xcr-node-linux-x86_64.tar.gz.sha256
 tar -xzf xcr-node-linux-x86_64.tar.gz
 ./xcr-node --version</code></pre></div>
@@ -164,13 +164,13 @@ journalctl -u xcr-node -f</code></pre></div>
 <ul>
 <li><strong>Practice-network validators (manual script):</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can also run the redeploy script on the server as the user that owns the node. It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
 </ul>
-<div class="code-block"><pre><code>curl -fsSL https://raw.githubusercontent.com/xcr-org/xcr-credits/main/scripts/redeploy-testnet-node.sh | sh</code></pre></div>
+<div class="code-block"><pre><code>curl -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/main/scripts/redeploy-testnet-node.sh | sh</code></pre></div>
 <ul>
 <li><strong>Anyone else:</strong> stop the node, install the new release the same way you installed this one, and start it again with the same data directory. Upgrading never needs a fresh sync.</li>
 <li><strong>Upgrade early.</strong> A node that misses a required upgrade stops following the network at the activation epoch and stops earning; installing the current release and restarting lets it catch up.</li>
 <li><strong>Never downgrade.</strong> A data directory written by a newer release can hold records an older one refuses to read.</li>
 </ul>
-<p>How rule changes are proposed, signalled and activated is explained on <a href="https://xcr-credits.org/">xcr-credits.org</a> and in <a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/UPGRADES.md">UPGRADES.md</a>.</p>
+<p>How rule changes are proposed, signalled and activated is explained on <a href="https://xcr-credits.org/">xcr-credits.org</a> and in <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/UPGRADES.md">UPGRADES.md</a>.</p>
 
 <h2 id="maintain">Other node commands</h2>
 <div class="table-scroll"><table>
@@ -216,7 +216,7 @@ journalctl -u xcr-node -f</code></pre></div>
         <h4>Help</h4>
         <ul>
           <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
-          <li><a href="https://github.com/xcr-org/xcr-credits">Source code</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
         </ul>
       </div>
     </div>

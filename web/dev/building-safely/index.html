@@ -79,7 +79,7 @@
     <a href="../run-a-node/">Run a node</a>
     <h4>Elsewhere</h4>
     <a href="https://xcr-credits.net/">Network status</a>
-    <a href="https://github.com/xcr-org/xcr-credits">Source code</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
   </details>
 </aside>
 <!-- /gen:sidebar -->
@@ -144,7 +144,7 @@
 <li><strong>Private receiving addresses and node connections</strong> combine X25519 with ML-KEM-768. Payments become linkable to the claiming account once claimed.</li>
 <li><strong>Safety Vault guardian keys</strong> are hash-based one-time keys. Each may sign once, so the SDK records every one-time key on disk before it signs (<a href="../sdk/wots_leaf_store/"><code>wots_leaf_store</code></a>). Always sign through it, never around it.</li>
 <li><strong>Plan for size.</strong> A quantum-safe signature is about 5.4 KB, too long for one QR code. Use <a href="../sdk/text_parts/"><code>text_parts</code></a> to move signed codes in numbered pieces.</li>
-<li>The quantum-safe private pool is built but <strong>not yet audited</strong>. <a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/QUANTUM_READINESS.md">QUANTUM_READINESS.md</a> tracks every component and what's still to do.</li>
+<li>The quantum-safe private pool is built but <strong>not yet audited</strong>. <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/QUANTUM_READINESS.md">QUANTUM_READINESS.md</a> tracks every component and what's still to do.</li>
 </ul>
 
 <h2 id="test-first">Test on the practice network first</h2>
@@ -171,8 +171,8 @@
 </ul>
 
 <h2 id="report">Report a vulnerability privately</h2>
-<div class="banner danger"><svg data-icon="bug" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><div><p class="banner-title">Found something? Please tell the maintainers first.</p><p>Use <a href="https://github.com/xcr-org/xcr-credits/security/advisories/new">Report a vulnerability</a> on the repository's Security tab, which only the maintainers can see, with the smallest example that shows the problem. Please don't open a public issue: a private report gives time to release a fix to every user and node operator.</p></div></div>
-<p>The <a href="https://github.com/xcr-org/xcr-credits/blob/main/docs/SECURITY.md">security guide</a> explains the threats Credits defends against and how to check the code yourself.</p>
+<div class="banner danger"><svg data-icon="bug" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><div><p class="banner-title">Found something? Please tell the maintainers first.</p><p>Use <a href="https://github.com/xcr-org/xcr-core/security/advisories/new">Report a vulnerability</a> on the repository's Security tab, which only the maintainers can see, with the smallest example that shows the problem. Please don't open a public issue: a private report gives time to release a fix to every user and node operator.</p></div></div>
+<p>The <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/SECURITY.md">security guide</a> explains the threats Credits defends against and how to check the code yourself.</p>
 </div>
 </main>
 </div>
@@ -206,7 +206,7 @@
         <h4>Help</h4>
         <ul>
           <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
-          <li><a href="https://github.com/xcr-org/xcr-credits">Source code</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
         </ul>
       </div>
     </div>

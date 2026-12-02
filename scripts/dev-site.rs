@@ -545,13 +545,13 @@ fn core_root() -> PathBuf {
     {
         return PathBuf::from(p);
     }
-    for cand in [".", "../xcr-credits", "../credit"] {
+    for cand in [".", "../xcr-core", "../credit"] {
         let p = PathBuf::from(cand);
         if p.join("crates/xcr-cli/src/main.rs").exists() {
             return p;
         }
     }
-    PathBuf::from("../xcr-credits")
+    PathBuf::from("../xcr-core")
 }
 
 fn gateway_root() -> PathBuf {
@@ -1781,7 +1781,7 @@ fn gen_sidebar(prefix: &str, current: &str, toc: &[(String, String)]) -> String 
             }
         }
     }
-    let _ = writeln!(h, "    <h4>Elsewhere</h4>\n    <a href=\"https://xcr-credits.net/\">Network status</a>\n    <a href=\"https://github.com/xcr-org/xcr-credits\">Source code</a>");
+    let _ = writeln!(h, "    <h4>Elsewhere</h4>\n    <a href=\"https://xcr-credits.net/\">Network status</a>\n    <a href=\"https://github.com/xcr-org/xcr-core\">Source code</a>");
     h.push_str("  </details>\n</aside>\n");
     h
 }
@@ -1815,7 +1815,7 @@ fn gen_footer() -> String {
         <h4>Help</h4>
         <ul>
           <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
-          <li><a href="https://github.com/xcr-org/xcr-credits">Source code</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
         </ul>
       </div>
     </div>
@@ -1901,7 +1901,7 @@ fn build(check_only: bool) {
         die("run this from the xcr-web repository root");
     }
     if !resolve_source_path("crates/xcr-cli/src/main.rs").exists() {
-        die("can't find xcr-credits sources; set XCR_CORE_DIR or clone xcr-credits alongside xcr-web");
+        die("can't find xcr-core sources; set XCR_CORE_DIR or clone xcr-core alongside xcr-web");
     }
     if !resolve_source_path("crates/xcr-gateway/src/jsonrpc.rs").exists() {
         die("can't find xcr-gateway sources; set XCR_GATEWAY_DIR or clone xcr-gateway alongside xcr-web");
