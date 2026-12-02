@@ -123,6 +123,14 @@
 <h3><code>xcr_sdk::restricted_key_bind_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn restricted_key_bind_digest(owner: &amp;Address, proxy_pubkey: &amp;PublicKey, role: u8, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
+<article class="ref-item" id="restricted_key_signing_digest">
+<h3><code>xcr_sdk::restricted_key_signing_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn restricted_key_signing_digest(tx_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+</article>
+<article class="ref-item" id="sign_restricted_key_bind_with_fee">
+<h3><code>xcr_sdk::sign_restricted_key_bind_with_fee</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_restricted_key_bind_with_fee(owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+</article>
 <article class="ref-item" id="sign_restricted_key_bind">
 <h3><code>xcr_sdk::sign_restricted_key_bind</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_restricted_key_bind(owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
@@ -130,6 +138,10 @@
 <article class="ref-item" id="restricted_key_use_digest">
 <h3><code>xcr_sdk::restricted_key_use_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn restricted_key_use_digest(owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+</article>
+<article class="ref-item" id="sign_restricted_key_use_with_fee">
+<h3><code>xcr_sdk::sign_restricted_key_use_with_fee</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="sign_restricted_key_use">
 <h3><code>xcr_sdk::sign_restricted_key_use</code> <span class="chip">fn</span></h3>

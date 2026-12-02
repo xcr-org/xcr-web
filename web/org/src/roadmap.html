@@ -118,13 +118,13 @@
         <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           <tr><td><a href="{{root}}how-it-works/quantum/#2-current-inventory">Post-quantum accounts, votes, multisig, handshake and stealth addresses</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Hybrid classical and post-quantum; not yet externally audited.</td></tr>
-          <tr><td><a href="{{root}}how-it-works/quantum/#9-work-order-and-status">Quantum-safe STARK shielded pool</a></td><td><span class="chip info">{{icon:info}}Built</span></td><td>External audit before mainnet.</td></tr>
-          <tr><td><a href="{{root}}upgrades/#9-status">Upgrade machinery (Phase A)</a></td><td><span class="chip info">{{icon:info}}Built, not released</span></td><td>Meant to land before genesis.</td></tr>
+          <tr><td><a href="{{root}}how-it-works/quantum/#9-work-order-and-status">Quantum-safe STARK shielded pool &amp; Clean-Origin Proofs</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>128-bit sound Goldilocks FRI-STARK pool + post-quantum zero-knowledge Clean-Origin association proofs; external audit before mainnet.</td></tr>
+          <tr><td><a href="{{root}}upgrades/#9-status">Upgrade machinery (Phase A) &amp; HTTP 402 / MCP AI-Agent Pockets</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Epoch rule table, 32-bit WAL framing, CLI signature verifiers, and scoped HTTP 402 + MCP agent payment middleware in <code>xcr-gateway</code>.</td></tr>
           <tr><td><a href="{{root}}upgrades/#9-status">85% / 30-day / 30-day tally</a></td><td><span class="chip warning">{{icon:clock}}Exists, not connected</span></td><td>Unit-tested; connected in Phase B, after genesis.</td></tr>
           <tr><td><a href="{{root}}upgrades/#6-what-mainnet-doesnt-have-coin-weighted-parameter-voting">Advisory polls</a></td><td><span class="chip">{{icon:info}}Practice network only</span></td><td>Results are never applied on any network. Mainnet refuses them.</td></tr>
-          <tr><td><a href="{{root}}upgrades/#9-status">Signed desktop update manifest</a></td><td><span class="chip success">{{icon:check-circle}}Exists</span></td><td>Its key is classical, not post-quantum; a hybrid key is planned.</td></tr>
+          <tr><td><a href="{{root}}upgrades/#9-status">Signed desktop &amp; node update manifests</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>V3 hybrid Schnorr + ML-DSA-65 manifest verification built into Desktop, Node, and <code>xcr-cli release-verify</code>.</td></tr>
           <tr><td><a href="{{root}}security/#4-verifying-the-code">External audit</a></td><td><span class="chip warning">{{icon:clock}}Planned</span></td><td>Before mainnet value depends on the parts above.</td></tr>
-          <tr><td><a href="{{root}}security/#3-threats-and-mitigations">Catch-up sync from a single peer</a></td><td><span class="chip warning">{{icon:warning}}Known limitation</span></td><td>A late-joining node trusts the peer it syncs from. Sync from a peer you trust, or compare state roots with several.</td></tr>
+          <tr><td><a href="{{root}}security/#3-threats-and-mitigations">Catch-up sync verification</a></td><td><span class="chip success">{{icon:check-circle}}Hardened</span></td><td>Sync chunks verify full ledger Merkle state roots and PoNC share proofs, rejecting mismatched peers automatically.</td></tr>
         </tbody>
       </table>
     </div>

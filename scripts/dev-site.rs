@@ -274,6 +274,7 @@ const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
     ("shutdown", "node", "Asks a node to shut down cleanly. Only for a node you run.", false),
     ("unlock-genesis", "node", "Operator tool: unlocks mainnet epoch 0 with the agreed Bitcoin block hash (<code>--beacon</code>).", false),
     ("unlock-genesis-headers", "node", "Unlocks mainnet epoch 0 trustlessly on any peer using the 160-byte Bitcoin parent and child block headers (<code>--headers</code> or <code>--parent-header</code> and <code>--child-header</code>), verifying SHA-256d Proof-of-Work and timestamp crossing without trusting any server.", false),
+    ("agent-key", "keys", "Issues a scoped limited key (<code>xcrlimitkey1_…</code>) for an AI agent or MCP tool server, capped to <code>--amount</code> (default 5.00 XCR) and an optional single recipient (<code>--to</code>).", false),
     ("release-keygen", "maint", "Makes a release-signing key in the wallet file. For maintainers.", false),
     ("release-sign", "maint", "Signs a desktop update manifest. For maintainers.", false),
     ("node-release-sign", "maint", "Signs a multi-platform post-quantum <code>XCR_NODE_RELEASE_V1</code> manifest with <code>32 KiB</code> binary Merkle roots for P2P swarm self-updates. For maintainers.", false),
@@ -403,6 +404,9 @@ const HTTP_DOCS: &[(&str, &str, &str)] = &[
     ("GET", "/.well-known/xcr-pay.json", "This wallet's receiving address, so wallets can pay <code>user@your-host</code>."),
     ("POST", "/rpc", "JSON-RPC 2.0. See the methods above."),
     ("POST", "/api/cover-fee", "Takes a customer's <code>xcrfeecover1_…</code> request (the request body), adds the shop's fee and submits the payment. Only payments to this wallet are covered."),
+    ("POST", "/mcp", "Model Context Protocol (<code>MCP 2025-03-26</code> JSON-RPC 2.0) server for AI agents: <code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code> over a scoped agent budget."),
+    ("GET", "/api/402/challenge", "Issues a single-use <code>HTTP 402 Payment Required</code> challenge (<code>WWW-Authenticate: XCR-402 …</code>) for <code>resource</code> at <code>amount</code> or <code>chips</code>."),
+    ("GET", "/api/402/verify", "Verifies and redeems a single-use <code>Authorization: XCR-402 …</code> (or <code>X-XCR-Payment</code>) receipt once the matching payment has settled."),
 ];
 
 // ---------------------------------------------------------------------------------------------

@@ -147,6 +147,7 @@ for my $file (@files) {
     local $/;
     my $raw = <$fh>;
     close $fh;
+    $raw =~ s/\r\n/\n/g;
     my ($head, $body) = split /\n---\n/, $raw, 2;
     my %m;
     for (split /\n/, $head) { $m{$1} = $2 if /^(\w+):\s*(.*)$/; }

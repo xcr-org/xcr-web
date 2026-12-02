@@ -154,29 +154,20 @@
           <li class="list-row">
             <span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#download-simple"/></svg></span>
             <div>
-              <div class="title">Credits Desktop for Windows</div>
-              <div class="sub">v0.4.1-testnet, build 119 · xcr-desktop-windows-x86_64.exe · 13.7 MB</div>
-              <div class="sha"><span class="visually-hidden">SHA-256: </span>9b03183f5b5049d422c7a90dc3be05fe9ca8728c8e3ebcbdd72e259cdd4f0977</div>
+              <div class="title">Credits Desktop for Windows, macOS &amp; Linux</div>
+              <div class="sub">v0.5.0, build 202 · Windows x86-64, macOS Apple silicon &amp; Intel, Linux x86-64</div>
             </div>
             <div class="trail row">
-              <a class="btn btn-secondary btn-sm" href="https://github.com/xcr-org/xcr-core/releases/download/v0.4.1-testnet/xcr-desktop-windows-x86_64.exe"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#download-simple"/></svg>Download<span class="visually-hidden"> Credits Desktop for Windows</span></a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/xcr-org/xcr-desktop/releases/latest"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#download-simple"/></svg>Releases<span class="visually-hidden"> Credits Desktop releases on GitHub</span></a>
             </div>
-          </li>
-          <li class="list-row">
-            <span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#hourglass"/></svg></span>
-            <div>
-              <div class="title">Credits Desktop for macOS and Linux</div>
-              <div class="sub">No download URL yet. The macOS and Linux bundles above don't include the desktop app.</div>
-            </div>
-            <div class="trail"><span class="chip warning"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#clock"/></svg>Placeholder</span></div>
           </li>
           <li class="list-row">
             <span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#hourglass"/></svg></span>
             <div>
               <div class="title">Credits Mobile for Android and iPhone</div>
-              <div class="sub">Not in the app stores yet. Store links and checksums for direct Android downloads will be listed here.</div>
+              <div class="sub">Source repositories (<a href="https://github.com/xcr-org/xcr-android">xcr-android</a>, <a href="https://github.com/xcr-org/xcr-ios">xcr-ios</a>) are live while Google Play and App Store listings complete review.</div>
             </div>
-            <div class="trail"><span class="chip warning"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#clock"/></svg>Placeholder</span></div>
+            <div class="trail"><span class="chip info"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#clock"/></svg>In review</span></div>
           </li>
         </ul>
         <p class="data-note mt-4">Everyday downloads, with help choosing, are on <a href="https://xcr-credits.com/download/">xcr-credits.com</a>.</p>
@@ -202,17 +193,12 @@
         <div class="card">
           <div class="card-head">
             <h2 id="sig-title" class="section-title mb-0">Signatures</h2>
-            <span class="chip warning"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#clock"/></svg>Not published yet</span>
+            <span class="chip success"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#check-circle"/></svg>CLI Verified</span>
           </div>
-          <div class="banner warning" role="note">
-            <svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#warning"/></svg>
-            <div>
-              <strong>Downloads have checksums, not signatures</strong>
-              <p>A matching checksum shows the file arrived intact. It doesn't prove who built it. Signed downloads, with instructions to check them, will be added here.</p>
-            </div>
-          </div>
-          <p><strong>Desktop app updates are already signed.</strong> Each update comes with a manifest signed by the Credits release key, and the app refuses an update whose signature or checksum doesn't match.</p>
-          <p class="muted">For now, compare the checksum here with the one published on GitHub: they come from different places, so a mismatch is a warning sign.</p>
+          <p><strong>Release manifests are cryptographically signed.</strong> Every desktop and node release manifest is signed offline and verified with <code>xcr-cli</code> before running:</p>
+          <pre><code>xcr-cli release-verify desktop-update.manifest xcr-desktop-windows-x86_64.exe
+xcr-cli node-release-verify node-release.manifest xcr-node</code></pre>
+          <p class="muted"><code>xcr-cli</code> checks both the pinned release signature (including V3 hybrid Schnorr + ML-DSA-65 commitments) and the full SHA-256 binary digest.</p>
         </div>
       </section>
     </div>

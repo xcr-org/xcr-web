@@ -149,6 +149,14 @@
 <h3><code>xcr_sdk::burn_receipt_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn burn_receipt_digest(burner: &amp;Address, asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
+<article class="ref-item" id="burn_receipt_signing_digest">
+<h3><code>xcr_sdk::burn_receipt_signing_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn burn_receipt_signing_digest(burn_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+</article>
+<article class="ref-item" id="sign_burn_receipt_with_fee">
+<h3><code>xcr_sdk::sign_burn_receipt_with_fee</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_burn_receipt_with_fee(master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+</article>
 <article class="ref-item" id="sign_burn_receipt">
 <h3><code>xcr_sdk::sign_burn_receipt</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_burn_receipt(master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
