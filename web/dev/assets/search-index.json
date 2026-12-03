@@ -906,7 +906,7 @@
 ["xcr_sdk::reserves::commit_liabilities","sdk/reserves/#commit_liabilities","SDK item","Hides every customer's balance and builds the Merkle sum tree's leaves. Leaves are shuffled so their order says nothing about the custome…"],
 ["xcr_sdk::reserves::liabilities_root","sdk/reserves/#liabilities_root","SDK item","Root of the Merkle sum tree over leaves: the hash the pockets sign, and the commitment to the total owed. None if a commitment isn't a va…"],
 ["xcr_sdk::reserves::verify_reserves","sdk/reserves/#verify_reserves","SDK item","Checks a whole report: every customer balance is a valid non-negative amount, the tree adds up, each pocket's owner signed this report, e…"],
-["xcr_sdk::reserves::check_entry","sdk/reserves/#check_entry","SDK item","Checks that a customer's balance is in the report exactly as their entry says. Run it with verify_reserves, which checks the report as a …"],
+["xcr_sdk::reserves::check_entry","sdk/reserves/#check_entry","SDK item","Checks that this customer's own balance is in the report."],
 ["xcr_sdk::reserves::parse_liabilities_csv","sdk/reserves/#parse_liabilities_csv","SDK item","Reads a liabilities list: one customer id,balance per line (balance in XCR, e.g. 12.5). Blank lines, # comments and a customer,balance he…"],
 ["xcr_sdk::reserves::RESERVES_REPORT_PREFIX","sdk/reserves/#RESERVES_REPORT_PREFIX","SDK item","Text form of a report."],
 ["xcr_sdk::reserves::RESERVES_ENTRY_PREFIX","sdk/reserves/#RESERVES_ENTRY_PREFIX","SDK item","Text form of one customer's entry."],

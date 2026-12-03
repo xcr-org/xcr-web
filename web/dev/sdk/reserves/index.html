@@ -92,7 +92,7 @@
 <h3><code>xcr_sdk::reserves::ReservesError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum ReservesError</code></pre>
 <p>Why a report can't be built, read or trusted.</p>
-<details class="members"><summary>Variants and methods (10)</summary><ul>
+<details class="members"><summary>Variants and methods (13)</summary><ul>
 <li><code>Malformed</code><br><span class="muted">The text isn't a report or entry, or is damaged.</span></li>
 <li><code>Invalid</code><br><span class="muted">A limit was exceeded or an input is unusable; the text says which.</span></li>
 <li><code>Short</code><br><span class="muted">The shop holds less than it owes, so no proof is possible.</span></li>
@@ -103,6 +103,9 @@
 <li><code>BadSurplusProof</code><br><span class="muted">The proof that assets cover liabilities doesn't check out.</span></li>
 <li><code>EntryForAnotherReport</code><br><span class="muted">The entry isn't for this report.</span></li>
 <li><code>EntryNotIncluded</code><br><span class="muted">The entry's leaf isn't in the report as the entry says.</span></li>
+<li><code>EntryForAnotherCustomer</code><br><span class="muted">The entry opens a leaf made for a different customer id.</span></li>
+<li><code>EntryBalanceTooLow</code><br><span class="muted">The entry's balance is less than the customer says they are owed.</span></li>
+<li><code>DuplicateEntry</code><br><span class="muted">Two leaves carry the same customer tag.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="Liability">
@@ -215,8 +218,8 @@
 </article>
 <article class="ref-item" id="check_entry">
 <h3><code>xcr_sdk::reserves::check_entry</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_entry(report: &amp;ReservesReport, entry: &amp;ReservesEntry) -&gt; Result&lt;(), ReservesError&gt;</code></pre>
-<p>Checks that a customer's balance is in the report exactly as their entry says. Run it with <code>verify_reserves</code>, which checks the report as a whole.</p>
+<pre class="sig"><code>pub fn check_entry(report: &amp;ReservesReport, entry: &amp;ReservesEntry, expected_customer_id: &amp;str, expected_min_balance: Amount) -&gt; Result&lt;(), ReservesError&gt;</code></pre>
+<p>Checks that this customer's own balance is in the report.</p>
 </article>
 <article class="ref-item" id="parse_liabilities_csv">
 <h3><code>xcr_sdk::reserves::parse_liabilities_csv</code> <span class="chip">fn</span></h3>
