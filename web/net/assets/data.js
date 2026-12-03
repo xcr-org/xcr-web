@@ -79,7 +79,7 @@ export function health(s) {
       word: "Healthy",
       answer: "Yes. The network is online and confirming payments.",
       title: "The network is online and in sync",
-      detail: "Relays agree on the latest epoch and ledger state root.",
+      detail: "Nodes agree on the latest epoch and ledger state root.",
     };
   }
   return {
@@ -87,7 +87,7 @@ export function health(s) {
     word: "Syncing",
     answer: "Online, catching up on the latest epoch.",
     title: "The network is online and catching up",
-    detail: "Relays are synchronising the latest epoch transition.",
+    detail: "Nodes are synchronising the latest epoch transition.",
   };
 }
 

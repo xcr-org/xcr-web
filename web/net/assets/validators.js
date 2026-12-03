@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// xcr-credits.net relays: aggregate network totals and how relays keep the network running.
+// xcr-credits.net nodes: aggregate network totals and how nodes keep the network running.
 import { fill, fmtInt, amountNodes, renderHealth, startLive } from "./ui.js";
 
 startLive((s) => {

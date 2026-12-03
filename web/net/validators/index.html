@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Relays · Credits Network</title>
-  <meta name="description" content="How relays keep the Credits (XCR) network running, confirm payments, and rotate committees — and how to run your own.">
+  <title>Nodes · Credits Network</title>
+  <meta name="description" content="How nodes keep the Credits (XCR) network running, confirm payments, and rotate committees — and how to run your own.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../../shared/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../shared/credits.css">
@@ -36,7 +36,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="../explorer/">Explorer</a>
       <a href="../status/">Status</a>
-      <a href="../validators/" aria-current="page">Relays</a>
+      <a href="../validators/" aria-current="page">Nodes</a>
       <a href="../releases/">Releases</a>
     </nav>
     <div class="header-actions">
@@ -50,7 +50,7 @@
           <a href="../">Home</a>
           <a href="../explorer/">Explorer</a>
           <a href="../status/">Status</a>
-          <a href="../validators/" aria-current="page">Relays</a>
+          <a href="../validators/" aria-current="page">Nodes</a>
           <a href="../releases/">Releases</a>
         </nav>
       </details>
@@ -62,8 +62,8 @@
   <div class="container">
     <div class="page-head">
       <span class="chip warning"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#flag-banner"/></svg>Practice network</span>
-      <h1>Relays</h1>
-      <p class="lead">Every relay on Credits contributes Proof of Network Compute work, forwards encrypted traffic, and participates in rotating 60-second settlement committees.</p>
+      <h1>Nodes</h1>
+      <p class="lead">Every node on Credits contributes Proof of Network Compute work, forwards encrypted traffic, and participates in rotating 60-second settlement committees.</p>
     </div>
 
     <div class="live-only">
@@ -92,15 +92,15 @@
     <div class="two-col">
       <section class="net-section" aria-labelledby="how-title">
         <div class="card">
-          <div class="card-head"><h2 id="how-title" class="section-title mb-0">No privileged relays</h2></div>
-          <p>Anyone can join or leave the mesh at any time, and no relay holds special status. Every 60-second epoch seals a Share-DAG of verified compute work, pays every contributor proportionally without pools, and draws the next settlement committee from active relays.</p>
+          <div class="card-head"><h2 id="how-title" class="section-title mb-0">No privileged nodes</h2></div>
+          <p>Anyone can join or leave the mesh at any time, and no node holds special status. Every 60-second epoch seals a Share-DAG of verified compute work, pays every contributor proportionally without pools, and draws the next settlement committee from active nodes.</p>
           <p>By design, the network publishes aggregate ledger state rather than tracking individual operators, locations, or IP addresses.</p>
         </div>
       </section>
 
       <section class="net-section" aria-labelledby="run-title">
         <div class="card">
-          <div class="card-head"><h2 id="run-title" class="section-title mb-0">Run a relay</h2></div>
+          <div class="card-head"><h2 id="run-title" class="section-title mb-0">Run a node</h2></div>
           <p>Download <code>xcr-node</code> from the <a href="../releases/">releases page</a>, check its SHA-256, then join the practice network:</p>
           <pre><code>xcr-node peer --testnet</code></pre>
           <p class="muted">Setup, systemd configuration, and self-upgrade guides are on <a href="https://xcr-credits.dev/run-a-node/">xcr-credits.dev</a>.</p>

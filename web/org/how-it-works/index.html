@@ -107,7 +107,7 @@
         <p>Each minute, up to 21 of the computers that did the network's work are drawn by a lottery, weighted by their work, to confirm payments. An ordinary payment changes only the sender's own account, so it doesn't wait in line behind anyone else's: each member checks the signature, the fee and the daily limit, locks the sender's next transaction number so the same money can't be spent twice, and votes.</p>
         <ul>
           <li>The quorum is <span class="mono">⌊2W/3⌋ + 1</span> of the committee's voting weight <span class="mono">W</span>, so fewer than a third acting dishonestly can't finalise a conflicting payment.</li>
-          <li>Votes are batched: a relay signs one Merkle root over every transaction it's voting on, and each gets an inclusion proof. An idle relay signs at once.</li>
+          <li>Votes are batched: a node signs one Merkle root over every transaction it's voting on, and each gets an inclusion proof. An idle node signs at once.</li>
           <li>The cap of 21 keeps a certificate of post-quantum votes small. A lottery, rather than the biggest 21, stops finality settling with the same large operators.</li>
           <li>Operations on shared state, such as recovering a Vault, are ordered in three message rounds instead, about 450 ms.</li>
         </ul>
@@ -126,14 +126,14 @@
     <figure class="diagram-card">
       <svg class="scene diagram" viewBox="0 0 360 320" role="img" aria-labelledby="d2-t d2-d">
         <title id="d2-t">One minute on the network</title>
-        <desc id="d2-d">Computers, graphics cards, relays and phones do checkable work. Every 60 seconds it goes into one shared record. From it, everyone is paid by their share of the work, and the next committee is drawn from computers only: phones earn but never vote.</desc>
+        <desc id="d2-d">Computers, graphics cards, nodes and phones do checkable work. Every 60 seconds it goes into one shared record. From it, everyone is paid by their share of the work, and the next committee is drawn from computers only: phones earn but never vote.</desc>
         <g class="s-soft">
           <rect x="8" y="8" width="80" height="58" rx="10"/><rect x="96" y="8" width="80" height="58" rx="10"/>
           <rect x="184" y="8" width="80" height="58" rx="10"/><rect x="272" y="8" width="80" height="58" rx="10"/>
         </g>
         <text class="t-sm" x="48" y="34" text-anchor="middle">Computers</text><text class="t-muted" x="48" y="53" text-anchor="middle">CPU work</text>
         <text class="t-sm" x="136" y="34" text-anchor="middle">Graphics</text><text class="t-muted" x="136" y="53" text-anchor="middle">proving</text>
-        <text class="t-sm" x="224" y="34" text-anchor="middle">Relays</text><text class="t-muted" x="224" y="53" text-anchor="middle">forwarding</text>
+        <text class="t-sm" x="224" y="34" text-anchor="middle">Nodes</text><text class="t-muted" x="224" y="53" text-anchor="middle">forwarding</text>
         <text class="t-sm" x="312" y="34" text-anchor="middle">Phones</text><text class="t-muted" x="312" y="53" text-anchor="middle">CPU work</text>
         <g class="s-line" stroke-width="2"><path d="M48 68 V96 M136 68 V96 M224 68 V96 M312 68 V96 M48 96 H312 M180 96 V112"/></g>
         <rect class="s-primary" x="40" y="112" width="280" height="58" rx="12"/>
@@ -158,7 +158,7 @@
         <ul>
           <li><strong>CPU work</strong> (laptops, desktops, servers) runs a calculation built for ordinary processors. A single laptop thread finds work that counts within milliseconds, so it's paid every epoch.</li>
           <li><strong>Proving</strong> (graphics cards and servers) folds the minute's transactions into a proof, and only runs when there are transactions.</li>
-          <li><strong>Relaying</strong> forwards messages between well-connected machines.</li>
+          <li><strong>Forwarding</strong> passes messages between well-connected nodes.</li>
           <li><strong>Phones</strong> do the same CPU work and are paid the same per piece, into their own Pocket, but are never chosen to vote, because they can't stay online like a full node.</li>
           <li><strong>Rewards go where the worker chose:</strong> the reward address is bound into the work itself, so a peer that forwards a share can't redirect it.</li>
           <li><strong>New coins:</strong> 100 XCR per minute at launch; the part above a 5 XCR tail halves every year. About 52.56 M XCR in year 1 and 126.1 M after ten years, then 2.628 M a year before fee burns.</li>
@@ -283,7 +283,7 @@
       <summary>Read more: what's protected, and what isn't yet</summary>
       <div class="readmore-body">
         <ul>
-          <li>Account signatures, relay votes, multisig accounts, network connections and private addresses each pair classical cryptography (Schnorr, X25519) with NIST's post-quantum standards (ML-DSA-65, ML-KEM-768).</li>
+          <li>Account signatures, node votes, multisig accounts, network connections and private addresses each pair classical cryptography (Schnorr, X25519) with NIST's post-quantum standards (ML-DSA-65, ML-KEM-768).</li>
           <li>Switching later would mean every holder moving their coins before a deadline, and coins whose owners are gone being either frozen or left for an attacker. Starting protected avoids that choice.</li>
           <li>Not quantum-safe yet: the key that signs desktop releases (a post-quantum key is planned). The original shielded pool wasn't quantum-safe either, so it was removed before launch. Nothing here has been independently audited yet.</li>
           <li>The cost: a simple transfer grows from under 1.2 KB to about 3.5 KB.</li>

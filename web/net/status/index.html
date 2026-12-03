@@ -36,7 +36,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="../explorer/">Explorer</a>
       <a href="../status/" aria-current="page">Status</a>
-      <a href="../validators/">Relays</a>
+      <a href="../validators/">Nodes</a>
       <a href="../releases/">Releases</a>
     </nav>
     <div class="header-actions">
@@ -50,7 +50,7 @@
           <a href="../">Home</a>
           <a href="../explorer/">Explorer</a>
           <a href="../status/" aria-current="page">Status</a>
-          <a href="../validators/">Relays</a>
+          <a href="../validators/">Nodes</a>
           <a href="../releases/">Releases</a>
         </nav>
       </details>
@@ -124,7 +124,7 @@
       <section class="net-section" aria-labelledby="ledger-title">
         <div class="card">
           <div class="card-head"><h2 id="ledger-title" class="section-title mb-0">Ledger &amp; consensus state</h2></div>
-          <p class="muted">Aggregate protocol state from the latest snapshot. No individual relays or IP addresses are listed.</p>
+          <p class="muted">Aggregate protocol state from the latest snapshot. No individual nodes or IP addresses are listed.</p>
           <dl class="kv kv-plain live-only">
             <div>
               <dt><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#scales"/></svg>Consensus</dt>
@@ -175,11 +175,11 @@
         <p>No signalled upgrade is in progress. When signalling is active after mainnet genesis, each deployment's progress is measured strictly by verified Proof of Network Compute work against the 85% threshold.</p>
         <h3 class="mt-4">How a signalled upgrade happens</h3>
         <ol class="steps">
-          <li><div><div class="title">A release defines it</div><div class="sub">Its name, signal bit, start epoch and specification are in the release notes. Nothing changes for relays that don't install it.</div></div></li>
-          <li><div><div class="title">Relays signal for 30 days</div><div class="sub">From the start epoch, relays running the release mark their compute shares. Only upgraded relays' compute counts.</div></div></li>
+          <li><div><div class="title">A release defines it</div><div class="sub">Its name, signal bit, start epoch and specification are in the release notes. Nothing changes for nodes that don't install it.</div></div></li>
+          <li><div><div class="title">Nodes signal for 30 days</div><div class="sub">From the start epoch, nodes running the release mark their compute shares. Only upgraded nodes' compute counts.</div></div></li>
           <li><div><div class="title">Locked in at 85% of compute</div><div class="sub">When the 43,200-epoch window closes, 85% or more locks it in. Less, and it fails for good.</div></div></li>
           <li><div><div class="title">30 days' grace</div><div class="sub">No rule changes yet. Everyone has a full month to update before activation.</div></div></li>
-          <li><div><div class="title">Active</div><div class="sub">Every upgraded relay switches synchronously at the activation epoch.</div></div></li>
+          <li><div><div class="title">Active</div><div class="sub">Every upgraded node switches synchronously at the activation epoch.</div></div></li>
         </ol>
         <p class="data-note mt-4">From <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/UPGRADES.md">docs/UPGRADES.md</a>. Read more about <a href="https://xcr-credits.org/upgrades/">upgrades and governance</a>.</p>
       </div>

@@ -88,13 +88,13 @@
 <div class="prose">
 <h1>Run a node</h1>
 <div class="chip-row"><span class="chip warning"><svg data-icon="flask" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg>Practice network live</span><span class="chip info"><svg data-icon="info" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>Mainnet from 1 January 2027, 00:00 UTC</span></div>
-<p class="lead">A relay node keeps a copy of the ledger, checks and votes on payments with the other relays, and contributes Proof of Necessary Compute work to earn XCR. You can run one on the practice network today and join mainnet's standby group before launch.</p>
+<p class="lead">A node keeps a copy of the ledger, checks and votes on payments with the other nodes, and contributes Proof of Necessary Compute work to earn XCR. You can run one on the practice network today and join mainnet's standby group before launch.</p>
 <p>For live network status and release checksums, see <a href="https://xcr-credits.net/">xcr-credits.net</a>.</p>
 
 <h2 id="requirements">What you need</h2>
 <ul>
 <li><strong>A computer that stays on</strong>, running Linux, macOS or Windows. Prebuilt node downloads exist for Linux on x86-64 and ARM64; macOS builds come in the full tools bundle; on Windows, build from source. No minimum hardware is published yet.</li>
-<li><strong>A reachable UDP port</strong> so other relays can talk to yours: 9501 on the practice network, 9500 on mainnet. Open it in your firewall and forward it on your router if you're behind one.</li>
+<li><strong>A reachable UDP port</strong> so other nodes can talk to yours: 9501 on the practice network, 9500 on mainnet. Open it in your firewall and forward it on your router if you're behind one.</li>
 <li><strong>Disk space for the data directory</strong>, which holds the ledger's write-ahead log (<code>credit.wal</code>). It grows with the network; <a href="#maintain"><code>compact-wal</code></a> shrinks it.</li>
 <li><strong>CPU time.</strong> Compute shares use half your cores by default, leaving the rest for checking proofs and signatures. A graphics card, if the node finds one, helps with proofs only while there are transactions to prove.</li>
 </ul>
@@ -110,11 +110,11 @@ tar -xzf xcr-node-linux-x86_64.tar.gz
 
 <h2 id="practice">Join the practice network</h2>
 <div class="code-block"><pre><code>./xcr-node peer --testnet --bind 0.0.0.0:9501 --data-dir ./my-testnet-node</code></pre></div>
-<p><code>--bind 0.0.0.0:9501</code> listens on every interface, so other relays can reach you. The node finds the network through its introducer list, catches up, and joins as an active relay. Check it from another terminal:</p>
+<p><code>--bind 0.0.0.0:9501</code> listens on every interface, so other nodes can reach you. The node finds the network through its introducer list, catches up, and joins as an active node. Check it from another terminal:</p>
 <div class="code-block"><pre><code>xcr-cli status --node 127.0.0.1:9501</code></pre></div>
 
 <h2 id="mainnet">Get ready for mainnet</h2>
-<p>A mainnet node started before launch waits in a standby group with the other early relays and starts epoch 0 by itself at 00:00 UTC on 1 January 2027. Nothing is issued before then: genesis supply is zero.</p>
+<p>A mainnet node started before launch waits in a standby group with the other early nodes and starts epoch 0 by itself at 00:00 UTC on 1 January 2027. Nothing is issued before then: genesis supply is zero.</p>
 <div class="code-block"><pre><code>./xcr-node genesis-status
 ./xcr-node peer --mainnet --bind 0.0.0.0:9500 --data-dir ./my-mainnet-node</code></pre></div>
 <p><code>genesis-status</code> shows the countdown and whether the launch gate is open. Use a separate data directory for each network.</p>
@@ -130,12 +130,12 @@ tar -xzf xcr-node-linux-x86_64.tar.gz
 <tr><td><code>--seed &lt;host:port&gt;</code></td><td>the nodes it met last time, then the built-in ones</td><td>A node to start from. Repeat it for several.</td></tr>
 <tr><td><code>--threads &lt;n&gt;</code></td><td>half the cores (1 to 32)</td><td>How many CPU threads compute shares.</td></tr>
 <tr><td><code>--no-gpu</code></td><td></td><td>Don't use a graphics card for proofs.</td></tr>
-<tr><td><code>--min-quorum-peers &lt;n&gt;</code></td><td><code>3</code></td><td>How many relays' shares an epoch needs before it can be sealed. Leave it alone on public networks.</td></tr>
+<tr><td><code>--min-quorum-peers &lt;n&gt;</code></td><td><code>3</code></td><td>How many nodes' shares an epoch needs before it can be sealed. Leave it alone on public networks.</td></tr>
 <tr><td><code>--epoch-ms &lt;ms&gt;</code></td><td><code>60000</code></td><td>Epoch length, for local development networks. Leave it alone on public networks.</td></tr>
 <tr><td><code>--genesis-beacon</code>, <code>--genesis-headline</code></td><td></td><td>For the mainnet launch ceremony only.</td></tr>
 </tbody>
 </table></div>
-<p>Two environment variables help in containers: <code>XCR_SEED_PEERS=host1:9501,host2:9501</code> adds extra introducer peers, and <code>XCR_MINER_THREADS=4</code> sets the relay compute threads.</p>
+<p>Two environment variables help in containers: <code>XCR_SEED_PEERS=host1:9501,host2:9501</code> adds extra introducer peers, and <code>XCR_MINER_THREADS=4</code> sets the node compute threads.</p>
 <h3 id="finding-peers">How a node finds the network</h3>
 <p>A node needs one address to start from, and after that no particular one. On its first start it introduces itself to a few nodes built into the release, or to the ones you give with <code>--seed</code>. They tell it about others, and it keeps talking to whoever answers. It saves the nodes it met in <code>peers.txt</code> in its data directory and starts from those next time, so once it has run it needs neither the built-in list nor any one server.</p>
 <p>A node only listens to peers on its own network and run: until a peer's first message names the same chain and run, nothing else it sends is taken. Wallets work the same way. A wallet asks a few nodes for introductions (<code>GetPeers</code>), takes only a couple of peers from any one introducer or network range, keeps its own list, and checks what one node tells it against another introduced by someone else.</p>
@@ -162,7 +162,7 @@ journalctl -u xcr-node -f</code></pre></div>
 <h2 id="upgrade">Upgrade</h2>
 <p>Nodes on <code>xcr-node peer</code> default to <code>--auto-update=canary</code>: they receive post-quantum signed <code>XCR_NODE_RELEASE_V1</code> manifests over the P2P mesh, fetch and Merkle-verify <code>32 KiB</code> chunks from peers without relying on any central server, run <code>--self-check</code> in an isolated subprocess, and roll out in deterministic <code>1% &rarr; 10% &rarr; 100%</code> canary health waves with automatic <code>.prev</code> watchdog rollback. You always stay sovereign via <code>--auto-update=&lt;canary|locked-in|stage|eager|off&gt;</code> (or <code>XCR_AUTO_UPDATE</code>), and can inspect live rollout and 85% compute-signalling progress with <code>xcr-cli node-update-status --node &lt;ip:port&gt;</code>.</p>
 <ul>
-<li><strong>Practice-network relays (manual script):</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can also run the redeploy script on the server as the user that owns the node. It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
+<li><strong>Practice-network nodes (manual script):</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can also run the redeploy script on the server as the user that owns the node. It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
 </ul>
 <div class="code-block"><pre><code>curl -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/main/scripts/redeploy-testnet-node.sh | sh</code></pre></div>
 <ul>
