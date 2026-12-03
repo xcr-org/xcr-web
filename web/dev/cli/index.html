@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">183 commands, 106 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">194 commands, 110 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -320,6 +320,61 @@
 <h3><code>copilot-undo-code</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Prints a code (<code>xcrundo1_…</code>) that lets whoever holds it cancel one shielded payment back to you, and nothing else.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--out &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-enrol">
+<h3><code>sos-enrol</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>From your real wallet: makes someone a guardian of your decoy (duress PIN) wallet. Writes a sealed pack for them, signs the cancellations they may use on the decoy vault's withdrawals, and fills the courier account that pays for alarms.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--out &lt;file&gt;</code> <code>--name &lt;text&gt;</code> <code>--as &lt;text&gt;</code> <code>--tickets &lt;text&gt;</code> <code>--first-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-fund">
+<h3><code>sos-fund</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Tops up the courier account that pays for each SOS, so the decoy's own balance never moves.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--amount &lt;XCR&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-sweep">
+<h3><code>sos-sweep</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Brings back whatever is left in the courier account to your real wallet.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-status">
+<h3><code>sos-status</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows your guardians, how many cancellations each still holds and how many alarms the courier can pay for.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--duress-pin &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-threshold">
+<h3><code>sos-threshold</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Sets how large a payment made under the duress PIN must be before guardians are told (any payment, unless you say).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-remove">
+<h3><code>sos-remove</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Stops telling a guardian. The cancellations they already hold stay valid until the vault has passed those withdrawal numbers.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-drill">
+<h3><code>sos-drill</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Sends a test SOS: each guardian's next <code>sos-watch</code> reports a drill and cancels nothing.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-guard-add">
+<h3><code>sos-guard-add</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>On the guardian's wallet: accepts a guardian pack (<code>--code</code>).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--name &lt;text&gt;</code> <code>--code &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-guard-list">
+<h3><code>sos-guard-list</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>On the guardian's wallet: shows who you guard and every SOS received.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-guard-remove">
+<h3><code>sos-guard-remove</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>On the guardian's wallet: stops guarding someone and forgets their pack.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-sos-watch">
+<h3><code>sos-watch</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>On the guardian's wallet: collects new SOS notes and cancels the withdrawal they name. <code>--delay-secs</code> holds the cancellation back so it is not seen to vanish at once.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--delay-secs &lt;seconds&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-copilot-undo">
 <h3><code>copilot-undo</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -1040,15 +1095,15 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">123</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">123</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">129</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">129</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">118</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">127</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
-<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">41</td></tr>
+<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">43</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
-<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">33</td></tr>
+<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">34</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
@@ -1059,7 +1114,7 @@
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">5</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">6</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
@@ -1121,11 +1176,15 @@
 <tr><td><code>--grace-epochs</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--deeds-index</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--headers</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">8</td></tr>
 <tr><td><code>--group</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
-<tr><td><code>--as</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
-<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
+<tr><td><code>--as</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--split</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--duress-pin</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--tickets</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--first-id</code></td><td>id</td><td><code>0</code></td><td class="num">1</td></tr>
+<tr><td><code>--delay-secs</code></td><td>seconds</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>

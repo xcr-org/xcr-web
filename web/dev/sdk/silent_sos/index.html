@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::silent_sos · Credits for developers</title>
+<meta name="description" content="Silent guardian SOS: a wallet opened with the duress PIN quietly tells chosen guardians, who can cancel the decoy vault's withdrawals with cancellations signed in advance.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">silent_sos</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">silent_sos</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::silent_sos</code></h1>
+<p class="lead">Silent guardian SOS: a wallet opened with the duress PIN quietly tells chosen guardians, who can cancel the decoy vault's withdrawals with cancellations signed in advance.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/silent_sos.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="SosError">
+<h3><code>xcr_sdk::SosError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum SosError</code></pre>
+<p>Why something here was refused.</p>
+<details class="members"><summary>Variants and methods (9)</summary><ul>
+<li><code>Malformed</code><br><span class="muted">The text or file isn't what it should be, or isn't for this wallet.</span></li>
+<li><code>BadLabel</code><br><span class="muted">A name is empty or too long.</span></li>
+<li><code>TooManyGuardians</code><br><span class="muted">The wallet already has <code>MAX_SOS_GUARDIANS</code> guardians.</span></li>
+<li><code>AlreadyEnrolled</code><br><span class="muted">A guardian with this name or address is enrolled already.</span></li>
+<li><code>NotFound</code><br><span class="muted">No guardian or owner has this name.</span></li>
+<li><code>BadTicketCount</code><br><span class="muted">The number of cancellations asked for is zero or more than <code>MAX_SOS_TICKETS</code>.</span></li>
+<li><code>BadAddress</code><br><span class="muted">The guardian's private address has a key that can't be used.</span></li>
+<li><code>BadSignature</code><br><span class="muted">The pack's cancellations aren't signed by the vault's own key.</span></li>
+<li><code>TooManyWards</code><br><span class="muted">The book already holds <code>MAX_SOS_WARDS</code> owners.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosReason">
+<h3><code>xcr_sdk::SosReason</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum SosReason</code></pre>
+<p>Why an SOS was sent.</p>
+<details class="members"><summary>Variants and methods (5)</summary><ul>
+<li><code>VaultWithdrawal</code><br><span class="muted">A Safety Vault withdrawal was queued under the duress PIN.</span></li>
+<li><code>Transfer</code><br><span class="muted">A payment was sent under the duress PIN. Nothing can be cancelled; the guardian is told.</span></li>
+<li><code>Drill</code><br><span class="muted">The owner is testing that the guardian's wallet hears them. Nothing is cancelled.</span></li>
+<li><code>pub const fn from_u8(v: u8) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub const fn describe(self) -&gt; &amp;'static str</code><br><span class="muted">A few words for the guardian's screen.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosMessage">
+<h3><code>xcr_sdk::SosMessage</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SosMessage</code></pre>
+<p>One SOS: which vault, which withdrawal, when and why.</p>
+<details class="members"><summary>Public fields and methods (8)</summary><ul>
+<li><code>pub reason: SosReason</code></li>
+<li><code>pub vault_tag: [u8; 6]</code><br><span class="muted"><code>sos_vault_tag</code> of the vault's owner.</span></li>
+<li><code>pub withdrawal_id: u64</code><br><span class="muted">The queued withdrawal to cancel. <code>0</code>: the sender couldn't tell which, or there is none.</span></li>
+<li><code>pub time_unix: u64</code><br><span class="muted">When it was sent (unix seconds, by the sender's clock).</span></li>
+<li><code>pub nonce: [u8; 8]</code><br><span class="muted">Random, so that the same message is never accepted twice.</span></li>
+<li><code>pub fn new(reason: SosReason, owner: &amp;Address, withdrawal_id: u64, time_unix: u64, nonce: [u8; 8]) -&gt; Self</code></li>
+<li><code>pub fn to_memo(&amp;self, key: &amp;[u8; 32]) -&gt; String</code><br><span class="muted">The message as a payment note: always <code>SOS_MEMO_CHARS</code> characters, authenticated with the secret <code>key</code> the owner shares with this one guardian.</span></li>
+<li><code>pub fn from_memo(memo: &amp;str, key: &amp;[u8; 32]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads a note as an SOS authenticated with <code>key</code>. <code>None</code> if it isn't one, was changed, or was made with another key.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CancelTicket">
+<h3><code>xcr_sdk::CancelTicket</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct CancelTicket</code></pre>
+<p>The vault owner's signed cancellation of one withdrawal number, made before that withdrawal exists. Whoever holds it can cancel that one withdrawal while it is queued, and nothing else.</p>
+<details class="members"><summary>Public fields and methods (6)</summary><ul>
+<li><code>pub withdrawal_id: u64</code></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub signature: Vec&lt;u8&gt;</code><br><span class="muted">The owner's account-key signature over <code>Self::tx_id</code>.</span></li>
+<li><code>pub fn sign(owner: &amp;mut Keypair, withdrawal_id: u64, salt: [u8; 16]) -&gt; Self</code><br><span class="muted">Signs the cancellation of <code>withdrawal_id</code> with the vault owner's account key.</span></li>
+<li><code>pub fn tx_id(&amp;self, owner: &amp;Address) -&gt; Hash32</code><br><span class="muted">The cancellation's transaction id: what the network checks the signature against.</span></li>
+<li><code>pub fn verify(&amp;self, owner_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted"><code>true</code> if the network would accept this as <code>owner_pubkey</code>'s own cancellation.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="GuardianPack">
+<h3><code>xcr_sdk::GuardianPack</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct GuardianPack</code></pre>
+<p>What an owner gives one guardian at enrolment: which vault, the secret their messages are authenticated with, and the signed cancellations. Sealed to the guardian's private address, so it can travel by any means.</p>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<li><code>pub owner_label: String</code><br><span class="muted">What the owner calls themself, for the guardian's list.</span></li>
+<li><code>pub owner_pubkey: PublicKey</code><br><span class="muted">The account key of the vault to guard. Its address is the vault's owner.</span></li>
+<li><code>pub key: [u8; 32]</code><br><span class="muted">Authenticates this owner's messages to this guardian.</span></li>
+<li><code>pub tickets: Vec&lt;CancelTicket&gt;</code></li>
+<li><code>pub created_unix: u64</code></li>
+<li><code>pub fn create(owner: &amp;mut Keypair, owner_label: &amp;str, key: [u8; 32], first_id: u64, count: u16, mut salts: impl FnMut() -&gt; [u8; 16], created_unix: u64) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Makes a pack: signs <code>count</code> cancellations, for withdrawal numbers <code>first_id</code> onward, with the vault owner's account key. <code>salts</code> gives each cancellation's salt.</span></li>
+<li><code>pub fn owner(&amp;self) -&gt; Address</code><br><span class="muted">The vault's owner.</span></li>
+<li><code>pub fn seal(&amp;self, to: &amp;StealthMetaAddress, entropy: [u8; 32]) -&gt; Result&lt;String, SosError&gt;</code><br><span class="muted">Seals the pack to the guardian's private address and returns it as text (<code>SOS_PACK_PREFIX</code> and url-safe base64). <code>entropy</code> must be fresh random bytes.</span></li>
+<li><code>pub fn open(code: &amp;str, guardian: &amp;StealthKeypair) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Opens a pack sealed to <code>guardian</code>'s private address and checks every cancellation in it is signed by the vault's own key.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosGuardian">
+<h3><code>xcr_sdk::SosGuardian</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SosGuardian</code></pre>
+<p>One enrolled guardian, as the owner's kit remembers them.</p>
+<details class="members"><summary>Public fields and methods (7)</summary><ul>
+<li><code>pub label: String</code></li>
+<li><code>pub meta: StealthMetaAddress</code><br><span class="muted">Where their SOS is sent.</span></li>
+<li><code>pub key: [u8; 32]</code><br><span class="muted">Authenticates messages to this guardian.</span></li>
+<li><code>pub first_ticket: u64</code><br><span class="muted">The first withdrawal number they can cancel, and how many from there.</span></li>
+<li><code>pub tickets: u16</code></li>
+<li><code>pub enrolled_unix: u64</code></li>
+<li><code>pub fn covers(&amp;self, withdrawal_id: u64) -&gt; bool</code><br><span class="muted"><code>true</code> if this guardian holds a cancellation for <code>withdrawal_id</code>.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosKit">
+<h3><code>xcr_sdk::SosKit</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SosKit</code></pre>
+<p>Everything a wallet opened with the duress PIN needs to raise the alarm.</p>
+<details class="members"><summary>Public fields and methods (6)</summary><ul>
+<li><code>pub guardians: Vec&lt;SosGuardian&gt;</code></li>
+<li><code>pub min_transfer: Amount</code><br><span class="muted">A payment of at least this much, made under the duress PIN, raises the alarm too. Zero: every payment does.</span></li>
+<li><code>pub fn enrol(&amp;mut self, guardian: SosGuardian) -&gt; Result&lt;(), SosError&gt;</code><br><span class="muted">Adds a guardian. Names and addresses must be new.</span></li>
+<li><code>pub fn remove(&amp;mut self, label: &amp;str) -&gt; Result&lt;SosGuardian, SosError&gt;</code><br><span class="muted">Forgets the guardian called <code>label</code>. The cancellations they hold stay valid: see <code>docs/GETTING_STARTED.md</code> (&quot;Silent SOS&quot;).</span></li>
+<li><code>pub fn seal(&amp;self, seed: &amp;[u8; 32], entropy: [u8; 32]) -&gt; Vec&lt;u8&gt;</code><br><span class="muted">Seals the kit with <code>seed</code> (the decoy wallet's) as exactly <code>SOS_KIT_FILE_LEN</code> bytes, whatever it holds. <code>entropy</code> must be fresh random bytes.</span></li>
+<li><code>pub fn open(raw: &amp;[u8], seed: &amp;[u8; 32]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Opens a kit file with <code>seed</code>. <code>None</code> for random bytes, another wallet's kit, or a file that was changed: the three can't be told apart.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Ward">
+<h3><code>xcr_sdk::silent_sos::Ward</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct Ward</code></pre>
+<p>An owner this wallet guards.</p>
+<details class="members"><summary>Public fields and methods (7)</summary><ul>
+<li><code>pub label: String</code></li>
+<li><code>pub owner_pubkey: PublicKey</code></li>
+<li><code>pub key: [u8; 32]</code></li>
+<li><code>pub tickets: Vec&lt;CancelTicket&gt;</code></li>
+<li><code>pub added_unix: u64</code></li>
+<li><code>pub fn owner(&amp;self) -&gt; Address</code><br><span class="muted">The guarded vault's owner.</span></li>
+<li><code>pub fn ticket_for(&amp;self, withdrawal_id: u64) -&gt; Option&lt;&amp;CancelTicket&gt;</code><br><span class="muted">The signed cancellation of <code>withdrawal_id</code>, if this guardian holds one.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="AlertState">
+<h3><code>xcr_sdk::AlertState</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum AlertState</code></pre>
+<p>What became of an SOS on the guardian's side.</p>
+<details class="members"><summary>Variants and methods (5)</summary><ul>
+<li><code>Waiting</code><br><span class="muted">A withdrawal is to be cancelled and hasn't been yet.</span></li>
+<li><code>Cancelled</code><br><span class="muted">Cancelled: this much went back into the vault.</span></li>
+<li><code>NotQueued</code><br><span class="muted">Nothing to cancel: the withdrawal isn't queued (cancelled already, paid out, or never there).</span></li>
+<li><code>NoTicket</code><br><span class="muted">The withdrawal is queued but this guardian holds no cancellation for its number.</span></li>
+<li><code>Noted</code><br><span class="muted">Nothing to cancel by its nature (a payment, or a drill). The guardian was told.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosAlert">
+<h3><code>xcr_sdk::SosAlert</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SosAlert</code></pre>
+<p>One SOS a guardian received and accepted.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub owner: Address</code><br><span class="muted">The vault's owner.</span></li>
+<li><code>pub message: SosMessage</code></li>
+<li><code>pub received_unix: u64</code><br><span class="muted">When this wallet first saw it.</span></li>
+<li><code>pub state: AlertState</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SosVerdict">
+<h3><code>xcr_sdk::SosVerdict</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum SosVerdict</code></pre>
+<p>What a guardian's wallet makes of one payment note.</p>
+<details class="members"><summary>Variants and methods (7)</summary><ul>
+<li><code>NotSos</code><br><span class="muted">An ordinary note.</span></li>
+<li><code>Forged</code><br><span class="muted">Shaped like an SOS but not from anyone this wallet guards. Ignored.</span></li>
+<li><code>Stale</code><br><span class="muted">From an owner this wallet guards, but dated more than <code>SOS_FRESHNESS_SECS</code> ago. Ignored.</span></li>
+<li><code>FromTheFuture</code><br><span class="muted">From an owner this wallet guards, but dated in the future. Ignored.</span></li>
+<li><code>Replayed</code><br><span class="muted">This very message was accepted before. Ignored.</span></li>
+<li><code>JudgedBefore</code><br><span class="muted">This very note was refused before (forged or stale) and reported then. Ignored, silently.</span></li>
+<li><code>Accepted</code><br><span class="muted">New and genuine: now <code>alerts[index]</code>.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="GuardianBook">
+<h3><code>xcr_sdk::GuardianBook</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct GuardianBook</code></pre>
+<p>Everything a guardian's wallet keeps: the owners it guards and the alarms it has heard.</p>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<li><code>pub wards: Vec&lt;Ward&gt;</code></li>
+<li><code>pub alerts: Vec&lt;SosAlert&gt;</code></li>
+<li><code>pub judged: Vec&lt;[u8; 16]&gt;</code><br><span class="muted">Fingerprints of the notes refused as forged or stale, oldest first, at most <code>MAX_JUDGED_NOTES</code>: a payment stays on the network's list until it is claimed, and its note should be reported once, not on every look.</span></li>
+<li><code>pub fn add_ward(&amp;mut self, pack: GuardianPack, label: Option&lt;&amp;str&gt;, now_unix: u64) -&gt; Result&lt;&amp;Ward, SosError&gt;</code><br><span class="muted">Starts guarding the vault a pack names, under <code>label</code> (the pack's own name for its owner when <code>None</code>). A newer pack for a vault already guarded replaces the older one.</span></li>
+<li><code>pub fn remove_ward(&amp;mut self, label: &amp;str) -&gt; Result&lt;Ward, SosError&gt;</code><br><span class="muted">Stops guarding the owner called <code>label</code>.</span></li>
+<li><code>pub fn ward(&amp;self, owner: &amp;Address) -&gt; Option&lt;&amp;Ward&gt;</code><br><span class="muted">The ward that owns <code>owner</code>'s vault.</span></li>
+<li><code>pub fn receive(&amp;mut self, memo: &amp;str, now_unix: u64) -&gt; SosVerdict</code><br><span class="muted">Judges one decrypted payment note at <code>now_unix</code>, and records it if it is a new, genuine, fresh SOS from an owner this wallet guards.</span></li>
+<li><code>pub fn seal(&amp;self, seed: &amp;[u8; 32], entropy: [u8; 32]) -&gt; Vec&lt;u8&gt;</code><br><span class="muted">Seals the book with the guardian's <code>seed</code>. <code>entropy</code> must be fresh random bytes.</span></li>
+<li><code>pub fn open(sealed: &amp;[u8], seed: &amp;[u8; 32]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Opens a sealed book. <code>None</code> if it isn't this wallet's or was changed.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="sos_courier_seed">
+<h3><code>xcr_sdk::sos_courier_seed</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sos_courier_seed(decoy_seed: &amp;[u8; 32]) -&gt; [u8; 32]</code></pre>
+<p>The seed of the courier account that pays for a decoy wallet's SOS payments, so that the decoy's own balance never shows them. Anyone with the decoy's seed can work it out; nothing on the network connects the two accounts.</p>
+</article>
+<article class="ref-item" id="sos_vault_tag">
+<h3><code>xcr_sdk::sos_vault_tag</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sos_vault_tag(owner: &amp;Address) -&gt; [u8; 6]</code></pre>
+<p>The six bytes that name a vault inside a message.</p>
+</article>
+<article class="ref-item" id="looks_like_sos_memo">
+<h3><code>xcr_sdk::looks_like_sos_memo</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn looks_like_sos_memo(memo: &amp;str) -&gt; bool</code></pre>
+<p><code>true</code> if a note has the shape of an SOS message. Says nothing about who made it.</p>
+</article>
+<article class="ref-item" id="sos_cover_bytes">
+<h3><code>xcr_sdk::sos_cover_bytes</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sos_cover_bytes() -&gt; Vec&lt;u8&gt;</code></pre>
+<p>A kit file's worth of random bytes: what a wallet with no guardians keeps in its place.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="SOS_MESSAGE_BYTES">
+<h3><code>xcr_sdk::silent_sos::SOS_MESSAGE_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_MESSAGE_BYTES: usize</code></pre>
+<p>Bytes of an SOS message before base64.</p>
+</article>
+<article class="ref-item" id="SOS_MEMO_CHARS">
+<h3><code>xcr_sdk::SOS_MEMO_CHARS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_MEMO_CHARS: usize</code></pre>
+<p>Characters of an SOS message as a payment note: the longest note there is.</p>
+</article>
+<article class="ref-item" id="MAX_SOS_GUARDIANS">
+<h3><code>xcr_sdk::MAX_SOS_GUARDIANS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_SOS_GUARDIANS: usize</code></pre>
+<p>Most guardians one wallet can enrol.</p>
+</article>
+<article class="ref-item" id="SOS_KIT_FILE_LEN">
+<h3><code>xcr_sdk::SOS_KIT_FILE_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_KIT_FILE_LEN: usize</code></pre>
+<p>Size of the owner's kit file, whether it holds guardians or random bytes.</p>
+</article>
+<article class="ref-item" id="DEFAULT_SOS_TICKETS">
+<h3><code>xcr_sdk::DEFAULT_SOS_TICKETS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const DEFAULT_SOS_TICKETS: u16</code></pre>
+<p>Cancellations signed for a guardian unless the owner asks for another number.</p>
+</article>
+<article class="ref-item" id="MAX_SOS_TICKETS">
+<h3><code>xcr_sdk::MAX_SOS_TICKETS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_SOS_TICKETS: u16</code></pre>
+<p>Most cancellations one pack carries (each is a signature of about 5 KB).</p>
+</article>
+<article class="ref-item" id="MAX_SOS_WARDS">
+<h3><code>xcr_sdk::silent_sos::MAX_SOS_WARDS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_SOS_WARDS: usize</code></pre>
+<p>Most owners one guardian's book holds.</p>
+</article>
+<article class="ref-item" id="MAX_SOS_LABEL_BYTES">
+<h3><code>xcr_sdk::silent_sos::MAX_SOS_LABEL_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_SOS_LABEL_BYTES: usize</code></pre>
+<p>Longest name of a guardian or an owner, in bytes.</p>
+</article>
+<article class="ref-item" id="SOS_FRESHNESS_SECS">
+<h3><code>xcr_sdk::silent_sos::SOS_FRESHNESS_SECS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_FRESHNESS_SECS: u64</code></pre>
+<p>How old an SOS may be and still be acted on: a week, longer than any sensible cooling time.</p>
+</article>
+<article class="ref-item" id="SOS_CLOCK_SLACK_SECS">
+<h3><code>xcr_sdk::silent_sos::SOS_CLOCK_SLACK_SECS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_CLOCK_SLACK_SECS: u64</code></pre>
+<p>How far ahead of the guardian's clock an SOS may be dated.</p>
+</article>
+<article class="ref-item" id="SOS_PACK_PREFIX">
+<h3><code>xcr_sdk::SOS_PACK_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const SOS_PACK_PREFIX: &amp;str</code></pre>
+<p>What a guardian pack's text starts with.</p>
+</article>
+<article class="ref-item" id="MAX_JUDGED_NOTES">
+<h3><code>xcr_sdk::silent_sos::MAX_JUDGED_NOTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_JUDGED_NOTES: usize</code></pre>
+<p>Most refused notes a guardian's book remembers, so as not to report them again.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>
