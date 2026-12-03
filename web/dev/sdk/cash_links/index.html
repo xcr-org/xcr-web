@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::cash_links · Credits for developers</title>
+<meta name="description" content="PIN cash links (xcrcash1_): send XCR by a link in a message, built on held payments.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">cash_links</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">cash_links</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::cash_links</code></h1>
+<p class="lead">PIN cash links (<code>xcrcash1_</code>): send XCR by a link in a message, built on held payments.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/cash_links.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="CashLinkError">
+<h3><code>xcr_sdk::CashLinkError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum CashLinkError</code></pre>
+<p>Why a cash link, its PIN or its parameters were refused.</p>
+<details class="members"><summary>Variants and methods (14)</summary><ul>
+<li><code>NotACashLink</code><br><span class="muted">The text is neither <code>xcrcash1_…</code> nor an <code>https://…/claim#k=…</code> URL.</span></li>
+<li><code>SecretInQuery</code><br><span class="muted">The URL carries the code in its query (<code>?k=</code>), which is sent to the server. Such a link has already shown its secret to the host and must not be trusted or claimed as safe.</span></li>
+<li><code>Malformed</code><br><span class="muted">The code is not base64url, or not the right length.</span></li>
+<li><code>BadChecksum</code><br><span class="muted">The code was cut short or altered in transit.</span></li>
+<li><code>UnsupportedVersion</code><br><span class="muted">The link was made by a newer wallet.</span></li>
+<li><code>BadKdfRounds</code><br><span class="muted">The number of derivation rounds is 0 or above <code>CASH_LINK_MAX_KDF_ROUNDS</code>.</span></li>
+<li><code>PinRequired</code><br><span class="muted">The link needs a PIN and none was given.</span></li>
+<li><code>PinNotExpected</code><br><span class="muted">The link has no PIN and one was given.</span></li>
+<li><code>PinTooShort</code><br><span class="muted">The PIN is shorter than <code>CASH_LINK_MIN_PIN_CHARS</code>.</span></li>
+<li><code>PinTooLong</code><br><span class="muted">The PIN is longer than <code>CASH_LINK_MAX_PIN_BYTES</code>.</span></li>
+<li><code>PinNotPlainText</code><br><span class="muted">The PIN has a character outside printable ASCII.</span></li>
+<li><code>BadHost</code><br><span class="muted">The host for the URL form is not a plain host name.</span></li>
+<li><code>BadAmount</code><br><span class="muted">The amount is zero, or too large once the sweep's fee is added.</span></li>
+<li><code>NothingToSweep</code><br><span class="muted">The one-time account holds no more than the fee, so there is nothing to sweep.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CashLink">
+<h3><code>xcr_sdk::CashLink</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct CashLink</code></pre>
+<p>Everything a cash link carries. <code>secret</code> is the only secret; the rest are the held payment's id and the sender's hints.</p>
+<details class="members"><summary>Public fields and methods (12)</summary><ul>
+<li><code>pub secret: [u8; 32]</code><br><span class="muted">The random link secret. Together with the PIN it derives the one-time account's key.</span></li>
+<li><code>pub claim_id: Hash32</code><br><span class="muted">Id of the held payment that funds the link.</span></li>
+<li><code>pub sender: Address</code><br><span class="muted">Hint: who sent it. Also lets a wallet see whether the sender has taken it back.</span></li>
+<li><code>pub amount: Amount</code><br><span class="muted">Hint: the amount held. The claimer receives this less one network fee for the sweep.</span></li>
+<li><code>pub expiry_unix: u64</code><br><span class="muted">Hint: when the sender may take it back (Unix seconds).</span></li>
+<li><code>pub pin_required: bool</code><br><span class="muted">Whether the seed derivation takes a PIN.</span></li>
+<li><code>pub kdf_rounds: u8</code><br><span class="muted">Passes of the keystore function per derivation.</span></li>
+<li><code>pub fn to_text(&amp;self) -&gt; String</code><br><span class="muted">The text form, <code>xcrcash1_&lt;code&gt;</code>, for channels that do not carry URLs.</span></li>
+<li><code>pub fn to_url(&amp;self, host: &amp;str) -&gt; Result&lt;String, CashLinkError&gt;</code><br><span class="muted">The URL form, <code>https://&lt;host&gt;/claim#k=&lt;code&gt;</code>. The code is in the fragment, which is never part of an HTTP request. <code>host</code> is a host name with an optional port and nothing else.</span></li>
+<li><code>pub fn parse(text: &amp;str) -&gt; Result&lt;Self, CashLinkError&gt;</code><br><span class="muted">Reads either form of a cash link. Surrounding whitespace, and line breaks a messenger put inside the code, are ignored.</span></li>
+<li><code>pub fn claim_seed(&amp;self, pin: Option&lt;&amp;str&gt;) -&gt; Result&lt;ZeroizingSeed, CashLinkError&gt;</code><br><span class="muted">The one-time claim seed for this link and <code>pin</code>. Refuses a missing PIN on a link that needs one, and a PIN on a link that has none, instead of deriving an account that can only be empty. A wrong PIN is not an error here: it cannot be told from a right one without the chain.</span></li>
+<li><code>pub fn net_amount(&amp;self, fee: Amount) -&gt; Option&lt;Amount&gt;</code><br><span class="muted">What the claimer ends up with if the amount hint is true: the amount held less <code>fee</code> for the sweep. <code>None</code> when the hint does not cover the fee.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SignedCashLink">
+<h3><code>xcr_sdk::SignedCashLink</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedCashLink</code></pre>
+<p>A cash link and the signed held payment that funds it, ready to send to a node as a <code>CreateHeldPayment</code> request.</p>
+<details class="members"><summary>Public fields and methods (6)</summary><ul>
+<li><code>pub link: CashLink</code><br><span class="muted">The link to give to the recipient.</span></li>
+<li><code>pub one_time_address: Address</code><br><span class="muted">The one-time account the held payment is for.</span></li>
+<li><code>pub sender_pubkey: PublicKey</code></li>
+<li><code>pub fee: Amount</code><br><span class="muted">Fee of the held payment itself.</span></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub sig65: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SignedCashLinkClaim">
+<h3><code>xcr_sdk::SignedCashLinkClaim</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedCashLinkClaim</code></pre>
+<p>The one-time account's signed claim of a link's held payment: the fields of a <code>ClaimOrReclaimHeldPayment</code> request.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub claim_id: Hash32</code></li>
+<li><code>pub actor: Address</code><br><span class="muted">The one-time account: the only address the node will pay this claim to.</span></li>
+<li><code>pub actor_pubkey: PublicKey</code></li>
+<li><code>pub sig65: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SignedCashLinkSweep">
+<h3><code>xcr_sdk::SignedCashLinkSweep</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedCashLinkSweep</code></pre>
+<p>The one-time account's signed payment of everything it holds to the claimer's real address: the fields of a <code>CreateHeldPayment</code> request, which <code>destination</code> then claims.</p>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<li><code>pub sweep_id: Hash32</code><br><span class="muted">Id of the sweep's held payment: what <code>destination</code> claims.</span></li>
+<li><code>pub one_time_address: Address</code></li>
+<li><code>pub one_time_pubkey: PublicKey</code></li>
+<li><code>pub destination: Address</code></li>
+<li><code>pub amount: Amount</code><br><span class="muted">What <code>destination</code> receives: the one-time account's balance less <code>fee</code>.</span></li>
+<li><code>pub expiry_unix: u64</code></li>
+<li><code>pub fee: Amount</code></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub sig65: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="normalize_cash_link_pin">
+<h3><code>xcr_sdk::normalize_cash_link_pin</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn normalize_cash_link_pin(pin: &amp;str) -&gt; Result&lt;&amp;str, CashLinkError&gt;</code></pre>
+<p>The PIN as it enters the derivation: surrounding whitespace removed, then <code>CASH_LINK_MIN_PIN_CHARS</code> to <code>CASH_LINK_MAX_PIN_BYTES</code> printable ASCII characters, compared exactly (upper and lower case differ).</p>
+</article>
+<article class="ref-item" id="derive_cash_link_seed">
+<h3><code>xcr_sdk::derive_cash_link_seed</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn derive_cash_link_seed(secret: &amp;[u8; 32], pin: Option&lt;&amp;str&gt;, kdf_rounds: u8) -&gt; Result&lt;ZeroizingSeed, CashLinkError&gt;</code></pre>
+<p>Derives a cash link's one-time claim seed from its secret and optional PIN.</p>
+</article>
+<article class="ref-item" id="cash_link_address">
+<h3><code>xcr_sdk::cash_link_address</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn cash_link_address(claim_seed: &amp;ZeroizingSeed) -&gt; Address</code></pre>
+<p>The address of the one-time account a claim seed controls.</p>
+</article>
+<article class="ref-item" id="sign_cash_link_create">
+<h3><code>xcr_sdk::sign_cash_link_create</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_cash_link_create(sender_seed: &amp;[u8; 32], link_secret: [u8; 32], pin: Option&lt;&amp;str&gt;, gift_amount: Amount, expiry_unix: u64, fee: Amount, salt: [u8; 16], kdf_rounds: u8) -&gt; Result&lt;SignedCashLink, CashLinkError&gt;</code></pre>
+<p>Builds a cash link worth <code>gift_amount</code> to its claimer and signs the held payment that funds it from the wallet of <code>sender_seed</code>.</p>
+</article>
+<article class="ref-item" id="sign_cash_link_claim">
+<h3><code>xcr_sdk::sign_cash_link_claim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_cash_link_claim(claim_seed: &amp;ZeroizingSeed, claim_id: &amp;Hash32) -&gt; SignedCashLinkClaim</code></pre>
+<p>Signs the claim of a link's held payment with the one-time key.</p>
+</article>
+<article class="ref-item" id="sign_cash_link_sweep">
+<h3><code>xcr_sdk::sign_cash_link_sweep</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_cash_link_sweep(claim_seed: &amp;ZeroizingSeed, destination: &amp;Address, balance: Amount, fee: Amount) -&gt; Result&lt;SignedCashLinkSweep, CashLinkError&gt;</code></pre>
+<p>Signs the sweep of the one-time account's whole <code>balance</code> to <code>destination</code>.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="CASH_LINK_PREFIX">
+<h3><code>xcr_sdk::CASH_LINK_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_PREFIX: &amp;str</code></pre>
+<p>Prefix of a cash link's text form. Not to be confused with <code>xcrclaim1_</code>, an endorsement proof (<code>crate::ENDORSEMENT_PROOF_PREFIX</code>): neither parser accepts the other's prefix.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_VERSION">
+<h3><code>xcr_sdk::CASH_LINK_VERSION</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_VERSION: u8</code></pre>
+<p>Version of the link code and of the seed derivation it names. A link with any other version is refused rather than guessed at.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_DEFAULT_HOST">
+<h3><code>xcr_sdk::CASH_LINK_DEFAULT_HOST</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_DEFAULT_HOST: &amp;str</code></pre>
+<p>Host used for the URL form when the caller names none.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_URL_PATH">
+<h3><code>xcr_sdk::CASH_LINK_URL_PATH</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_URL_PATH: &amp;str</code></pre>
+<p>Path of the claim page in the URL form.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_DEFAULT_EXPIRY_SECS">
+<h3><code>xcr_sdk::CASH_LINK_DEFAULT_EXPIRY_SECS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_DEFAULT_EXPIRY_SECS: u64</code></pre>
+<p>How long a cash link can be claimed before the sender may take it back: 7 days.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_DEFAULT_KDF_ROUNDS">
+<h3><code>xcr_sdk::CASH_LINK_DEFAULT_KDF_ROUNDS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_DEFAULT_KDF_ROUNDS: u8</code></pre>
+<p>Default number of chained passes of the 16 MiB keystore function per derivation.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_MAX_KDF_ROUNDS">
+<h3><code>xcr_sdk::CASH_LINK_MAX_KDF_ROUNDS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_MAX_KDF_ROUNDS: u8</code></pre>
+<p>Most passes a link may ask for. A link is untrusted input: without a cap, a hostile link could make a wallet work for a long time before it finds out the link is worthless.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_MIN_PIN_CHARS">
+<h3><code>xcr_sdk::CASH_LINK_MIN_PIN_CHARS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_MIN_PIN_CHARS: usize</code></pre>
+<p>Shortest PIN, in characters.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_MAX_PIN_BYTES">
+<h3><code>xcr_sdk::CASH_LINK_MAX_PIN_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_MAX_PIN_BYTES: usize</code></pre>
+<p>Longest PIN or passphrase, in bytes.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_SWEEP_EXPIRY">
+<h3><code>xcr_sdk::CASH_LINK_SWEEP_EXPIRY</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_SWEEP_EXPIRY: u64</code></pre>
+<p>Expiry of the sweep's held payment: never. Only its recipient (the claimer's real address) can ever take it; the one-time account that made it can never reclaim it.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_REFUND_IS_MANUAL">
+<h3><code>xcr_sdk::CASH_LINK_REFUND_IS_MANUAL</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_REFUND_IS_MANUAL: bool</code></pre>
+<p>An unclaimed cash link is refunded only when the sender sends the reclaim transaction after the expiry (<code>crate::sign_held_payment_claim</code> with the sender's own seed). Wallets branch on this constant where they offer &quot;take back&quot;: when the network refunds expired held payments by itself at an epoch seal, it becomes <code>false</code> and that step goes away.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

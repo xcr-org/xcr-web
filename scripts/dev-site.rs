@@ -362,6 +362,7 @@ const SDK_MODULES: &[(&str, &str)] = &[
     ("cancellable_sends", "Payments with a short cancel window, during which only the sender can take them back."),
     ("century_backup", "Language-neutral Reed–Solomon <code>RS(44, 36)</code> numeric seed plate that self-heals corroded or misread groups over multi-century storage."),
     ("checkout", "What a shop hands a wallet: covered-fee requests, pay buttons and invoices priced in a local currency, plus a small HTTP client."),
+    ("cash_links", "PIN cash links (<code>xcrcash1_</code>): send XCR by a link in a message, built on held payments."),
     ("checks", "Checks (<code>xcrcheck1_</code>): the payee takes up to a signed maximum."),
     ("cold_sign", "Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned2_</code>) for a key kept on an offline device. The signed reply is quantum-safe only and is shown as several QR codes."),
     ("credscript", "Scripts that lock XCR under simple, bounded conditions, such as an inheritance with a waiting period."),
