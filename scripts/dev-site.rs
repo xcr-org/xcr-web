@@ -1550,26 +1550,48 @@ fn take_sig(lines: &[&str], k: &mut usize) -> String {
     normalise_sig(s.trim_end_matches('{').trim_end_matches(';').trim_end_matches('}').trim())
 }
 
-/// An SDK module may hand its whole contents on from a sealed crate
-/// (`pub use xcr_contracts::tokens::*;`). The reference documents what the module offers, so
-/// this returns that crate's source for the module, followed by whatever the SDK file adds
-/// itself. The SDK file's own module comment only points at the other crate and is dropped.
-fn follow_glob_reexports(own: &str) -> String {
+/// An SDK module may hand its whole contents on from another crate
+/// (`pub use xcr_contracts::tokens::*;`), or keep them in files of its own
+/// (`mod plans; pub use plans::*;`, with the code in `<module>/plans.rs`). The reference documents
+/// what the module offers, so this returns the source it re-exports, in the order of the
+/// `pub use` lines.
+///
+/// When the contents come from another crate, they are followed by whatever the SDK file adds
+/// itself; its own module comment only points at that crate and is dropped. When they come
+/// from the module's own files, the SDK file comes first, as it is, and the comments of its
+/// files are dropped.
+fn follow_glob_reexports(name: &str, own: &str) -> String {
     let mut followed = String::new();
+    let mut from_other_crate = false;
     for line in own.lines() {
-        let Some(path) = line.trim().strip_prefix("pub use xcr_").and_then(|r| r.strip_suffix("::*;")) else {
+        let Some(path) = line.trim().strip_prefix("pub use ").and_then(|r| r.strip_suffix("::*;")) else {
             continue;
         };
-        let Some((krate, module)) = path.split_once("::") else { continue };
-        if module.contains("::") {
-            continue;
+        if let Some(path) = path.strip_prefix("xcr_") {
+            let Some((krate, module)) = path.split_once("::") else { continue };
+            if module.contains("::") {
+                continue;
+            }
+            let src = read(&format!("crates/xcr-{krate}/src/{module}.rs"));
+            followed.push_str(src.split("#[cfg(test)]").next().unwrap_or(""));
+            followed.push('\n');
+            from_other_crate = true;
+        } else if !path.contains("::") && own.lines().any(|l| l.trim() == format!("mod {path};")) {
+            let src = read(&format!("crates/xcr-sdk/src/{name}/{path}.rs"));
+            for l in src.split("#[cfg(test)]").next().unwrap_or("").lines() {
+                if !l.trim_start().starts_with("//!") {
+                    followed.push_str(l);
+                    followed.push('\n');
+                }
+            }
         }
-        let src = read(&format!("crates/xcr-{krate}/src/{module}.rs"));
-        followed.push_str(src.split("#[cfg(test)]").next().unwrap_or(""));
-        followed.push('\n');
     }
     if followed.is_empty() {
         return own.to_owned();
+    }
+    if !from_other_crate {
+        // The module's own items come first in its file, ahead of the `mod` lines.
+        return format!("{own}\n{followed}");
     }
     for line in own.lines() {
         if !line.trim_start().starts_with("//!") {
@@ -1610,7 +1632,7 @@ fn parse_sdk() -> Vec<SdkModule> {
     for f in files {
         let name = f.file_stem().unwrap().to_string_lossy().into_owned();
         let text = fs::read_to_string(&f).unwrap();
-        let text = follow_glob_reexports(text.split("#[cfg(test)]").next().unwrap_or(""));
+        let text = follow_glob_reexports(&name, text.split("#[cfg(test)]").next().unwrap_or(""));
         let text = text.as_str();
         let lines: Vec<&str> = text.lines().collect();
         let mut items: Vec<SdkItem> = Vec::new();
