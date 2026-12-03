@@ -9,8 +9,8 @@
 const GATEWAY = null;
 const SNAPSHOT_URL = "https://raw.githubusercontent.com/xcr-org/xcr-gateway/explorer-data/explorer.json";
 
-/** Seconds after which a snapshot counts as out of date (the job runs every 10 minutes). */
-export const STALE_AFTER_S = 30 * 60;
+/** Seconds after which a snapshot counts as out of date (tolerates GitHub Actions cron jitter). */
+export const STALE_AFTER_S = 2 * 60 * 60;
 /** How often pages re-read the snapshot. */
 export const REFRESH_MS = 60 * 1000;
 export const RAW_SNAPSHOT_URL = SNAPSHOT_URL;
@@ -68,9 +68,9 @@ export function health(s) {
     return {
       level: "warn",
       word: "Out of date",
-      answer: "We can't say for sure: the last snapshot is over 30 minutes old.",
+      answer: "We can't say for sure: the last snapshot is over 2 hours old.",
       title: "Status may be out of date",
-      detail: "The last network snapshot is older than 30 minutes.",
+      detail: "The last network snapshot is older than 2 hours.",
     };
   }
   if (s.synced) {
