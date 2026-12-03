@@ -92,7 +92,7 @@
 <h3><code>xcr_sdk::PayChanVoucher</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct PayChanVoucher</code></pre>
 <p>Cumulative off-chain streaming micropayment voucher (<code>xcrchan1_&lt;hex&gt;</code>): a 40-byte body and the payer's signature (105 bytes in all for Schnorr keys; hybrid keys embed their key bundle, 5,399 bytes, which no longer fits a single QR code).</p>
-<details class="members"><summary>Public fields and methods (12)</summary><ul>
+<details class="members"><summary>Public fields and methods (11)</summary><ul>
 <li><code>pub channel_id: Hash32</code></li>
 <li><code>pub cumulative_amount: Amount</code></li>
 <li><code>pub signature_65: Vec&lt;u8&gt;</code></li>
@@ -104,7 +104,6 @@
 <li><code>pub fn verify_signature(&amp;self, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
 </ul></details>
 </article>
 <article class="ref-item" id="SubBitPayChanVoucher">

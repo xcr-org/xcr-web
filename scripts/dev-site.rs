@@ -1446,6 +1446,36 @@ fn take_sig(lines: &[&str], k: &mut usize) -> String {
     normalise_sig(s.trim_end_matches('{').trim_end_matches(';').trim_end_matches('}').trim())
 }
 
+/// An SDK module may hand its whole contents on from a sealed crate
+/// (`pub use xcr_contracts::tokens::*;`). The reference documents what the module offers, so
+/// this returns that crate's source for the module, followed by whatever the SDK file adds
+/// itself. The SDK file's own module comment only points at the other crate and is dropped.
+fn follow_glob_reexports(own: &str) -> String {
+    let mut followed = String::new();
+    for line in own.lines() {
+        let Some(path) = line.trim().strip_prefix("pub use xcr_").and_then(|r| r.strip_suffix("::*;")) else {
+            continue;
+        };
+        let Some((krate, module)) = path.split_once("::") else { continue };
+        if module.contains("::") {
+            continue;
+        }
+        let src = read(&format!("crates/xcr-{krate}/src/{module}.rs"));
+        followed.push_str(src.split("#[cfg(test)]").next().unwrap_or(""));
+        followed.push('\n');
+    }
+    if followed.is_empty() {
+        return own.to_owned();
+    }
+    for line in own.lines() {
+        if !line.trim_start().starts_with("//!") {
+            followed.push_str(line);
+            followed.push('\n');
+        }
+    }
+    followed
+}
+
 fn parse_sdk() -> Vec<SdkModule> {
     let lib = read("crates/xcr-sdk/src/lib.rs");
     let mut reexports: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
@@ -1476,7 +1506,8 @@ fn parse_sdk() -> Vec<SdkModule> {
     for f in files {
         let name = f.file_stem().unwrap().to_string_lossy().into_owned();
         let text = fs::read_to_string(&f).unwrap();
-        let text = text.split("#[cfg(test)]").next().unwrap_or("");
+        let text = follow_glob_reexports(text.split("#[cfg(test)]").next().unwrap_or(""));
+        let text = text.as_str();
         let lines: Vec<&str> = text.lines().collect();
         let mut items: Vec<SdkItem> = Vec::new();
         let mut doc: Vec<String> = Vec::new();

@@ -91,7 +91,7 @@
 <h3><code>xcr_sdk::AtomicSwapOffer</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct AtomicSwapOffer</code></pre>
 <p>Cryptographically signed, non-custodial P2P Atomic Swap Order Intent (<code>xcroffer1_</code>).</p>
-<details class="members"><summary>Public fields and methods (19)</summary><ul>
+<details class="members"><summary>Public fields and methods (18)</summary><ul>
 <li><code>pub offer_id: Hash32</code></li>
 <li><code>pub maker_address: Address</code></li>
 <li><code>pub maker_pubkey: PublicKey</code></li>
@@ -110,7 +110,6 @@
 <li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
