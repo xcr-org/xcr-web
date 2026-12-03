@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">156 commands, 100 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">166 commands, 105 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -551,6 +551,53 @@
 <p>Claims a held payment sent to you, or takes back your own after its deadline (<code>--claim-id</code>).</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--claim-id &lt;id&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-group-tab-create">
+<h3><code>group-tab-create</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Starts a group tab for shared expenses and prints its invitation (<code>xcrgroup1_…</code>). No server keeps it.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-join">
+<h3><code>group-tab-join</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Joins a group tab from its invitation.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--code &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-invite">
+<h3><code>group-tab-invite</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints a group tab's invitation again, with everyone who has joined so far.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--group &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-list">
+<h3><code>group-tab-list</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Lists the group tabs this wallet is in.</p>
+</article>
+<article class="ref-item" id="cmd-group-tab-add">
+<h3><code>group-tab-add</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Records an expense you paid and how it is split, and prints the entry for the others to sign.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--memo &lt;text&gt;</code> <code>--group &lt;text&gt;</code> <code>--split &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-sign">
+<h3><code>group-tab-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Countersigns an expense someone else recorded. An entry counts once the payer and everyone who owes have signed.</p>
+</article>
+<article class="ref-item" id="cmd-group-tab-import">
+<h3><code>group-tab-import</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Takes in entries and signatures other members sent you.</p>
+</article>
+<article class="ref-item" id="cmd-group-tab-export">
+<h3><code>group-tab-export</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints everything this wallet knows about a group tab, to bring another device up to date.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--group &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-balances">
+<h3><code>group-tab-balances</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Shows who owes what, and the fewest payments that would settle it.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--group &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-group-tab-settle">
+<h3><code>group-tab-settle</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Pays everything this wallet owes on a group tab in one all-or-nothing bundle.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--group &lt;text&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-drop-create">
 <h3><code>drop-create</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Makes a drop (<code>xcrdrop1_…</code>) for someone who doesn't have Credits yet.</p>
@@ -915,8 +962,8 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">115</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">115</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">116</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">116</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
 <tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">116</td></tr>
@@ -924,7 +971,7 @@
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">40</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
 <tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">33</td></tr>
-<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">19</td></tr>
+<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">20</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
@@ -995,6 +1042,11 @@
 <tr><td><code>--grace-epochs</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--deeds-index</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--headers</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--group</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
+<tr><td><code>--as</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--split</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>

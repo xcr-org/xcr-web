@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::group_tabs · Credits for developers</title>
+<meta name="description" content="Group tabs (xcrgroup1_): shared expenses as co-signed IOUs, settled with bundles.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">group_tabs</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">group_tabs</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::group_tabs</code></h1>
+<p class="lead">Group tabs (<code>xcrgroup1_</code>): shared expenses as co-signed IOUs, settled with bundles.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/group_tabs.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="TabError">
+<h3><code>xcr_sdk::TabError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum TabError</code></pre>
+<p>Why a group, entry, ledger or settlement was refused.</p>
+<details class="members"><summary>Variants and methods (31)</summary><ul>
+<li><code>BadCode</code><br><span class="muted">The text isn't a well-formed code of the expected kind.</span></li>
+<li><code>BadName</code><br><span class="muted">A group or member name is empty, too long or has control characters.</span></li>
+<li><code>BadMemo</code><br><span class="muted">The memo is too long or has control characters.</span></li>
+<li><code>TooManyMembers</code><br><span class="muted">The group already has <code>MAX_GROUP_MEMBERS</code> members.</span></li>
+<li><code>TooManyEntries</code><br><span class="muted">The device already keeps <code>MAX_GROUP_ENTRIES</code> entries for this group.</span></li>
+<li><code>WrongGroup</code><br><span class="muted">The entry or roster belongs to a different group.</span></li>
+<li><code>NoSuchGroup</code><br><span class="muted">No group on this device matches.</span></li>
+<li><code>AmbiguousGroup</code><br><span class="muted">More than one group on this device matches.</span></li>
+<li><code>NotAMember</code><br><span class="muted">The address isn't a member of the group.</span></li>
+<li><code>UnknownMember</code><br><span class="muted">No member has this name or address.</span></li>
+<li><code>AmbiguousMember</code><br><span class="muted">More than one member has this name.</span></li>
+<li><code>ZeroAmount</code><br><span class="muted">The amount is zero.</span></li>
+<li><code>BadSplit</code><br><span class="muted">A split with nobody in it, or with more people than a group holds.</span></li>
+<li><code>DuplicateParticipant</code><br><span class="muted">The same member appears twice in a split.</span></li>
+<li><code>ZeroShare</code><br><span class="muted">An explicit share of zero, or an equal split of fewer bits than people.</span></li>
+<li><code>SharesDoNotSum</code><br><span class="muted">Explicit shares that don't add up to the amount.</span></li>
+<li><code>NoDebtor</code><br><span class="muted">Nobody but the payer shares the cost, so nobody owes anything.</span></li>
+<li><code>BadSettlement</code><br><span class="muted">A settlement entry that isn't one payment to one other member.</span></li>
+<li><code>WrongSigner</code><br><span class="muted">A signature from someone who is neither the payer nor a debtor of the entry.</span></li>
+<li><code>BadSignature</code><br><span class="muted">A signature that doesn't verify for its signer.</span></li>
+<li><code>DuplicateSignature</code><br><span class="muted">Two signatures from the same signer.</span></li>
+<li><code>MissingSignature</code><br><span class="muted">The payer or a debtor hasn't signed yet.</span></li>
+<li><code>NotAParty</code><br><span class="muted">The wallet is neither the payer nor a debtor of the entry.</span></li>
+<li><code>NotThePayer</code><br><span class="muted">The wallet isn't the member who pays this Bundle.</span></li>
+<li><code>DuplicateEntry</code><br><span class="muted">The ledger already has this entry.</span></li>
+<li><code>SequenceReused</code><br><span class="muted">The payer already used this sequence number for a different entry.</span></li>
+<li><code>UnknownEntry</code><br><span class="muted">The countersignature is for an entry this device doesn't have.</span></li>
+<li><code>Overflow</code><br><span class="muted">A sum doesn't fit: amounts too large to add or to pay.</span></li>
+<li><code>Unbalanced</code><br><span class="muted">Balances that don't sum to zero.</span></li>
+<li><code>BadTransfer</code><br><span class="muted">A payment of nothing, or from a member to themselves.</span></li>
+<li><code>BadBook</code><br><span class="muted">The saved group tabs are damaged or belong to another wallet.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="GroupMember">
+<h3><code>xcr_sdk::GroupMember</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct GroupMember</code></pre>
+<p>One member of a group: their pocket address and the name the group knows them by.</p>
+<details class="members"><summary>Public fields and methods (2)</summary><ul>
+<li><code>pub address: Address</code></li>
+<li><code>pub name: String</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Group">
+<h3><code>xcr_sdk::Group</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct Group</code></pre>
+<p>A group of friends sharing a tab, as one device knows it.</p>
+<details class="members"><summary>Public fields and methods (16)</summary><ul>
+<li><code>pub id: Hash32</code><br><span class="muted"><code>Group::compute_id</code> of the four fields below.</span></li>
+<li><code>pub name: String</code></li>
+<li><code>pub creator: Address</code></li>
+<li><code>pub created_unix: u64</code></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub fn compute_id(name: &amp;str, creator: &amp;Address, created_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code><br><span class="muted">The id of a group: a hash of who created it, its name, when, and a salt. Nothing else has this id, and an invitation whose name or creator was changed no longer matches it.</span></li>
+<li><code>pub fn create(name: &amp;str, creator: Address, creator_name: &amp;str, created_unix: u64, salt: [u8; 16]) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Starts a group with its creator as the only member. <code>salt</code> should be fresh randomness.</span></li>
+<li><code>pub fn members(&amp;self) -&gt; &amp;[GroupMember]</code><br><span class="muted">The members, in ascending address order.</span></li>
+<li><code>pub fn is_member(&amp;self, address: &amp;Address) -&gt; bool</code></li>
+<li><code>pub fn member_name(&amp;self, address: &amp;Address) -&gt; Option&lt;&amp;str&gt;</code><br><span class="muted">The name the group knows <code>address</code> by.</span></li>
+<li><code>pub fn label(&amp;self, address: &amp;Address) -&gt; String</code><br><span class="muted">A member's name, or their short address if they aren't in the roster.</span></li>
+<li><code>pub fn resolve_member(&amp;self, text: &amp;str) -&gt; Result&lt;Address, TabError&gt;</code><br><span class="muted">Finds a member by full address (hex, with or without <code>xcr1_</code>) or by name, ignoring case.</span></li>
+<li><code>pub fn add_member(&amp;mut self, address: Address, name: &amp;str) -&gt; Result&lt;bool, TabError&gt;</code><br><span class="muted">Adds a member. <code>Ok(false)</code> if they were already in the group (their name is kept).</span></li>
+<li><code>pub fn merge(&amp;mut self, other: &amp;Group) -&gt; Result&lt;usize, TabError&gt;</code><br><span class="muted">Takes in the members another device knows for the same group, and returns how many were new. Rosters only grow, so merging in any order ends with the same members everywhere.</span></li>
+<li><code>pub fn to_invite(&amp;self) -&gt; String</code><br><span class="muted">The invitation code: everything a joiner needs, including the members known so far.</span></li>
+<li><code>pub fn from_invite(code: &amp;str) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Reads an invitation code, checking that its id matches its name and creator.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ExpenseKind">
+<h3><code>xcr_sdk::ExpenseKind</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ExpenseKind</code></pre>
+<p>What an entry records.</p>
+<details class="members"><summary>Variants and methods (2)</summary><ul>
+<li><code>Expense</code><br><span class="muted">A shared cost one member paid for.</span></li>
+<li><code>Settlement</code><br><span class="muted">A payment from one member to another that settles what was owed, made on chain in the Bundle with this id.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Split">
+<h3><code>xcr_sdk::Split</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum Split</code></pre>
+<p>How an entry's amount is divided.</p>
+<details class="members"><summary>Variants and methods (2)</summary><ul>
+<li><code>Equal</code><br><span class="muted">Equally among these members (the payer too, if they are listed). See the module docs for where the bits left over go.</span></li>
+<li><code>Exact</code><br><span class="muted">Each listed member's share, which must sum to the amount exactly.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Expense">
+<h3><code>xcr_sdk::Expense</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct Expense</code></pre>
+<p>One entry in a group's tab, before signatures.</p>
+<details class="members"><summary>Public fields and methods (16)</summary><ul>
+<li><code>pub group_id: Hash32</code></li>
+<li><code>pub kind: ExpenseKind</code></li>
+<li><code>pub payer: Address</code><br><span class="muted">Who paid.</span></li>
+<li><code>pub seq: u64</code><br><span class="muted">The payer's own entry number in this group; a payer never reuses one.</span></li>
+<li><code>pub amount: Amount</code><br><span class="muted">The whole amount paid.</span></li>
+<li><code>pub split: Split</code></li>
+<li><code>pub memo: String</code></li>
+<li><code>pub at_unix: u64</code><br><span class="muted">When it happened, as the device that made the entry says. Not checked against any clock.</span></li>
+<li><code>pub fn new(group_id: Hash32, payer: Address, seq: u64, amount: Amount, mut split: Split, memo: &amp;str, at_unix: u64) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Builds a shared-cost entry, putting the split into its canonical (address) order and checking it.</span></li>
+<li><code>pub fn settlement(group_id: Hash32, transfer: &amp;SettlementTransfer, seq: u64, bundle_id: Hash32, at_unix: u64) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Builds the entry that records <code>transfer</code> as paid on chain in the Bundle <code>bundle_id</code>. The one who paid signs it; the one who was paid countersigns once the money has arrived.</span></li>
+<li><code>pub fn validate(&amp;self) -&gt; Result&lt;(), TabError&gt;</code><br><span class="muted">Checks the entry by itself: amounts, split and memo. Membership is checked against a group by <code>SignedExpense::verify</code>.</span></li>
+<li><code>pub fn shares(&amp;self) -&gt; Result&lt;Vec&lt;(Address, Amount)&gt;, TabError&gt;</code><br><span class="muted">Every participant's share of the amount, in ascending address order. The shares sum to the amount exactly.</span></li>
+<li><code>pub fn debtors(&amp;self) -&gt; Result&lt;Vec&lt;(Address, Amount)&gt;, TabError&gt;</code><br><span class="muted">The shares of everyone but the payer: what each of them owes the payer for this entry.</span></li>
+<li><code>pub fn required_signers(&amp;self) -&gt; Result&lt;Vec&lt;Address&gt;, TabError&gt;</code><br><span class="muted">Everyone who must sign for the entry to count: the payer and each debtor, in ascending address order.</span></li>
+<li><code>pub fn digest(&amp;self) -&gt; Hash32</code><br><span class="muted">The digest the payer and every debtor sign, and the entry's id.</span></li>
+<li><code>pub fn id(&amp;self) -&gt; Hash32</code><br><span class="muted">The entry's id: its <code>digest</code>.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ExpenseSignature">
+<h3><code>xcr_sdk::ExpenseSignature</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ExpenseSignature</code></pre>
+<p>One member's signature on an entry's digest. It verifies from the public key alone, with no chain state, so it can be checked offline.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub pubkey: PublicKey</code></li>
+<li><code>pub sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub fn signer(&amp;self) -&gt; Address</code><br><span class="muted">The address that signed.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SignedExpense">
+<h3><code>xcr_sdk::SignedExpense</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedExpense</code></pre>
+<p>An entry with the signatures collected so far.</p>
+<details class="members"><summary>Public fields and methods (13)</summary><ul>
+<li><code>pub expense: Expense</code></li>
+<li><code>pub fn new(expense: Expense) -&gt; Self</code><br><span class="muted">The entry with no signatures yet.</span></li>
+<li><code>pub fn id(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn signatures(&amp;self) -&gt; &amp;[ExpenseSignature]</code></li>
+<li><code>pub fn add_signature(&amp;mut self, s: ExpenseSignature) -&gt; Result&lt;bool, TabError&gt;</code><br><span class="muted">Adds a signature after checking it. <code>Ok(false)</code> if that signer had already signed.</span></li>
+<li><code>pub fn sign(&amp;mut self, seed: &amp;[u8; 32]) -&gt; Result&lt;bool, TabError&gt;</code><br><span class="muted">Signs with the wallet's pocket key and adds the signature.</span></li>
+<li><code>pub fn merge(&amp;mut self, other: &amp;SignedExpense) -&gt; Result&lt;usize, TabError&gt;</code><br><span class="muted">Takes in the signatures another copy of the same entry has, and returns how many were new.</span></li>
+<li><code>pub fn missing_signers(&amp;self) -&gt; Result&lt;Vec&lt;Address&gt;, TabError&gt;</code><br><span class="muted">Who still has to sign, in ascending address order.</span></li>
+<li><code>pub fn is_complete(&amp;self) -&gt; bool</code><br><span class="muted">Whether the payer and every debtor have signed.</span></li>
+<li><code>pub fn verify_partial(&amp;self, group: &amp;Group) -&gt; Result&lt;(), TabError&gt;</code><br><span class="muted">Checks everything except that all signatures are present: the entry is for <code>group</code>, is well-formed, names only members, and every signature on it is from the payer or a debtor, is valid, and appears once.</span></li>
+<li><code>pub fn verify(&amp;self, group: &amp;Group) -&gt; Result&lt;(), TabError&gt;</code><br><span class="muted">Checks the entry in full: <code>verify_partial</code>, and the payer and every debtor have signed.</span></li>
+<li><code>pub fn to_code(&amp;self) -&gt; String</code><br><span class="muted">The entry and its signatures so far as one code. What it decodes to is checked with <code>verify</code> or <code>verify_partial</code> before use.</span></li>
+<li><code>pub fn from_code(code: &amp;str) -&gt; Result&lt;Self, TabError&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Countersignature">
+<h3><code>xcr_sdk::Countersignature</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct Countersignature</code></pre>
+<p>One member's signature on one entry, as a code short enough to send back by itself.</p>
+<details class="members"><summary>Public fields and methods (6)</summary><ul>
+<li><code>pub group_id: Hash32</code></li>
+<li><code>pub entry_id: Hash32</code></li>
+<li><code>pub signature: ExpenseSignature</code></li>
+<li><code>pub fn sign(seed: &amp;[u8; 32], expense: &amp;Expense) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Signs <code>expense</code> with the wallet's pocket key.</span></li>
+<li><code>pub fn to_code(&amp;self) -&gt; String</code></li>
+<li><code>pub fn from_code(code: &amp;str) -&gt; Result&lt;Self, TabError&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Balance">
+<h3><code>xcr_sdk::Balance</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct Balance</code></pre>
+<p>One member's net position: positive if the group owes them, negative if they owe the group.</p>
+<details class="members"><summary>Public fields and methods (2)</summary><ul>
+<li><code>pub member: Address</code></li>
+<li><code>pub net_bits: i128</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="TabLedger">
+<h3><code>xcr_sdk::TabLedger</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct TabLedger</code></pre>
+<p>A group's fully signed entries folded into net balances.</p>
+<details class="members"><summary>Public fields and methods (11)</summary><ul>
+<li><code>pub fn new(group: Group) -&gt; Self</code></li>
+<li><code>pub fn fold&lt;'a&gt;(group: Group, entries: impl IntoIterator&lt;Item = &amp;'a SignedExpense&gt;) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Folds <code>entries</code> into a new ledger, stopping at the first one that is refused.</span></li>
+<li><code>pub fn group(&amp;self) -&gt; &amp;Group</code></li>
+<li><code>pub fn len(&amp;self) -&gt; usize</code><br><span class="muted">How many entries are in the ledger.</span></li>
+<li><code>pub fn is_empty(&amp;self) -&gt; bool</code></li>
+<li><code>pub fn contains(&amp;self, entry_id: &amp;Hash32) -&gt; bool</code></li>
+<li><code>pub fn apply(&amp;mut self, entry: &amp;SignedExpense) -&gt; Result&lt;(), TabError&gt;</code><br><span class="muted">Verifies <code>entry</code> in full and adds it. Refused, leaving the ledger unchanged, if it isn't for this group, names a non-member, lacks or has a bad signature, is already in the ledger, reuses its payer's sequence number, or would overflow a balance.</span></li>
+<li><code>pub fn balance_of(&amp;self, member: &amp;Address) -&gt; i128</code><br><span class="muted">One member's net position, in bits: positive if they are owed, negative if they owe.</span></li>
+<li><code>pub fn balances(&amp;self) -&gt; Vec&lt;Balance&gt;</code><br><span class="muted">Every member's net position, in ascending address order. Sums to zero.</span></li>
+<li><code>pub fn state_id(&amp;self) -&gt; Hash32</code><br><span class="muted">A hash of which entries are in the ledger. Two devices with the same entries get the same value, whatever order they applied them in.</span></li>
+<li><code>pub fn settlement(&amp;self) -&gt; Result&lt;SettlementPlan, TabError&gt;</code><br><span class="muted">The payments that settle this ledger's balances (<code>settle_balances</code>).</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SettlementTransfer">
+<h3><code>xcr_sdk::SettlementTransfer</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SettlementTransfer</code></pre>
+<p>One payment that settles part of a tab.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub from: Address</code></li>
+<li><code>pub to: Address</code></li>
+<li><code>pub amount: Amount</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SettlementMethod">
+<h3><code>xcr_sdk::SettlementMethod</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum SettlementMethod</code></pre>
+<p>How a settlement was found.</p>
+<details class="members"><summary>Variants and methods (2)</summary><ul>
+<li><code>Exact</code><br><span class="muted">The fewest payments possible, found by exhaustive search.</span></li>
+<li><code>Greedy</code><br><span class="muted">Greedy pairing, for groups too large to search: at most one payment fewer than the number of members with a non-zero balance, but not always the fewest possible.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SettlementPlan">
+<h3><code>xcr_sdk::SettlementPlan</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SettlementPlan</code></pre>
+<p>The payments that bring every balance to zero.</p>
+<details class="members"><summary>Public fields and methods (2)</summary><ul>
+<li><code>pub transfers: Vec&lt;SettlementTransfer&gt;</code><br><span class="muted">In ascending order of payer, then recipient.</span></li>
+<li><code>pub method: SettlementMethod</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SettlementBundle">
+<h3><code>xcr_sdk::SettlementBundle</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SettlementBundle</code></pre>
+<p>One member's settlement payments as one all-or-nothing Bundle for that member to sign.</p>
+<details class="members"><summary>Public fields and methods (8)</summary><ul>
+<li><code>pub payer: Address</code><br><span class="muted">The member who signs and pays.</span></li>
+<li><code>pub part: u32</code><br><span class="muted">0 for the payer's first Bundle; higher only if they pay more than 16 people.</span></li>
+<li><code>pub transfers: Vec&lt;SettlementTransfer&gt;</code><br><span class="muted">The payments, in ascending recipient order: 1 to 16 of them, all from <code>payer</code>.</span></li>
+<li><code>pub fn ops(&amp;self) -&gt; Vec&lt;BundleOp&gt;</code><br><span class="muted">The Bundle's steps: one <code>TransferXcr</code> per payment.</span></li>
+<li><code>pub fn total(&amp;self) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">What the payments add up to, without the fee.</span></li>
+<li><code>pub fn max_xcr_debit(&amp;self, fee: Amount) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">The most the Bundle may take from the payer, fee included: the <code>max_xcr_debit</code> to sign.</span></li>
+<li><code>pub fn salt(&amp;self, group_id: &amp;Hash32, state_id: &amp;Hash32) -&gt; [u8; 16]</code><br><span class="muted">The Bundle's salt, from the group, the ledger state being settled (<code>TabLedger::state_id</code>), the payer and the part. The same settlement therefore always signs to the same Bundle id, and the node refuses an id it has already finalised: paying the same state twice by mistake fails instead of paying double.</span></li>
+<li><code>pub fn sign(&amp;self, seed: &amp;[u8; 32], fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, TabError&gt;</code><br><span class="muted">Signs the Bundle with the payer's wallet. Refused if <code>seed</code> is another member's.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="Recorded">
+<h3><code>xcr_sdk::Recorded</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum Recorded</code></pre>
+<p>What recording an entry or a signature changed.</p>
+<details class="members"><summary>Variants and methods (3)</summary><ul>
+<li><code>New</code><br><span class="muted">The entry was new to this device.</span></li>
+<li><code>MoreSignatures</code><br><span class="muted">The entry was known; this many signatures were new.</span></li>
+<li><code>Unchanged</code><br><span class="muted">Nothing new.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="GroupTab">
+<h3><code>xcr_sdk::GroupTab</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct GroupTab</code></pre>
+<p>One group on one device: its roster and every entry the device has seen, fully signed or still waiting for signatures.</p>
+<details class="members"><summary>Public fields and methods (10)</summary><ul>
+<li><code>pub group: Group</code></li>
+<li><code>pub fn new(group: Group) -&gt; Self</code></li>
+<li><code>pub fn entries(&amp;self) -&gt; &amp;[SignedExpense]</code><br><span class="muted">Every entry, in order of time, then id.</span></li>
+<li><code>pub fn entry(&amp;self, id: &amp;Hash32) -&gt; Option&lt;&amp;SignedExpense&gt;</code></li>
+<li><code>pub fn pending(&amp;self) -&gt; Vec&lt;&amp;SignedExpense&gt;</code><br><span class="muted">Entries still waiting for a signature. They don't count towards any balance.</span></li>
+<li><code>pub fn record(&amp;mut self, entry: &amp;SignedExpense) -&gt; Result&lt;Recorded, TabError&gt;</code><br><span class="muted">Records an entry, or the signatures a known entry has gained. The entry is checked against the roster and its signatures verified first; it need not be complete.</span></li>
+<li><code>pub fn countersign(&amp;mut self, c: &amp;Countersignature) -&gt; Result&lt;Recorded, TabError&gt;</code><br><span class="muted">Adds a member's countersignature to the entry it names.</span></li>
+<li><code>pub fn discard_pending(&amp;mut self, id: &amp;Hash32) -&gt; bool</code><br><span class="muted">Forgets an entry that never gathered all its signatures. A fully signed entry is an agreement between its signers and is never removed. Returns whether one was removed.</span></li>
+<li><code>pub fn next_seq(&amp;self, payer: &amp;Address) -&gt; Result&lt;u64, TabError&gt;</code><br><span class="muted">The next unused sequence number for <code>payer</code>, counting entries still waiting for signatures.</span></li>
+<li><code>pub fn ledger(&amp;self) -&gt; Result&lt;TabLedger, TabError&gt;</code><br><span class="muted">The ledger of this group's fully signed entries.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="GroupTabBook">
+<h3><code>xcr_sdk::GroupTabBook</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct GroupTabBook</code></pre>
+<p>Every group tab on one device.</p>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<li><code>pub tabs: Vec&lt;GroupTab&gt;</code></li>
+<li><code>pub fn tab(&amp;self, group_id: &amp;Hash32) -&gt; Option&lt;&amp;GroupTab&gt;</code></li>
+<li><code>pub fn tab_mut(&amp;mut self, group_id: &amp;Hash32) -&gt; Option&lt;&amp;mut GroupTab&gt;</code></li>
+<li><code>pub fn resolve(&amp;self, text: &amp;str) -&gt; Result&lt;Hash32, TabError&gt;</code><br><span class="muted">Finds a group by name (ignoring case) or by the first characters of its id in hex (at least four). Empty text finds the only group, if there is exactly one.</span></li>
+<li><code>pub fn add_group(&amp;mut self, group: &amp;Group) -&gt; Result&lt;usize, TabError&gt;</code><br><span class="muted">Adds a group, or merges its roster into the copy already here. Returns how many members were new to this device.</span></li>
+<li><code>pub fn seal(&amp;self, seed: &amp;[u8; 32], entropy: [u8; 32]) -&gt; Vec&lt;u8&gt;</code><br><span class="muted">Seals the book with a key from the wallet's <code>seed</code>. <code>entropy</code> is fresh randomness.</span></li>
+<li><code>pub fn open(sealed: &amp;[u8], seed: &amp;[u8; 32]) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Opens a sealed book. Refused if it was changed or <code>seed</code> is another wallet's.</span></li>
+<li><code>pub fn load(path: &amp;Path, seed: &amp;[u8; 32]) -&gt; io::Result&lt;Self&gt;</code><br><span class="muted">Reads the book at <code>path</code>: empty if there is no file yet, an error if the file is there but can't be opened (so a damaged book is never silently replaced by an empty one).</span></li>
+<li><code>pub fn save(&amp;self, path: &amp;Path, seed: &amp;[u8; 32]) -&gt; io::Result&lt;()&gt;</code><br><span class="muted">Seals and saves the book through a temporary file.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="code_parts">
+<h3><code>xcr_sdk::group_tabs::code_parts</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn code_parts(code: &amp;str, part_chars: usize) -&gt; Option&lt;Vec&lt;String&gt;&gt;</code></pre>
+<p>Splits a long group tab code into numbered <code>xcrpart1_</code> parts of at most <code>part_chars</code> characters of code each (<code>crate::text_parts::QR_PART_CHARS</code> for QR codes, <code>crate::text_parts::SMS_PART_CHARS</code> for text messages). <code>None</code> if it would take more than <code>crate::text_parts::MAX_PARTS</code> parts.</p>
+</article>
+<article class="ref-item" id="join_code_parts">
+<h3><code>xcr_sdk::group_tabs::join_code_parts</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn join_code_parts(text: &amp;str) -&gt; Vec&lt;String&gt;</code></pre>
+<p>Reads pasted or scanned text holding whole codes, <code>xcrpart1_</code> parts of codes, or both, separated by whitespace, and returns the whole codes in the order they completed. Parts of a code that never completes are left out.</p>
+</article>
+<article class="ref-item" id="sign_expense">
+<h3><code>xcr_sdk::sign_expense</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_expense(seed: &amp;[u8; 32], expense: &amp;Expense) -&gt; Result&lt;ExpenseSignature, TabError&gt;</code></pre>
+<p>Signs <code>expense</code> with the wallet's pocket key. The wallet must be its payer or one of its debtors.</p>
+</article>
+<article class="ref-item" id="settle_balances">
+<h3><code>xcr_sdk::settle_balances</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn settle_balances(balances: &amp;[Balance]) -&gt; Result&lt;SettlementPlan, TabError&gt;</code></pre>
+<p>Turns net balances into payments that bring every one of them to zero.</p>
+</article>
+<article class="ref-item" id="settlement_bundles">
+<h3><code>xcr_sdk::settlement_bundles</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn settlement_bundles(transfers: &amp;[SettlementTransfer]) -&gt; Result&lt;Vec&lt;SettlementBundle&gt;, TabError&gt;</code></pre>
+<p>Groups settlement payments into Bundles: one per paying member, in ascending payer order, with a member's payments in ascending recipient order and split into further Bundles of <code>MAX_BUNDLE_STEPS</code> if there are more. Payments between the same two members are added together. See the module docs for what this can and cannot make atomic.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="GROUP_INVITE_PREFIX">
+<h3><code>xcr_sdk::GROUP_INVITE_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const GROUP_INVITE_PREFIX: &amp;str</code></pre>
+<p>Prefix of a group invitation code.</p>
+</article>
+<article class="ref-item" id="GROUP_EXPENSE_PREFIX">
+<h3><code>xcr_sdk::GROUP_EXPENSE_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const GROUP_EXPENSE_PREFIX: &amp;str</code></pre>
+<p>Prefix of an expense entry with its signatures so far.</p>
+</article>
+<article class="ref-item" id="GROUP_SIGNATURE_PREFIX">
+<h3><code>xcr_sdk::GROUP_SIGNATURE_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const GROUP_SIGNATURE_PREFIX: &amp;str</code></pre>
+<p>Prefix of one member's countersignature on an entry.</p>
+</article>
+<article class="ref-item" id="MAX_GROUP_MEMBERS">
+<h3><code>xcr_sdk::MAX_GROUP_MEMBERS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_GROUP_MEMBERS: usize</code></pre>
+<p>Most members one group holds.</p>
+</article>
+<article class="ref-item" id="MAX_GROUP_NAME_BYTES">
+<h3><code>xcr_sdk::group_tabs::MAX_GROUP_NAME_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_GROUP_NAME_BYTES: usize</code></pre>
+<p>Longest group name, in bytes of UTF-8.</p>
+</article>
+<article class="ref-item" id="MAX_MEMBER_NAME_BYTES">
+<h3><code>xcr_sdk::group_tabs::MAX_MEMBER_NAME_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_MEMBER_NAME_BYTES: usize</code></pre>
+<p>Longest member name, in bytes of UTF-8.</p>
+</article>
+<article class="ref-item" id="MAX_EXPENSE_MEMO_BYTES">
+<h3><code>xcr_sdk::MAX_EXPENSE_MEMO_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_EXPENSE_MEMO_BYTES: usize</code></pre>
+<p>Longest memo on an entry, in bytes of UTF-8.</p>
+</article>
+<article class="ref-item" id="MAX_GROUP_ENTRIES">
+<h3><code>xcr_sdk::MAX_GROUP_ENTRIES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_GROUP_ENTRIES: usize</code></pre>
+<p>Most entries one device keeps for one group.</p>
+</article>
+<article class="ref-item" id="EXACT_SETTLEMENT_MAX_MEMBERS">
+<h3><code>xcr_sdk::EXACT_SETTLEMENT_MAX_MEMBERS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const EXACT_SETTLEMENT_MAX_MEMBERS: usize</code></pre>
+<p>Most members with a non-zero balance for which <code>settle_balances</code> finds the fewest payments exactly. Above this it falls back to greedy pairing.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>
