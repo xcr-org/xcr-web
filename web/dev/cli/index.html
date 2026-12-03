@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">152 commands, 101 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">156 commands, 100 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -848,13 +848,13 @@
 </article>
 <article class="ref-item" id="cmd-unlock-genesis">
 <h3><code>unlock-genesis</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Operator tool: unlocks mainnet epoch 0 with the agreed Bitcoin block hash (<code>--beacon</code>).</p>
+<p>Retired: a bare Bitcoin block hash (<code>--beacon</code>) no longer unlocks mainnet epoch 0. Use <code>unlock-genesis-headers</code>.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--memo &lt;text&gt;</code> <code>--beacon &lt;hex&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-unlock-genesis-headers">
 <h3><code>unlock-genesis-headers</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Unlocks mainnet epoch 0 trustlessly on any peer using the 160-byte Bitcoin parent and child block headers (<code>--headers</code> or <code>--parent-header</code> and <code>--child-header</code>), verifying SHA-256d Proof-of-Work and timestamp crossing without trusting any server.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--headers &lt;hex&gt;</code> <code>--child-header &lt;hex&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
+<p>Unlocks mainnet epoch 0 on a node you run with a Bitcoin header chain (<code>--headers</code> or <code>--headers-file</code>): 7 to 576 consecutive 80-byte headers from the release's pinned checkpoint to the sixth confirmation of the first block of 2027. The node checks every header's proof of work and difficulty itself, so no server is trusted.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--headers &lt;text&gt;</code> <code>--headers-file &lt;text&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <h2 id="maint">Maintainers and testing</h2>
 <p>Release signing and tools for testing your own network.</p>
@@ -866,7 +866,26 @@
 <article class="ref-item" id="cmd-release-sign">
 <h3><code>release-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs a desktop update manifest. For maintainers.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--query &lt;text&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--query &lt;text&gt;</code> <code>--policy &lt;code&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code> <code>--protocol-version &lt;number&gt;</code> <code>--required-by-epoch &lt;number&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-release-authority">
+<h3><code>release-authority</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints the release-signing key and the quantum-safe release key this build accepts updates from.</p>
+</article>
+<article class="ref-item" id="cmd-release-policy">
+<h3><code>release-policy</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Makes the <code>xcrmsig1_…</code> policy of a <code>k</code>-of-<code>n</code> release authority (<code>--threshold</code>, <code>--members</code>) and prints the quantum-safe key to pin for it. For maintainers.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--threshold &lt;number&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--members &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-release-cosign">
+<h3><code>release-cosign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Adds one member's quantum-safe signature share to a release manifest signed under a <code>k</code>-of-<code>n</code> policy (<code>--policy</code>, <code>--manifest</code>). For maintainers.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--policy &lt;code&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-release-combine">
+<h3><code>release-combine</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Joins <code>k</code> members' signature shares (<code>--signatures</code>) and attaches the policy's signature to the release manifest. For maintainers.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--pubkey &lt;hex&gt;</code> <code>--policy &lt;code&gt;</code> <code>--signatures &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-node-release-sign">
 <h3><code>node-release-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -900,7 +919,7 @@
 <tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">115</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">115</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">116</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">40</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
@@ -918,10 +937,10 @@
 <tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
-<tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">2</td></tr>
+<tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">3</td></tr>
 <tr><td><code>--shares</code></td><td>number</td><td><code>3</code></td><td class="num">1</td></tr>
 <tr><td><code>--shares-list</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--pubkey</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--pubkey</code></td><td>hex</td><td>none</td><td class="num">7</td></tr>
 <tr><td><code>--unsigned</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--signed</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--batch</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
@@ -931,9 +950,9 @@
 <tr><td><code>--id</code></td><td>id</td><td><code>1</code></td><td class="num">2</td></tr>
 <tr><td><code>--txs</code></td><td>number</td><td><code>300</code></td><td class="num">1</td></tr>
 <tr><td><code>--streams</code></td><td>number</td><td><code>24</code></td><td class="num">1</td></tr>
-<tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--members</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
+<tr><td><code>--members</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
+<tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--preimage</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">24</td></tr>
@@ -975,13 +994,13 @@
 <tr><td><code>--grace-days</code></td><td>days</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--grace-epochs</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--deeds-index</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
-<tr><td><code>--headers</code><br><code>--parent-header</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--child-header</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--headers</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--target</code></td><td>platform</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
-<tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">2</td></tr>
+<tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--admin-cookie</code></td><td>file</td><td>none</td><td class="num">4</td></tr>
 </tbody>
 </table></div>

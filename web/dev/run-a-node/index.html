@@ -114,7 +114,7 @@ tar -xzf xcr-node-linux-x86_64.tar.gz
 <div class="code-block"><pre><code>xcr-cli status --node 127.0.0.1:9501</code></pre></div>
 
 <h2 id="mainnet">Get ready for mainnet</h2>
-<p>A mainnet node started before launch waits in a standby group with the other early nodes and starts epoch 0 by itself at 00:00 UTC on 1 January 2027. Nothing is issued before then: genesis supply is zero.</p>
+<p>A mainnet node started before launch waits in a standby group with the other early nodes and starts epoch 0 by itself once Bitcoin has confirmed its first block of 2027 six times, about an hour after 00:00 UTC on 1 January 2027. The node checks the Bitcoin headers itself. Nothing is issued before then: genesis supply is zero.</p>
 <div class="code-block"><pre><code>./xcr-node genesis-status
 ./xcr-node peer --mainnet --bind 0.0.0.0:9500 --data-dir ./my-mainnet-node</code></pre></div>
 <p><code>genesis-status</code> shows the countdown and whether the launch gate is open. Use a separate data directory for each network.</p>
@@ -130,9 +130,8 @@ tar -xzf xcr-node-linux-x86_64.tar.gz
 <tr><td><code>--seed &lt;host:port&gt;</code></td><td>the nodes it met last time, then the built-in ones</td><td>A node to start from. Repeat it for several.</td></tr>
 <tr><td><code>--threads &lt;n&gt;</code></td><td>half the cores (1 to 32)</td><td>How many CPU threads compute shares.</td></tr>
 <tr><td><code>--no-gpu</code></td><td></td><td>Don't use a graphics card for proofs.</td></tr>
-<tr><td><code>--min-quorum-peers &lt;n&gt;</code></td><td><code>3</code></td><td>How many nodes' shares an epoch needs before it can be sealed. Leave it alone on public networks.</td></tr>
+<tr><td><code>--min-quorum-peers &lt;n&gt;</code></td><td><code>3</code></td><td>How many nodes' shares the first epoch needs before it can be sealed. Every later epoch is sealed by a certificate from that epoch's committee. Leave it alone on public networks.</td></tr>
 <tr><td><code>--epoch-ms &lt;ms&gt;</code></td><td><code>60000</code></td><td>Epoch length, for local development networks. Leave it alone on public networks.</td></tr>
-<tr><td><code>--genesis-beacon</code>, <code>--genesis-headline</code></td><td></td><td>For the mainnet launch ceremony only.</td></tr>
 </tbody>
 </table></div>
 <p>Two environment variables help in containers: <code>XCR_SEED_PEERS=host1:9501,host2:9501</code> adds extra introducer peers, and <code>XCR_MINER_THREADS=4</code> sets the node compute threads.</p>

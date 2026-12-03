@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>xcr_sdk::cold_sign · Credits for developers</title>
-<meta name="description" content="Unsigned and signed cold transfers (xcrunsigned1_, xcrsigned1_) for a key kept on an offline device.">
+<meta name="description" content="Unsigned and signed cold transfers (xcrunsigned1_, xcrsigned2_) for a key kept on an offline device. The signed reply is quantum-safe only and is shown as several QR codes.">
 <link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../shared/credits.css">
 <link rel="stylesheet" href="../../assets/dev.css">
@@ -68,6 +68,7 @@
     <ul class="toc">
       <li><a href="#main" aria-current="page">cold_sign</a></li>
       <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -83,9 +84,24 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">cold_sign</span></nav>
 <div class="prose wide">
 <h1><code>xcr_sdk::cold_sign</code></h1>
-<p class="lead">Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned1_</code>) for a key kept on an offline device.</p>
+<p class="lead">Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned2_</code>) for a key kept on an offline device. The signed reply is quantum-safe only and is shown as several QR codes.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/cold_sign.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="types">Types</h2>
+<article class="ref-item" id="ColdSignError">
+<h3><code>xcr_sdk::ColdSignError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ColdSignError</code></pre>
+<p>Why a cold-signing step was refused.</p>
+<details class="members"><summary>Variants and methods (8)</summary><ul>
+<li><code>RetiredReplyFormat</code><br><span class="muted">An <code>xcrsigned1_</code> reply. That format could carry a Schnorr-only signature, so it is no longer read at all.</span></li>
+<li><code>NotAReply</code><br><span class="muted">Not an <code>xcrsigned2_</code> reply, or one that is cut short or damaged.</span></li>
+<li><code>SignatureNotHybrid</code><br><span class="muted">The signature is not a hybrid signature with its key bundle, nor a multisig of them.</span></li>
+<li><code>AccountNotQuantumSafe</code><br><span class="muted">The account key is not a hybrid key or a multisig of hybrid keys.</span></li>
+<li><code>WrongWallet</code><br><span class="muted">The signing wallet does not own the transfer's <code>from</code> Pocket.</span></li>
+<li><code>WrongAccountKey</code><br><span class="muted">The account key does not hash to the transfer's <code>from</code> Pocket.</span></li>
+<li><code>DifferentTransfer</code><br><span class="muted">The reply answers a different transfer.</span></li>
+<li><code>InvalidSignature</code><br><span class="muted">The signature does not verify for this account and transfer.</span></li>
+</ul></details>
+</article>
 <article class="ref-item" id="UnsignedColdTransfer">
 <h3><code>xcr_sdk::UnsignedColdTransfer</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct UnsignedColdTransfer</code></pre>
@@ -105,24 +121,55 @@
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
-<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;SignedColdTransfer, &amp;'static str&gt;</code><br><span class="muted">Signs this unsigned transfer offline on an air-gapped device using <code>master_seed</code> (zero network I/O).</span></li>
-<li><code>pub fn attach_verified_signature(&amp;self, signed: &amp;SignedColdTransfer, sender_pubkey: &amp;PublicKey) -&gt; Option&lt;Transaction&gt;</code><br><span class="muted">Combines this unsigned transfer with an air-gapped <code>SignedColdTransfer</code> after verifying <code>sender_pubkey</code>.</span></li>
+<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;SignedColdTransfer, ColdSignError&gt;</code><br><span class="muted">Signs this transfer on the air-gapped device with the wallet's hybrid pocket key (zero network I/O). The signature carries the key bundle, so the watch-only device checks both halves with no chain state and a node accepts it whether or not this is the account's first spend. There is no fallback to any other kind of signature.</span></li>
+<li><code>pub fn attach_verified_signature(&amp;self, signed: &amp;SignedColdTransfer, account_key: &amp;PublicKey) -&gt; Result&lt;Transaction, ColdSignError&gt;</code><br><span class="muted">Turns this transfer and the air-gapped device's reply into the transaction to broadcast.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="SignedColdTransfer">
 <h3><code>xcr_sdk::SignedColdTransfer</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct SignedColdTransfer</code></pre>
-<p>Compact <code>97-byte</code> air-gapped signature response (<code>205</code> ASCII chars as <code>xcrsigned1_&lt;194-hex&gt;</code>).</p>
-<details class="members"><summary>Public fields and methods (8)</summary><ul>
-<li><code>pub tx_id: Hash32</code></li>
-<li><code>pub signature_65: Vec&lt;u8&gt;</code></li>
+<p>The air-gapped device's reply: the id of the transfer it signed and the account's signature over it (<code>xcrsigned2_&lt;url-safe base64: tx_id (32) ‖ signature&gt;</code>).</p>
+<details class="members"><summary>Public fields and methods (13)</summary><ul>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub const BODY_LEN: usize</code><br><span class="muted"><code>tx_id</code> (32 bytes) followed by the signature: 65 bytes for Schnorr keys, 3,375 or 5,359 for hybrid keys, up to <code>xcr_crypto::MAX_MULTISIG_SIGNATURE_BYTES</code> for a multisig account. A hybrid <code>xcrsigned1_</code> no longer fits a single QR code.</span></li>
-<li><code>pub const MAX_RAW_LEN: usize</code></li>
-<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
+<li><code>pub const RETIRED_PREFIX: &amp;'static str</code><br><span class="muted">Prefix of the retired reply format, which is refused wherever a reply is read.</span></li>
+<li><code>pub const SINGLE_KEY_RAW_LEN: usize</code><br><span class="muted">Decoded length of a single-key reply: <code>tx_id</code> (32) and a hybrid signature with its key bundle (5,359). Every single-key reply is exactly this long, first spend or not.</span></li>
+<li><code>pub const MAX_RAW_LEN: usize</code><br><span class="muted">Longest decoded reply: <code>tx_id</code> and the largest multisig signature (eight members).</span></li>
+<li><code>pub const SINGLE_KEY_QR_PARTS: usize</code><br><span class="muted">QR codes a single-key reply is shown as (<code>9</code>).</span></li>
+<li><code>pub const MAX_QR_PARTS: usize</code><br><span class="muted">QR codes the longest reply is shown as (<code>73</code>, an 8-of-8 multisig).</span></li>
+<li><code>pub fn new(tx_id: Hash32, signature: Signature) -&gt; Result&lt;Self, ColdSignError&gt;</code><br><span class="muted">Pairs a transfer id with the account's signature over it. Refuses any signature that is not a hybrid signature with its key bundle or a multisig of such signatures.</span></li>
+<li><code>pub const fn tx_id(&amp;self) -&gt; Hash32</code><br><span class="muted">Id (signing digest) of the transfer this reply signs.</span></li>
+<li><code>pub const fn signature(&amp;self) -&gt; &amp;Signature</code><br><span class="muted">The account's signature over <code>Self::tx_id</code>.</span></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code><br><span class="muted"><code>xcrsigned2_&lt;url-safe base64: tx_id (32) ‖ signature&gt;</code>: 7,199 characters for a single-key reply.</span></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Result&lt;Self, ColdSignError&gt;</code><br><span class="muted">Reads a whole <code>xcrsigned2_</code> reply. An <code>xcrsigned1_</code> reply is refused by name, whatever it holds.</span></li>
+<li><code>pub fn to_qr_parts(&amp;self) -&gt; Vec&lt;String&gt;</code><br><span class="muted">The reply as numbered <code>xcrpart1_</code> parts of at most <code>QR_PART_CHARS</code> characters of code each, to show as QR codes one after another (<code>crate::text_parts</code>). The watch-only device reads them in any order with a <code>ColdReplyCollector</code>.</span></li>
+<li><code>pub fn to_qr_codes(&amp;self) -&gt; Result&lt;Vec&lt;QrCode&gt;, QrError&gt;</code><br><span class="muted"><code>Self::to_qr_parts</code> as QR codes (each about Version 20).</span></li>
 </ul></details>
+</article>
+<article class="ref-item" id="ColdReplyProgress">
+<h3><code>xcr_sdk::ColdReplyProgress</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ColdReplyProgress</code></pre>
+<p>Where collecting a reply stands after one more scan.</p>
+<details class="members"><summary>Variants and methods (2)</summary><ul>
+<li><code>Partial</code><br><span class="muted">Still collecting: <code>have</code> of <code>count</code> parts so far (<code>0</code> of <code>0</code> before the first).</span></li>
+<li><code>Complete</code><br><span class="muted">Every part arrived, the reply answers this transfer and its signature verifies: the transaction to broadcast.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ColdReplyCollector">
+<h3><code>xcr_sdk::ColdReplyCollector</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ColdReplyCollector</code></pre>
+<p>The watch-only device's side of the air gap: collects the QR parts of the reply to one prepared transfer and turns them into the signed transaction.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub fn new(unsigned: UnsignedColdTransfer, account_key: PublicKey) -&gt; Result&lt;Self, ColdSignError&gt;</code><br><span class="muted">Starts collecting the reply to <code>unsigned</code>, which spends from the account <code>account_key</code>. Refuses an account key that is not hybrid or hybrid multisig, or isn't this transfer's <code>from</code>.</span></li>
+<li><code>pub fn progress(&amp;self) -&gt; (usize, usize)</code><br><span class="muted">Parts collected so far and how many the reply has (<code>(0, 0)</code> before the first).</span></li>
+<li><code>pub fn reset(&amp;mut self)</code><br><span class="muted">Forgets the parts collected so far.</span></li>
+<li><code>pub fn add(&amp;mut self, scanned: &amp;str) -&gt; Result&lt;ColdReplyProgress, ColdSignError&gt;</code><br><span class="muted">Adds one scanned QR code, or pasted text holding several parts or the whole reply. On any error the parts collected so far are dropped, so scanning can simply start again.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="require_quantum_safe_account">
+<h3><code>xcr_sdk::require_quantum_safe_account</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn require_quantum_safe_account(account_key: &amp;PublicKey) -&gt; Result&lt;(), ColdSignError&gt;</code></pre>
+<p>The one rule for which accounts may be cold-signed for: a hybrid key or a multisig of hybrid keys, on every network.</p>
 </article>
 </div>
 </main>

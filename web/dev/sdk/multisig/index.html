@@ -120,7 +120,7 @@
 <article class="ref-item" id="multisig_combine_cold_transfer">
 <h3><code>xcr_sdk::multisig_combine_cold_transfer</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn multisig_combine_cold_transfer(policy: &amp;MultisigPolicy, unsigned: &amp;UnsignedColdTransfer, shares: &amp;[MultisigShare]) -&gt; Result&lt;SignedColdTransfer, &amp;'static str&gt;</code></pre>
-<p>Combines at least <code>threshold</code> members' shares into the <code>xcrsigned1_</code> reply for <code>unsigned</code>. Shares for other transfers, from non-members, invalid or duplicated, are ignored.</p>
+<p>Combines at least <code>threshold</code> members' shares into the <code>xcrsigned2_</code> reply for <code>unsigned</code>. Shares for other transfers, from non-members, invalid or duplicated, are ignored.</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="POLICY_PREFIX">
