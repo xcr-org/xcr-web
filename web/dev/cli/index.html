@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">170 commands, 106 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">183 commands, 106 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -265,6 +265,66 @@
 <h3><code>cancel-send</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Cancels one of your cancellable sends (<code>--send-id</code>) while its window is still open, so the money comes back to you.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-shield-set">
+<h3><code>shield-set</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Turns on the new-recipient shield: payments of <code>--amount</code> or more to someone you have not paid before, and any payment to a look-alike of someone you know, go out as cancellable sends (<code>--window</code>, 4 hours unless you say otherwise).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--amount &lt;XCR&gt;</code> <code>--window &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-shield-off">
+<h3><code>shield-off</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Asks to turn the shield off. It takes effect one window later, so nobody can talk you into switching it off and paying at once.</p>
+</article>
+<article class="ref-item" id="cmd-shield-keep">
+<h3><code>shield-keep</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Withdraws a waiting change that would loosen the shield.</p>
+</article>
+<article class="ref-item" id="cmd-shield-status">
+<h3><code>shield-status</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Shows the shield, changes that are waiting, your co-pilot, trusted recipients and open requests to undo.</p>
+</article>
+<article class="ref-item" id="cmd-shield-trust">
+<h3><code>shield-trust</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Marks a recipient as known. They count as known one window later.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-shield-untrust">
+<h3><code>shield-untrust</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Stops treating a recipient as known.</p>
+</article>
+<article class="ref-item" id="cmd-copilot-set">
+<h3><code>copilot-set</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Names a trusted person who is told about each shielded payment and can ask you to undo it. They can never spend.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-clear">
+<h3><code>copilot-clear</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Removes your co-pilot, one window later.</p>
+</article>
+<article class="ref-item" id="cmd-copilot-watch">
+<h3><code>copilot-watch</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>On the co-pilot's wallet: starts watching over someone's shielded payments.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--address &lt;text&gt;</code> <code>--name &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-check">
+<h3><code>copilot-check</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Collects new notes: shielded payments to look at (co-pilot) or requests to undo (owner).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-ask-undo">
+<h3><code>copilot-ask-undo</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>On the co-pilot's wallet: asks the owner to undo a shielded payment (<code>--send-id</code>).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-undo-code">
+<h3><code>copilot-undo-code</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints a code (<code>xcrundo1_…</code>) that lets whoever holds it cancel one shielded payment back to you, and nothing else.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--out &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-undo">
+<h3><code>copilot-undo</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Cancels a shielded payment with an undo code, returning the money to its sender.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--code &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-pending-sends">
 <h3><code>pending-sends</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -980,13 +1040,13 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">118</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">118</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">123</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">123</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">117</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">118</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
-<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">40</td></tr>
+<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">41</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
 <tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">33</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
@@ -997,9 +1057,9 @@
 <tr><td><code>--handle</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--password</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
@@ -1021,16 +1081,16 @@
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--preimage</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">24</td></tr>
-<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">24</td></tr>
+<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">26</td></tr>
+<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">26</td></tr>
 <tr><td><code>--script</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--session-key</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--sponsor-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--ticker</code></td><td>text</td><td><code>VIP2027</code></td><td class="num">1</td></tr>
 <tr><td><code>--supply</code><br><code>--units</code></td><td>number</td><td><code>1000</code></td><td class="num">11</td></tr>
 <tr><td><code>--heir</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--window</code></td><td>text</td><td><code>3600</code></td><td class="num">17</td></tr>
-<tr><td><code>--timelock-secs</code></td><td>seconds</td><td><code>3600</code></td><td class="num">17</td></tr>
+<tr><td><code>--window</code></td><td>text</td><td><code>3600</code></td><td class="num">18</td></tr>
+<tr><td><code>--timelock-secs</code></td><td>seconds</td><td><code>3600</code></td><td class="num">18</td></tr>
 <tr><td><code>--check</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--asset</code></td><td>text</td><td><code>BTC-LN</code></td><td class="num">1</td></tr>
 <tr><td><code>--counter-amount</code></td><td>text</td><td><code>0.00100000</code></td><td class="num">1</td></tr>
@@ -1061,10 +1121,10 @@
 <tr><td><code>--grace-epochs</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--deeds-index</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--headers</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--group</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--as</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
-<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--split</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
