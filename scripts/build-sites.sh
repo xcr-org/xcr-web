@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+
 # Assembles the four Credits websites for deployment.
 #
 #   scripts/build-sites.sh            # all four

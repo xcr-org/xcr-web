@@ -56,4 +56,4 @@ GitHub Actions (`Websites` workflow) checks out `xcr-core` and `xcr-gateway` on 
 
 ## License
 
-Licensed under **GNU AGPLv3-or-later** ([`LICENSE`](LICENSE)); brand assets are governed by [`TRADEMARK.md`](TRADEMARK.md).
+Licensed under **Apache-2.0** ([`LICENSE`](LICENSE)); brand assets are governed by [`TRADEMARK.md`](TRADEMARK.md).

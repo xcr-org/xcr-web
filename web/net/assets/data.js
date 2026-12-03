@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net: the one place the site gets network data from.
 //
 // Today that is the snapshot `xcr-gateway --snapshot` writes every ~10 minutes

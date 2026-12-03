@@ -88,15 +88,15 @@
     --primary-hover: #73bce6;
     --primary-soft: #12304d;
     --on-primary: #06121f;
-    --bg: #0b1220;
-    --surface: #121a2b;
-    --surface-raised: #18223a;
-    --surface-sunken: #0e1626;
-    --border: #26324a;
-    --border-strong: #616e89;
-    --text: #e7ecf5;
-    --text-muted: #9ba7bd;
-    --text-faint: #8794ab;
+    --bg: #071324;
+    --surface: #0d1d36;
+    --surface-raised: #132746;
+    --surface-sunken: #0a1629;
+    --border: #1e385c;
+    --border-strong: #5d789c;
+    --text: #eaf2fb;
+    --text-muted: #9eb4cf;
+    --text-faint: #869fba;
     --success: #34d399;
     --success-soft: #0f2e25;
     --warning: #fbbf24;
@@ -113,15 +113,15 @@
   --primary-hover: #73bce6;
   --primary-soft: #12304d;
   --on-primary: #06121f;
-  --bg: #0b1220;
-  --surface: #121a2b;
-  --surface-raised: #18223a;
-  --surface-sunken: #0e1626;
-  --border: #26324a;
-  --border-strong: #616e89;
-  --text: #e7ecf5;
-  --text-muted: #9ba7bd;
-  --text-faint: #8794ab;
+  --bg: #071324;
+  --surface: #0d1d36;
+  --surface-raised: #132746;
+  --surface-sunken: #0a1629;
+  --border: #1e385c;
+  --border-strong: #5d789c;
+  --text: #eaf2fb;
+  --text-muted: #9eb4cf;
+  --text-faint: #869fba;
   --success: #34d399;
   --success-soft: #0f2e25;
   --warning: #fbbf24;
@@ -638,6 +638,7 @@ pre {
   background: var(--surface);
 }
 .screen-crop img { width: 100%; height: auto; }
+.doc-banner { margin: 0 0 var(--space-6); }
 
 /* Captions under pictures. */
 .pic-caption { margin-top: var(--space-3); font-size: 0.8125rem; color: var(--text-muted); text-align: center; }
@@ -733,3 +734,42 @@ pre {
 .prose .step-diagram { padding-left: 0; margin-bottom: var(--space-10); }
 .prose .step-diagram li + li { margin-top: 0; }
 .prose .step-diagram h3 { margin-top: 0; }
+
+/* ---------- Ambient ∀ + Crypto/Math Vertical Rain Canvas ---------- */
+.xcr-rain-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+main,
+.site-switcher,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+:root[data-theme="dark"] .site-switcher,
+:root[data-theme="dark"] .site-footer {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+:root[data-theme="dark"] .hero-calm {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 74%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 56%, transparent) 100%
+  );
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .trust-card,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .scenario,
+:root[data-theme="dark"] .table-wrap {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}

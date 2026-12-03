@@ -335,6 +335,7 @@
 <li><strong>BFT Quorum Containment (<code>&gt; 1/3</code> validator shield):</strong> Because validators verify transaction and contract validity before signing votes (<code>on_contract_vote_request</code> / <code>FastTransfer</code>), a patch that rejects malformed exploit inputs blocks <code>2/3</code> <code>QuorumCertificate</code> formation across the <strong>entire</strong> network as soon as <code>&gt; 1/3</code> of committee weight updates.</li>
 <li><strong>Consensus-splitting or inflation bugs (§4 fixed-epoch emergency fix):</strong> Gate the minimal rule repair at a near-term <code>required_by_epoch = N</code> in <code>RuleSchedule</code>, distribute via <code>XCR_NODE_RELEASE_V1</code> + <code>XCR_UPDATE_V1</code> (withholding exploit specifics until after epoch <code>N</code>), and activate synchronously across all upgraded nodes at epoch <code>N</code>.</li>
 </ol>
+<p>For the 50- to 1,000-year autonomous resilience architecture (all 27 safeguards, including zombie-compute signalling horizons and founderless reproducible builds), see <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/LONG_TERM_SUSTAINABILITY.md">LONG_TERM_SUSTAINABILITY.md</a>.</p>
 <p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/UPGRADES.md"><code>docs/UPGRADES.md</code></a> in the Credits repository, which is the source of truth.</p>
 </article>
 </div>
@@ -375,7 +376,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 </body>

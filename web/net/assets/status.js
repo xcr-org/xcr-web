@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net status: the health answer, each validator the network check reached, and what
 // the snapshot says is wrong now. The list comes only from the snapshot: no server addresses or
 // fixed locations are written into the page.

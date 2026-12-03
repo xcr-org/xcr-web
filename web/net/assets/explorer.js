@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net explorer: search results and the live network overview.
 //
 // Results show only what the network publishes. Today that is the snapshot (latest epoch, totals,

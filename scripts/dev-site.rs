@@ -1,3 +1,31 @@
+//
+//                                           ::::||::::
+//                                      ::::||||||||||||::::
+//                                 ::::||||||||||||||||||||||::::
+//                             :::|||||||||||||::::::|||||||||||||:::
+//                             |||||||||||::::::::::::::::|||||||||||
+//                             ||||||:::::|::::::::::::::|:::::||||||
+//                             |||||:::::∀∀::::::::::::::∀∀:::::|||||
+//                             ||||||:::|∀∀∀|::::::::::|∀∀∀|:::||||||
+//                             |||||||||||∀∀∀||||||||||∀∀∀|||||||||||
+//                             |||||||||∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀|||||||||
+//                             :::::|||||:::∀∀∀::::::∀∀∀:::|||||:::::
+//                             :::::||||||||:∀∀:||||:∀∀:||||||||:::::
+//                             ::::::||||::∀∀∀∀∀∀∀∀∀∀∀∀∀∀:|||||::::::
+//                             ::::::||||||:::∀∀∀::∀∀∀:::||||||::::::
+//                              ::::::|||||||||∀∀∀∀∀∀|||||||||::::::
+//                              :::::::|||||||||∀∀∀∀|||||||||:::::::
+//                               :::::::||||||||:∀∀:||||||||:::::::
+//                                ::::::::|||||||::|||||||::::::::
+//                                  :::::::::||||||||||:::::::::
+//                                    :::::::::::||:::::::::::
+//                                      ::::::::::::::::::::
+//                                        ::::::::::::::::
+//                                            ::::::::
+//
+//                              SPDX-License-Identifier: Apache-2.0
+//
+
 //! Builds the generated parts of xcr-credits.dev (`web/dev/`) from the source code, and serves
 //! `web/` for local previews. One file, standard library only, no network.
 //!
@@ -136,7 +164,9 @@ const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
     ("encrypt-wallet", "wallet", "Encrypts a wallet file with the password given in <code>--password</code>.", false),
     ("decrypt-wallet", "wallet", "Removes the password from a wallet file, after checking it.", false),
     ("backup", "wallet", "Prints the wallet's 24 recovery words. Anyone with them controls the wallet.", false),
+    ("century-backup", "wallet", "Prints the wallet's language-neutral Reed–Solomon numeric backup plate (44 three-digit groups that self-heal up to 8 unreadable groups or 4 misread groups).", false),
     ("recover", "wallet", "Rebuilds a wallet file from its 24 recovery words (<code>--words</code>).", false),
+    ("century-recover", "wallet", "Rebuilds a wallet file from a numeric century backup plate or URI (<code>--words</code>).", false),
     ("split-backup", "wallet", "Splits the wallet's seed into guardian shares: any <code>--threshold</code> of the <code>--shares</code> can restore it, fewer reveal nothing.", false),
     ("combine-backup", "wallet", "Rebuilds a wallet from enough guardian shares (<code>--shares-list</code>, comma-separated).", false),
     ("check-seed", "wallet", "Says whether the wallet was made by this version or by an earlier build whose seed could be guessed.", false),
@@ -327,6 +357,7 @@ const SDK_MODULES: &[(&str, &str)] = &[
     ("bolt11_swap", "Lightning invoices and Bitcoin P2WSH scripts for swaps between XCR and Bitcoin."),
     ("bundle_plans", "Plans a bundle (up to 16 steps that all happen or none do) in the wallet, before anything is signed."),
     ("cancellable_sends", "Payments with a short cancel window, during which only the sender can take them back."),
+    ("century_backup", "Language-neutral Reed–Solomon <code>RS(44, 36)</code> numeric seed plate that self-heals corroded or misread groups over multi-century storage."),
     ("checkout", "What a shop hands a wallet: covered-fee requests, pay buttons and invoices priced in a local currency, plus a small HTTP client."),
     ("checks", "Checks (<code>xcrcheck1_</code>): the payee takes up to a signed maximum."),
     ("cold_sign", "Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned1_</code>) for a key kept on an offline device."),
@@ -1824,7 +1855,7 @@ fn gen_footer() -> String {
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 "#

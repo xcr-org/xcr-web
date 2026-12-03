@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">150 commands, 101 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">152 commands, 101 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -129,9 +129,19 @@
 <p>Prints the wallet's 24 recovery words. Anyone with them controls the wallet.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-century-backup">
+<h3><code>century-backup</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints the wallet's language-neutral Reed–Solomon numeric backup plate (44 three-digit groups that self-heal up to 8 unreadable groups or 4 misread groups).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-recover">
 <h3><code>recover</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Rebuilds a wallet file from its 24 recovery words (<code>--words</code>).</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--words &lt;24 words&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-century-recover">
+<h3><code>century-recover</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Rebuilds a wallet file from a numeric century backup plate or URI (<code>--words</code>).</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--words &lt;24 words&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-split-backup">
@@ -890,7 +900,7 @@
 <tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">115</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">113</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">115</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">40</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
@@ -899,7 +909,7 @@
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
-<tr><td><code>--words</code></td><td>24 words</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--words</code></td><td>24 words</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--handle</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--password</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
@@ -1013,7 +1023,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 <!-- /gen:footer -->

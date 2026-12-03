@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# SPDX-License-Identifier: Apache-2.0
+
 # Structural HTML checks for web/com: tag balance and nesting, duplicate ids, idrefs, local links
 # and fragments, heading order, inline styles/scripts (CSP), external resources.
 #   perl web/com/tools/check.pl web/com

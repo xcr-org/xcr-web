@@ -104,6 +104,31 @@
 <li><code>pub const fn current() -&gt; Option&lt;Self&gt;</code><br><span class="muted">Detects the compile-time target of the running <code>xcr-node</code> binary.</span></li>
 </ul></details>
 </article>
+<article class="ref-item" id="ReproducibleBuildAttestation">
+<h3><code>xcr_sdk::ReproducibleBuildAttestation</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ReproducibleBuildAttestation</code></pre>
+<p>One validator / miner attestation confirming that compiling <code>source_tree_root</code> under <code>toolchain_digest</code> deterministically reproduced the exact binary Merkle roots in <code>manifest_hash</code>.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub validator: Address</code></li>
+<li><code>pub validator_pubkey: PublicKey</code></li>
+<li><code>pub verified_compute_weight: u64</code></li>
+<li><code>pub signature: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ComputeAttestedRelease">
+<h3><code>xcr_sdk::ComputeAttestedRelease</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ComputeAttestedRelease</code></pre>
+<p>Founderless compute-ratified release bundle (<code>docs/LONG_TERM_SUSTAINABILITY.md</code> #3): allows the network to ship and verify P2P self-updates centuries after all founding release keys have expired, provided <code>&gt;= 85%</code> of verified Share-DAG/committee compute attests identical reproducible binaries from <code>source_tree_root</code>.</p>
+<details class="members"><summary>Public fields and methods (7)</summary><ul>
+<li><code>pub manifest: NodeReleaseManifest</code></li>
+<li><code>pub source_tree_root: Hash32</code></li>
+<li><code>pub toolchain_digest: Hash32</code></li>
+<li><code>pub attestations: Vec&lt;ReproducibleBuildAttestation&gt;</code></li>
+<li><code>pub fn attestation_digest(manifest: &amp;NodeReleaseManifest, source_tree_root: &amp;Hash32, toolchain_digest: &amp;Hash32) -&gt; Hash32</code></li>
+<li><code>pub fn sign_attestation(validator_kp: &amp;mut xcr_crypto::Keypair, verified_compute_weight: u64, manifest: &amp;NodeReleaseManifest, source_tree_root: &amp;Hash32, toolchain_digest: &amp;Hash32) -&gt; ReproducibleBuildAttestation</code></li>
+<li><code>pub fn verify_compute_supermajority(&amp;self, eligible_weights: &amp;BTreeMap&lt;Address, u64&gt;, total_eligible_weight: u128) -&gt; bool</code><br><span class="muted">Verifies distinct valid post-quantum attestations against <code>eligible_weights</code> (<code>Address -&gt; weight</code>) and checks whether attested weight reaches <code>&gt;= 85.00%</code> of <code>total_eligible_weight</code>.</span></li>
+</ul></details>
+</article>
 <article class="ref-item" id="BinaryChunkTree">
 <h3><code>xcr_sdk::BinaryChunkTree</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct BinaryChunkTree</code></pre>
@@ -170,6 +195,11 @@
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
+<article class="ref-item" id="verify_release_authority_at_epoch">
+<h3><code>xcr_sdk::verify_release_authority_at_epoch</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_release_authority_at_epoch(current_epoch: u64, manifest: &amp;NodeReleaseManifest, founder_classical_pk: &amp;[u8; 32], founder_hybrid_commitment: &amp;[u8; 32], pinned_multisig_root: Option&lt;&amp;Hash32&gt;, compute_attested: Option&lt;(&amp;ComputeAttestedRelease, &amp;BTreeMap&lt;Address, u64&gt;, u128)&gt;) -&gt; bool</code></pre>
+<p>Evaluates whether a release is authorised at <code>current_epoch</code>: - Before <code>FOUNDER_RELEASE_KEY_SUNSET_EPOCHS</code>: accepts valid founder hybrid signatures, threshold multisig, or a <code>&gt;= 85%</code> <code>ComputeAttestedRelease</code>. - At or after <code>FOUNDER_RELEASE_KEY_SUNSET_EPOCHS</code>: single-key founder authority automatically expires; only a <code>k</code>-of-<code>n</code> <code>MultisigPolicy</code> or <code>&gt;= 85%</code> <code>ComputeAttestedRelease</code> is accepted.</p>
+</article>
 <article class="ref-item" id="chunk_leaf_hash">
 <h3><code>xcr_sdk::chunk_leaf_hash</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn chunk_leaf_hash(chunk_index: u32, chunk_bytes: &amp;[u8]) -&gt; Hash32</code></pre>
@@ -198,6 +228,16 @@
 <h3><code>xcr_sdk::MAX_NODE_RELEASE_MANIFEST_BYTES</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const MAX_NODE_RELEASE_MANIFEST_BYTES: usize</code></pre>
 <p>Maximum serialized manifest text bytes accepted over P2P gossip (<code>24 KiB</code>).</p>
+</article>
+<article class="ref-item" id="FOUNDER_RELEASE_KEY_SUNSET_EPOCHS">
+<h3><code>xcr_sdk::FOUNDER_RELEASE_KEY_SUNSET_EPOCHS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const FOUNDER_RELEASE_KEY_SUNSET_EPOCHS: u64</code></pre>
+<p>Default epoch horizon (<code>10 years</code> = <code>5,256,000</code> 1-minute epochs) after which single-signer founder release-key authority automatically sunsets in favour of threshold <code>HybridMultisig</code> or <code>&gt;= 85%</code> PoNC compute-attested reproducible builds (<code>docs/LONG_TERM_SUSTAINABILITY.md</code> #3).</p>
+</article>
+<article class="ref-item" id="REPRODUCIBLE_BUILD_SUPERMAJORITY_BPS">
+<h3><code>xcr_sdk::REPRODUCIBLE_BUILD_SUPERMAJORITY_BPS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const REPRODUCIBLE_BUILD_SUPERMAJORITY_BPS: u64</code></pre>
+<p>Compute supermajority (<code>85.00% = 8,500 bps</code>) required for founderless reproducible build ratification.</p>
 </article>
 </div>
 </main>
@@ -236,7 +276,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 <!-- /gen:footer -->

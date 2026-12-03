@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net: shared helpers for the live pages. Pages mark the places live data goes with
 // data-live="<name>"; everything here fills those in, so the markup stays in the HTML.
 import { snapshot, health, REFRESH_MS } from "./data.js";

@@ -69,6 +69,7 @@
       <li><a href="#main" aria-current="page">paychan</a></li>
       <li><a href="#types">Types</a></li>
       <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -106,6 +107,24 @@
 <li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
 </ul></details>
 </article>
+<article class="ref-item" id="SubBitPayChanVoucher">
+<h3><code>xcr_sdk::SubBitPayChanVoucher</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SubBitPayChanVoucher</code></pre>
+<p>High-precision (<code>10^-12 XCR</code>) off-chain streaming voucher (<code>xcrchanp1_&lt;hex&gt;</code>) allowing AI inference, per-packet mesh routing, and joule-scale energy metering even if <code>1 bit</code> (<code>10^-6 XCR</code>) appreciates above <code>$0.01</code> over centuries. Rounds down to whole <code>bits</code> at L1 channel close.</p>
+<details class="members"><summary>Public fields and methods (11)</summary><ul>
+<li><code>pub channel_id: Hash32</code></li>
+<li><code>pub cumulative_pico_xcr: u128</code></li>
+<li><code>pub signature: Vec&lt;u8&gt;</code></li>
+<li><code>pub const PREFIX: &amp;'static str</code></li>
+<li><code>pub const BODY_LEN: usize</code></li>
+<li><code>pub const MAX_RAW_LEN: usize</code></li>
+<li><code>pub fn sign_subbit_tick(master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_pico_xcr: u128) -&gt; Self</code></li>
+<li><code>pub fn settleable_l1_amount(&amp;self, channel_deposit: Amount) -&gt; Amount</code><br><span class="muted">Whole-bit Layer-1 settlement amount (<code>floor(cumulative_pico_xcr / 1_000_000)</code>), clamped to <code>channel_deposit</code>.</span></li>
+<li><code>pub fn verify_offchain(&amp;self, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_pico_xcr: u128) -&gt; bool</code></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+</ul></details>
+</article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="paychan_open_signing_digest">
 <h3><code>xcr_sdk::paychan_open_signing_digest</code> <span class="chip">fn</span></h3>
@@ -121,6 +140,17 @@
 <h3><code>xcr_sdk::paychan_tick_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn paychan_tick_digest(channel_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
 <p>Canonical digest signed by each off-chain cumulative <code>PayChanVoucher</code>.</p>
+</article>
+<article class="ref-item" id="paychan_subbit_tick_digest">
+<h3><code>xcr_sdk::paychan_subbit_tick_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn paychan_subbit_tick_digest(channel_id: &amp;Hash32, cumulative_pico_xcr: u128) -&gt; Hash32</code></pre>
+<p>Canonical digest signed by each sub-bit (<code>10^-12 XCR</code>) streaming voucher.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="PICO_PER_BIT">
+<h3><code>xcr_sdk::PICO_PER_BIT</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const PICO_PER_BIT: u128</code></pre>
+<p>Sub-bit resolution inside <code>PayChan</code> streaming vouchers (<code>1 bit = 1,000,000 pico_xcr</code>, so <code>1 pico_xcr = 10^-12 XCR</code> — 12 decimal places, <code>docs/LONG_TERM_SUSTAINABILITY.md</code> #13).</p>
 </article>
 </div>
 </main>
@@ -159,7 +189,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 <!-- /gen:footer -->

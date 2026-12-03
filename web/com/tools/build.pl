@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# SPDX-License-Identifier: Apache-2.0
+
 # Builds the xcr-credits.com pages: each src/*.html (a few "key: value" lines, "---", then the
 # page body) gets the shared head, header and footer, and {{tokens}} are expanded:
 #   {{root}} {{shared}}        relative paths to the site root and to web/shared/
@@ -261,7 +263,7 @@ $menulinks          </nav>
           </ul>
         </div>
       </div>
-      <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies. Inter and JetBrains Mono fonts under the SIL Open Font Licence; icons from Phosphor (MIT). <a href="${root}licences/">Third-party licences</a>.</p>
+      <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies. Inter and JetBrains Mono fonts under the SIL Open Font Licence; icons from Phosphor (MIT). <a href="${root}licences/">Third-party licences</a>.</p>
     </div>
   </footer>
 </body>

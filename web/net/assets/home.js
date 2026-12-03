@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net home: "Is the network healthy?", the network in numbers, the latest epoch and
 // the mainnet countdown.
 import { fill, fmtInt, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, longDate, $$ } from "./ui.js";

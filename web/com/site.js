@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.com: small progressive enhancements. Every page works without this file.
 (function () {
   "use strict";

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.dev: copy buttons on code blocks, search over the prebuilt index, and small
 // conveniences. The pages work without it; search and copy buttons only appear when it runs.
 (function () {

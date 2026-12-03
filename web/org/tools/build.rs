@@ -1,3 +1,31 @@
+//
+//                                           ::::||::::
+//                                      ::::||||||||||||::::
+//                                 ::::||||||||||||||||||||||::::
+//                             :::|||||||||||||::::::|||||||||||||:::
+//                             |||||||||||::::::::::::::::|||||||||||
+//                             ||||||:::::|::::::::::::::|:::::||||||
+//                             |||||:::::∀∀::::::::::::::∀∀:::::|||||
+//                             ||||||:::|∀∀∀|::::::::::|∀∀∀|:::||||||
+//                             |||||||||||∀∀∀||||||||||∀∀∀|||||||||||
+//                             |||||||||∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀∀|||||||||
+//                             :::::|||||:::∀∀∀::::::∀∀∀:::|||||:::::
+//                             :::::||||||||:∀∀:||||:∀∀:||||||||:::::
+//                             ::::::||||::∀∀∀∀∀∀∀∀∀∀∀∀∀∀:|||||::::::
+//                             ::::::||||||:::∀∀∀::∀∀∀:::||||||::::::
+//                              ::::::|||||||||∀∀∀∀∀∀|||||||||::::::
+//                              :::::::|||||||||∀∀∀∀|||||||||:::::::
+//                               :::::::||||||||:∀∀:||||||||:::::::
+//                                ::::::::|||||||::|||||||::::::::
+//                                  :::::::::||||||||||:::::::::
+//                                    :::::::::::||:::::::::::
+//                                      ::::::::::::::::::::
+//                                        ::::::::::::::::
+//                                            ::::::::
+//
+//                              SPDX-License-Identifier: Apache-2.0
+//
+
 //! Builds xcr-credits.org (`web/org/`) from the project's Markdown documents and the
 //! hand-written page bodies in `web/org/src/`.
 //!
@@ -129,7 +157,7 @@ const PAGES: &[Page] = &[
     Page {
         dir: "licence/",
         title: "Licence and trademark",
-        description: "Credits is free software under AGPL-3.0-or-later, with two exceptions. How the Credits name and mark may be used.",
+        description: "Credits is free and open-source software under Apache-2.0. How the Credits name and mark may be used.",
         nav: "licence",
         body: Body::Doc { sources: &["LICENSING.md", "TRADEMARK.md"], intro: None, outro: Some("licence-notices.html") },
     },
@@ -477,6 +505,14 @@ impl<'a, 'b> Doc<'a, 'b> {
             if t.starts_with("<!--") {
                 while i < lines.len() && !lines[i].contains("-->") {
                     i += 1;
+                }
+                i += 1;
+                continue;
+            }
+            // Top-of-document banner image (<p align="center"><img ... doc-banner.jpg ... /></p>).
+            if t.starts_with("<p align=\"center\"><img ") && t.contains("doc-banner.jpg") {
+                if self.shift == 0 {
+                    out.push_str("<figure class=\"screen-crop doc-banner\"><img src=\"/shared/doc-banner.jpg\" alt=\"Credits (XCR) — shield mark over vertical \u{2200} cryptographic and mathematical streams\" decoding=\"async\"></figure>\n");
                 }
                 i += 1;
                 continue;

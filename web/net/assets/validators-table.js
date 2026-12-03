@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // The validators table, shared by the explorer and the validators page.
 import { el, fmtInt, onlineChip, statusChip } from "./ui.js";
 

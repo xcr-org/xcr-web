@@ -148,6 +148,17 @@
 <li><code>pub fn authorize&lt;S: OneTimeLeafStore + ?Sized&gt;(&amp;self, master_seed: &amp;[u8; 32], owner: &amp;Address, message: &amp;[u8], leaf_store: &amp;mut S) -&gt; Result&lt;Signature, OneTimeSignError&gt;</code><br><span class="muted">Signs a vault recovery authorization with this key, reserving a one-time key in <code>leaf_store</code> first, so no one-time key is ever used twice.</span></li>
 </ul></details>
 </article>
+<article class="ref-item" id="StatelessGuardianKey">
+<h3><code>xcr_sdk::StatelessGuardianKey</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct StatelessGuardianKey</code></pre>
+<p>Stateless Post-Quantum Vault Guardian Key (<code>HybridSchnorr25519MlDsa65</code>, <code>docs/LONG_TERM_SUSTAINABILITY.md</code> #20).</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub generation: u32</code></li>
+<li><code>pub root: Hash32</code></li>
+<li><code>pub fn derive(guardian_seed: &amp;[u8; 32], owner: &amp;Address, generation: u32) -&gt; Self</code></li>
+<li><code>pub fn authorize(&amp;self, guardian_seed: &amp;[u8; 32], owner: &amp;Address, message: &amp;[u8]) -&gt; Option&lt;Signature&gt;</code><br><span class="muted">Signs <code>message</code> with a self-contained hybrid signature (<code>Signature::Hybrid</code> embedding its <code>HybridKeyBundle</code> committed to by <code>self.root</code>), requiring no local leaf counter file.</span></li>
+</ul></details>
+</article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="guardian_register_digest">
 <h3><code>xcr_sdk::guardian_keys::guardian_register_digest</code> <span class="chip">fn</span></h3>
@@ -172,7 +183,7 @@
 <article class="ref-item" id="verify_guardian_authorization">
 <h3><code>xcr_sdk::guardian_keys::verify_guardian_authorization</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_guardian_authorization(record: &amp;GuardianRecord, now_unix: u64, message: &amp;[u8], sig: &amp;Signature) -&gt; bool</code></pre>
-<p>Checks a guardian authorization against the network's record at <code>now_unix</code>: it must verify under the guardian key in force then.</p>
+<p>Checks a guardian authorization against the network's record at <code>now_unix</code>: it must verify under the guardian key in force then (accepting either stateful <code>WotsPlusMerkle</code> or stateless post-quantum <code>HybridSchnorr25519MlDsa65</code>, <code>docs/LONG_TERM_SUSTAINABILITY.md</code> #20).</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="GUARDIAN_ROTATION_DELAY_SECS">
@@ -227,7 +238,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 <!-- /gen:footer -->

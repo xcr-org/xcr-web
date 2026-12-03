@@ -108,7 +108,7 @@ fn main() {
 <p>Amounts are <code>xcr_types::Amount</code>, a whole number of bits: 1 XCR = 100 chips = 1,000,000 bits. <code>parse_decimal_xcr("4.95")</code> reads decimal XCR, and <code>Amount::from_chips</code>, <code>from_credits</code> (whole XCR) and <code>from_bits</code> build them from integers. Never use floating point for money.</p>
 
 <h2 id="licence">Licence</h2>
-<p>The SDK is under AGPL-3.0-or-later with an integration exception: exchanges, wallets, payment processors, merchant systems, accounting tools, explorers and other software that works with XCR may use <code>xcr-sdk</code> and the crates it's built from under Apache-2.0 instead, as part of the integration. The exception doesn't cover nodes, validators, miners or other implementations of the protocol. <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSING.md">LICENSING.md</a> has the exact terms.</p>
+<p>The SDK and every crate in <code>xcr-core</code> are licensed under <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE">Apache-2.0</a>, including an explicit patent grant. Exchanges, wallets, payment processors, merchant systems, accounting tools, explorers and app-store publishers may use, modify and distribute them without copyleft restrictions or a separate CLA; <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSING.md">LICENSING.md</a> and <a href="https://github.com/xcr-org/xcr-core/blob/main/TRADEMARK.md">TRADEMARK.md</a> have the full terms.</p>
 
 <h2 id="modules">Modules</h2>
 <p>Each module page lists its public types, functions and constants, with signatures and the first paragraph of their documentation, generated from <code>crates/xcr-sdk/src</code>. Items you can import from the crate root are shown with their short path.</p>
@@ -121,6 +121,7 @@ fn main() {
 <tr><td><a href="bolt11_swap/"><code>bolt11_swap</code></a></td><td>Lightning invoices and Bitcoin P2WSH scripts for swaps between XCR and Bitcoin.</td><td class="num">5</td></tr>
 <tr><td><a href="bundle_plans/"><code>bundle_plans</code></a></td><td>Plans a bundle (up to 16 steps that all happen or none do) in the wallet, before anything is signed.</td><td class="num">11</td></tr>
 <tr><td><a href="cancellable_sends/"><code>cancellable_sends</code></a></td><td>Payments with a short cancel window, during which only the sender can take them back.</td><td class="num">13</td></tr>
+<tr><td><a href="century_backup/"><code>century_backup</code></a></td><td>Language-neutral Reed–Solomon <code>RS(44, 36)</code> numeric seed plate that self-heals corroded or misread groups over multi-century storage.</td><td class="num">9</td></tr>
 <tr><td><a href="checkout/"><code>checkout</code></a></td><td>What a shop hands a wallet: covered-fee requests, pay buttons and invoices priced in a local currency, plus a small HTTP client.</td><td class="num">19</td></tr>
 <tr><td><a href="checks/"><code>checks</code></a></td><td>Checks (<code>xcrcheck1_</code>): the payee takes up to a signed maximum.</td><td class="num">5</td></tr>
 <tr><td><a href="cold_sign/"><code>cold_sign</code></a></td><td>Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned1_</code>) for a key kept on an offline device.</td><td class="num">2</td></tr>
@@ -131,7 +132,7 @@ fn main() {
 <tr><td><a href="family_pockets/"><code>family_pockets</code></a></td><td>Family Pockets: a young person's wallet spends within a cap and end date a parent sets, and asks the parent for anything larger.</td><td class="num">14</td></tr>
 <tr><td><a href="free_transfers/"><code>free_transfers</code></a></td><td>The free daily transfers every funded wallet gets.</td><td class="num">5</td></tr>
 <tr><td><a href="group_pledges/"><code>group_pledges</code></a></td><td>Group pledges: all-or-nothing funding towards a goal.</td><td class="num">4</td></tr>
-<tr><td><a href="guardian_keys/"><code>guardian_keys</code></a></td><td>Registering a fresh Safety Vault guardian key, a quantum-safe key whose one-time signatures can each be used once.</td><td class="num">12</td></tr>
+<tr><td><a href="guardian_keys/"><code>guardian_keys</code></a></td><td>Registering a fresh Safety Vault guardian key, a quantum-safe key whose one-time signatures can each be used once.</td><td class="num">13</td></tr>
 <tr><td><a href="handles/"><code>handles</code></a></td><td>Paying a readable name: <code>.well-known/xcr-pay.json</code> lookups and the local address book.</td><td class="num">3</td></tr>
 <tr><td><a href="held_payments_and_drops/"><code>held_payments_and_drops</code></a></td><td>Held payments, drops and burn receipts.</td><td class="num">17</td></tr>
 <tr><td><a href="hex/"><code>hex</code></a></td><td>Hex encoding and decoding.</td><td class="num">7</td></tr>
@@ -145,12 +146,12 @@ fn main() {
 <tr><td><a href="liquidity_pools/"><code>liquidity_pools</code></a></td><td>Liquidity pools and best-price swaps.</td><td class="num">13</td></tr>
 <tr><td><a href="mnemonic/"><code>mnemonic</code></a></td><td>The 24 recovery words.</td><td class="num">6</td></tr>
 <tr><td><a href="multisig/"><code>multisig</code></a></td><td>k-of-n multisig wallets over the cold-transfer flow.</td><td class="num">6</td></tr>
-<tr><td><a href="node_update/"><code>node_update</code></a></td><td>Post-quantum signed multi-platform node release manifests (<code>XCR_NODE_RELEASE_V1</code>), <code>32 KiB</code> binary Merkle chunk proofs for P2P swarm distribution and deterministic canary rollout schedules.</td><td class="num">11</td></tr>
+<tr><td><a href="node_update/"><code>node_update</code></a></td><td>Post-quantum signed multi-platform node release manifests (<code>XCR_NODE_RELEASE_V1</code>), <code>32 KiB</code> binary Merkle chunk proofs for P2P swarm distribution and deterministic canary rollout schedules.</td><td class="num">16</td></tr>
 <tr><td><a href="offline_allowance/"><code>offline_allowance</code></a></td><td>Offline allowances: a small amount set aside while online that a phone can spend in person with no internet.</td><td class="num">18</td></tr>
-<tr><td><a href="onchain_names/"><code>onchain_names</code></a></td><td>On-chain <code>@name.xcr</code> handles.</td><td class="num">9</td></tr>
+<tr><td><a href="onchain_names/"><code>onchain_names</code></a></td><td>On-chain <code>@name.xcr</code> handles.</td><td class="num">13</td></tr>
 <tr><td><a href="order_book/"><code>order_book</code></a></td><td>The order book, converting payments and fees paid in tokens.</td><td class="num">7</td></tr>
 <tr><td><a href="ownership/"><code>ownership</code></a></td><td>Proof that a wallet controls an address (<code>xcrown1_</code>), for exchanges.</td><td class="num">9</td></tr>
-<tr><td><a href="paychan/"><code>paychan</code></a></td><td>Payment channels for many tiny payments to one recipient.</td><td class="num">4</td></tr>
+<tr><td><a href="paychan/"><code>paychan</code></a></td><td>Payment channels for many tiny payments to one recipient.</td><td class="num">7</td></tr>
 <tr><td><a href="payment_plans/"><code>payment_plans</code></a></td><td>Plans a converting payment in the wallet, before anything is signed.</td><td class="num">9</td></tr>
 <tr><td><a href="payment_receipts/"><code>payment_receipts</code></a></td><td>Receipts that travel from wallet to shop, never on chain: what a payment was for, with optional invoice details.</td><td class="num">20</td></tr>
 <tr><td><a href="payment_uri/"><code>payment_uri</code></a></td><td><code>xcr:</code> payment requests and <code>xcr://claim#</code> claim links.</td><td class="num">5</td></tr>
@@ -209,7 +210,7 @@ fn main() {
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 <!-- /gen:footer -->

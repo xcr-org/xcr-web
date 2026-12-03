@@ -79,6 +79,7 @@
 <a href="#3-the-epoch-share-dag">3. The Epoch Share-DAG</a>
 <a href="#4-layer-b-committees-and-settlement">4. Layer B: committees and settlement</a>
 <a href="#5-issuance-the-security-endurance-pool-and-burning">5. Issuance, the Security Endurance Pool and burning</a>
+<a href="#6-autonomous-difficulty-scaling--century-resilience">6. Autonomous difficulty scaling &amp; century resilience</a>
 </details>
 </nav>
 <article class="prose doc">
@@ -176,9 +177,12 @@
 <ul>
 <li><strong>70% to workers,</strong> paid to the epoch's Share-DAG contributors.</li>
 <li><strong>15% to the <code>SecurityEndurancePool</code>,</strong> an on-chain reserve that releases 1/525,600 of its balance per one-minute epoch, supporting quiet periods.</li>
-<li><strong>15% burned,</strong> removed from circulating supply (<code>burned = fee - worker - endurance</code>).</li>
+<li><strong>15% burned,</strong> removed from circulating supply (<code>burned = fee - worker - endurance</code>), or routed into <code>SecurityEndurancePool</code> when active circulating supply is below a configured supply floor (<code>FeeSplit::compute_with_supply_guard</code>; see <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/LONG_TERM_SUSTAINABILITY.md">LONG_TERM_SUSTAINABILITY.md</a>).</li>
 </ul></li>
 </ul>
+<hr>
+<h2 id="6-autonomous-difficulty-scaling--century-resilience">6. Autonomous difficulty scaling &amp; century resilience <a class="heading-anchor" href="#6-autonomous-difficulty-scaling--century-resilience" aria-label="Link to this section">#</a></h2>
+<p>On networks with <code>ProtocolRules::dynamic_ponc_difficulty</code> enabled (active from Epoch 0 on Mainnet), admission difficulty scales autonomously in fractional <code>Q8.8</code> (<code>1/256</code>-bit) steps (<code>DynamicDifficultyController</code>) targeting <code>192</code> sealed shares per 60-second epoch, lifts the absolute 36-bit share-weight ceiling via baseline-relative weighting (<code>canonical_cpu_share_weight_at_q8</code>), caps <code>RecursiveZkState</code> committee weight at <code>max_zk_work_share_bps</code> (<code>&lt;= 30%</code>) when CPU miners are present, and relaxes difficulty by <code>-1.0 bit</code> per silent interval if global hashpower ever collapses (<code>effective_difficulty_after_silence</code>). Full multi-century analysis is in <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/LONG_TERM_SUSTAINABILITY.md">LONG_TERM_SUSTAINABILITY.md</a>.</p>
 <p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/CONSENSUS_PONC.md"><code>docs/CONSENSUS_PONC.md</code></a> in the Credits repository, which is the source of truth.</p>
 </article>
 </div>
@@ -219,7 +223,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 </body>

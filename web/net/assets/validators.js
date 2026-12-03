@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // xcr-credits.net validators: summary tiles and the full validators table.
 import { $, fill, fmtInt, renderHealth, startLive } from "./ui.js";
 import { renderValidators } from "./validators-table.js";

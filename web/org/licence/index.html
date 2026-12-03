@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Licence and trademark · Credits Project</title>
-<meta name="description" content="Credits is free software under AGPL-3.0-or-later, with two exceptions. How the Credits name and mark may be used.">
+<meta name="description" content="Credits is free and open-source software under Apache-2.0. How the Credits name and mark may be used.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/shared/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/credits.css">
@@ -74,9 +74,6 @@
 <a href="../licence/" aria-current="page">Licence and trademark</a>
 <a href="../brand/">Brand kit</a>
 <h2 class="nav-title">On this page</h2>
-<a href="#official-app-store-builds">Official App Store builds</a>
-<a href="#integration-exception">Integration exception</a>
-<a href="#contributions">Contributions</a>
 <a href="#third-party-code">Third-party code</a>
 <a href="#credits-xcr---trademark--brand-policy">Credits (XCR / ∀) Trademark &amp; Brand Policy</a>
 <a href="#website-notices">This website's third-party notices</a>
@@ -84,40 +81,20 @@
 </nav>
 <article class="prose doc">
 <h1 id="licensing">Licensing <a class="heading-anchor" href="#licensing" aria-label="Link to this section">#</a></h1>
-<p>Everything in this repository is licensed to everyone under the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE">GNU Affero General Public License, version 3 or any later version</a> (<code>AGPL-3.0-or-later</code>).</p>
-<p>Two exceptions follow. Each covers a set of crates defined by a rule, not by name. Whatever crates fall under the rule in a given version are covered in that version: crates that are added, split, merged or renamed are covered automatically.</p>
-<h2 id="official-app-store-builds">Official App Store builds <a class="heading-anchor" href="#official-app-store-builds" aria-label="Link to this section">#</a></h2>
-<p>App stores such as Apple's add terms that the AGPL doesn't allow. So the copyright holder, Sam Keightley, also licenses the official Credits Mobile apps published in those stores under the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE-APACHE">Apache License, Version 2.0</a>.</p>
-<p>The <strong>app crates</strong> are every crate compiled into Credits for iOS (<code>xcr-ios</code> in <a href="https://github.com/xcr-org/xcr-ios"><code>xcr-org/xcr-ios</code></a>) or Credits for Android (<code>xcr-android</code> in <a href="https://github.com/xcr-org/xcr-android"><code>xcr-org/xcr-android</code></a>), including the core crates from this repository (<code>xcr-cli</code>, <code>xcr-consensus</code>, <code>xcr-crypto</code>, <code>xcr-net</code>, <code>xcr-os-rng</code>, <code>xcr-ponc</code>, <code>xcr-sdk</code>, <code>xcr-stark</code>, <code>xcr-types</code>, <code>xcr-zk</code>), the shared UI and mobile crates in <a href="https://github.com/xcr-org/xcr-ui"><code>xcr-org/xcr-ui</code></a> (<code>xcr-mobile</code>, <code>xcr-ui</code>), and the platform crates (<code>xcr-ios</code>, <code>xcr-android</code>).</p>
-<p>This second licence covers only the official builds. Anyone else who builds or changes this code gets it under the AGPL only.</p>
-<h2 id="integration-exception">Integration exception <a class="heading-anchor" href="#integration-exception" aria-label="Link to this section">#</a></h2>
-<p><em>Additional permission under section 7 of the GNU AGPL, version 3.</em></p>
-<p>The <strong>SDK crates</strong> are <code>xcr-sdk</code> and every crate in this repository that it depends on to build. Today they are:</p>
-<p><code>xcr-consensus</code>, <code>xcr-crypto</code>, <code>xcr-os-rng</code>, <code>xcr-ponc</code>, <code>xcr-sdk</code>, <code>xcr-types</code>, <code>xcr-zk</code></p>
-<p>An <strong>integration</strong> is software whose purpose is to work with the Credits (XCR) network and the coins and tokens on it. Examples are an exchange, broker, custodian, wallet, payment processor, merchant system, accounting or tax tool, or block explorer, which hold, send, receive, list, trade, settle or account for XCR.</p>
-<p>As a special exception, the copyright holder gives you permission to use, copy, modify and distribute the SDK crates, and your changes to them, under the terms of the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE-APACHE">Apache License, Version 2.0</a> instead of the AGPL, as part of an integration. Your integration doesn't become subject to the AGPL by using them.</p>
-<p>This permission doesn't cover:</p>
+<p>Everything in this repository is free and open-source software, licensed under the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE">Apache License, Version 2.0</a> (<code>Apache-2.0</code>).</p>
 <ul>
-<li>a node, validator, miner or any other implementation of the Credits protocol, or a network that forks or competes with Credits; or</li>
-<li>distributing the SDK crates on their own, other than as part of an integration.</li>
+<li><strong>Copyright &amp; patent grants (Sections 2 &amp; 3):</strong> Anyone—including individuals, wallets, exchanges, custodians, payment processors, hardware signers, and mobile or desktop app-store publishers—may use, copy, modify, integrate, and distribute the code in source or binary form under the terms of <code>Apache-2.0</code>, which includes an explicit patent licence with defensive termination against patent litigation.</li>
+<li><strong>Contributions (Section 5):</strong> Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this repository is licensed under <code>Apache-2.0</code>, without additional terms or a separate contributor licence agreement (CLA). Do not contribute code you didn't write unless its licence allows distribution under <code>Apache-2.0</code>.</li>
+<li><strong>Trademarks (Section 6):</strong> <code>Apache-2.0</code> does not grant permission to use the project's trademarks, currency ticker, or visual marks. Use of the <strong>Credits</strong> and <strong>XCR</strong> names and the <code>∀</code> mark is governed by <a href="../licence/#trademark">TRADEMARK.md</a>.</li>
 </ul>
-<p>For those, the AGPL applies as usual. Every other crate in this repository is AGPL only.</p>
-<h2 id="contributions">Contributions <a class="heading-anchor" href="#contributions" aria-label="Link to this section">#</a></h2>
-<p>Every contribution to this repository, to any crate and in any form, is made on these terms:</p>
-<ol>
-<li>You license it under <code>AGPL-3.0-or-later</code>.</li>
-<li>You agree that both exceptions above apply to it, in whichever crates it is in at any time. That includes crates it is later moved, copied or split into, and crates that come under either rule later.</li>
-<li>You give Sam Keightley a permanent, worldwide, royalty-free, irrevocable licence to use, modify and distribute it under the Apache License, Version 2.0. This is so the official app-store builds and the integration exception can keep covering it, however the crates change.</li>
-</ol>
-<p>You confirm that you have the right to give these permissions for everything you contribute. Don't contribute code you didn't write unless its licence allows all three. Third-party libraries are fine as dependencies when their licences allow distribution under Apache-2.0; CI checks this for the SDK crates (<code>cargo test -p xcr-sdk --test licensing</code>), and the core workspace itself builds with zero external Rust dependencies.</p>
 <h2 id="third-party-code">Third-party code <a class="heading-anchor" href="#third-party-code" aria-label="Link to this section">#</a></h2>
-<p>This core repository builds with zero external Rust crates (<code>Cargo.lock</code> contains only the 14 workspace crates). Files or test vectors copied from other projects keep their own licences, as noted beside them. Third-party UI and platform libraries used by Credits Desktop and Credits Mobile are documented in <a href="https://github.com/xcr-org/xcr-desktop"><code>xcr-org/xcr-desktop</code></a>, <a href="https://github.com/xcr-org/xcr-ios"><code>xcr-org/xcr-ios</code></a>, <a href="https://github.com/xcr-org/xcr-android"><code>xcr-org/xcr-android</code></a>, and <a href="https://github.com/xcr-org/xcr-ui"><code>xcr-org/xcr-ui</code></a>.</p>
+<p>This core repository builds with zero external Rust crates (<code>Cargo.lock</code> contains only the 14 workspace crates). Reference files and test vectors copied from other projects keep their own licences, as noted beside them (for example the <a href="https://github.com/xcr-org/xcr-core/blob/main/crates/xcr-stark/tests/vectors/rpo/README.md">RPO reference files</a>). Third-party UI and platform libraries used by Credits Desktop and Credits Mobile are documented in <a href="https://github.com/xcr-org/xcr-desktop"><code>xcr-org/xcr-desktop</code></a>, <a href="https://github.com/xcr-org/xcr-ios"><code>xcr-org/xcr-ios</code></a>, <a href="https://github.com/xcr-org/xcr-android"><code>xcr-org/xcr-android</code></a>, and <a href="https://github.com/xcr-org/xcr-ui"><code>xcr-org/xcr-ui</code></a>.</p>
 <p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSING.md"><code>LICENSING.md</code></a> in the Credits repository, which is the source of truth.</p>
 <span id="trademark" class="anchor"></span>
 <h2 data-doc id="credits-xcr---trademark--brand-policy">Credits (<code>XCR</code> / <code>∀</code>) Trademark &amp; Brand Policy <a class="heading-anchor" href="#credits-xcr---trademark--brand-policy" aria-label="Link to this section">#</a></h2>
 <p>Copyright (c) 2026 Sam Keightley and Credits (<code>XCR</code>) Contributors.</p>
-<p>The source code in this repository is free software, licensed under the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE"><strong>GNU Affero General Public License, version 3 or any later version</strong></a> (<code>AGPL-3.0-or-later</code>). It grants broad rights under copyright and patent law so anyone can audit, verify, compile, and improve the software, and keeps changed versions open to the people who use them.</p>
-<p><strong>Copyright licences do not grant trademark rights</strong>, and as section 7(e) of the AGPL allows, this licence grants none for the marks below. This policy explains how the <strong>Credits</strong> brand may be used so the community and independent developers can build freely while everyday users remain protected against impersonation and lookalike forks.</p>
+<p>The source code in this repository is free and open-source software, licensed under the <a href="https://github.com/xcr-org/xcr-core/blob/main/LICENSE"><strong>Apache License, Version 2.0</strong></a> (<code>Apache-2.0</code>). It grants broad rights under copyright and patent law so anyone can audit, verify, compile, modify, and distribute the software.</p>
+<p><strong>Copyright licences do not grant trademark rights</strong>, and under Section 6 of the Apache License, Version 2.0, this licence grants no permission to use the trade names, trademarks, service marks, or product names of the project except as required for reasonable and customary use in describing the origin of the work. This policy explains how the <strong>Credits</strong> brand may be used so the community, merchants, exchanges, and independent developers can build freely while everyday users remain protected against impersonation and lookalike forks.</p>
 <hr>
 <h3 id="1-covered-marks">1. Covered Marks <a class="heading-anchor" href="#1-covered-marks" aria-label="Link to this section">#</a></h3>
 <p>This policy applies to the word marks, tickers, visual crests, and application identifiers associated with the canonical Credits network (collectively, the <strong>&quot;Credits Marks&quot;</strong>):</p>
@@ -163,7 +140,7 @@
 <hr>
 <h3 id="4-summary-principle">4. Summary Principle <a class="heading-anchor" href="#4-summary-principle" aria-label="Link to this section">#</a></h3>
 <ul>
-<li><strong>The code belongs to everyone</strong> (<code>AGPL-3.0-or-later</code>).</li>
+<li><strong>The code belongs to everyone</strong> (<code>Apache-2.0</code>).</li>
 <li><strong>The name and crest identify one honest, zero-premine network</strong> (<code>xcr-mainnet-2027</code>) so users always know which software and ledger they are trusting.</li>
 </ul>
 <p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/TRADEMARK.md"><code>TRADEMARK.md</code></a> in the Credits repository, which is the source of truth.</p>
@@ -230,7 +207,7 @@ SOFTWARE.</code></pre>
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Credits contributors. Software under AGPL-3.0-or-later. No trackers, no cookies.</p>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
   </div>
 </footer>
 </body>
