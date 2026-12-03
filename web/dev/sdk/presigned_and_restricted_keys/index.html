@@ -108,7 +108,7 @@
 </ul></details>
 </article>
 <article class="ref-item" id="SignedPresignedTransfer">
-<h3><code>xcr_sdk::presigned_and_restricted_keys::SignedPresignedTransfer</code> <span class="chip">struct</span></h3>
+<h3><code>xcr_sdk::SignedPresignedTransfer</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct SignedPresignedTransfer</code></pre>
 <p>A pre-signed transfer with its signature, ready to broadcast.</p>
 <details class="members"><summary>Public fields and methods (4)</summary><ul>
@@ -118,14 +118,76 @@
 <li><code>pub fn parse(code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned1_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code> (whitespace instead of the first colon is accepted too, for a transfer and the CLI's <code>&lt;pubkey66&gt;:&lt;signature&gt;</code> pasted together). <code>None</code> if it's malformed or the signature doesn't match the sender.</span></li>
 </ul></details>
 </article>
-<h2 id="functions">Functions</h2>
-<article class="ref-item" id="restricted_key_bind_digest">
-<h3><code>xcr_sdk::restricted_key_bind_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn restricted_key_bind_digest(owner: &amp;Address, proxy_pubkey: &amp;PublicKey, role: u8, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<article class="ref-item" id="PresignedTransferV2">
+<h3><code>xcr_sdk::PresignedTransferV2</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct PresignedTransferV2</code></pre>
+<p>A pre-signed lane payment that no node accepts before a time the sender chose (<code>xcrpresigned2_&lt;200 hex&gt;</code>, 100 bytes: the 92 of <code>PresignedTransfer</code> and <code>not_before_unix</code>).</p>
+<details class="members"><summary>Public fields and methods (15)</summary><ul>
+<li><code>pub sender: Address</code></li>
+<li><code>pub recipient: Address</code></li>
+<li><code>pub lane_id: u32</code></li>
+<li><code>pub lane_seq: u64</code></li>
+<li><code>pub amount: Amount</code></li>
+<li><code>pub fee: Amount</code></li>
+<li><code>pub not_before_unix: u64</code></li>
+<li><code>pub const PREFIX: &amp;'static str</code></li>
+<li><code>pub const RAW_LEN: usize</code><br><span class="muted">Bytes of the encoded transfer.</span></li>
+<li><code>pub fn signing_digest(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn check_not_before(&amp;self, seal_time_unix: u64) -&gt; Result&lt;(), LanePayTimeError&gt;</code><br><span class="muted">Whether the payment may run in a seal dated <code>seal_time_unix</code>.</span></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs offline: <code>(pubkey, signature)</code>. Refuses a seed that is not the sender's, a lane outside <code>1..=10000</code>, a zero amount and the last sequence number.</span></li>
+<li><code>pub fn signed_code(&amp;self, pubkey: &amp;PublicKey, sig: &amp;[u8]) -&gt; String</code><br><span class="muted">The signed transfer as one piece of text: <code>xcrpresigned2_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>.</span></li>
+</ul></details>
 </article>
-<article class="ref-item" id="restricted_key_signing_digest">
-<h3><code>xcr_sdk::restricted_key_signing_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn restricted_key_signing_digest(tx_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+<article class="ref-item" id="SignedPresignedTransferV2">
+<h3><code>xcr_sdk::SignedPresignedTransferV2</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedPresignedTransferV2</code></pre>
+<p>A <code>PresignedTransferV2</code> with its signature, ready to hand to whoever will send it.</p>
+<details class="members"><summary>Public fields and methods (5)</summary><ul>
+<li><code>pub transfer: PresignedTransferV2</code></li>
+<li><code>pub pubkey: PublicKey</code></li>
+<li><code>pub sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub fn parse(code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned2_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>. <code>None</code> if it's malformed, is a <code>xcrpresigned1_</code> code, or the signature doesn't match the sender and every field.</span></li>
+<li><code>pub fn code(&amp;self) -&gt; String</code><br><span class="muted">The text <code>Self::parse</code> reads.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SubscriptionTerms">
+<h3><code>xcr_sdk::SubscriptionTerms</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SubscriptionTerms</code></pre>
+<p>What a subscription schedule pays, and when.</p>
+<details class="members"><summary>Public fields and methods (8)</summary><ul>
+<li><code>pub recipient: Address</code></li>
+<li><code>pub lane_id: u32</code><br><span class="muted">A lane used for this subscription and nothing else, <code>1..=10000</code>.</span></li>
+<li><code>pub first_lane_seq: u64</code><br><span class="muted">The lane's next sequence number, as the node reports it (0 for a lane never used).</span></li>
+<li><code>pub amount: Amount</code><br><span class="muted">What each payment moves.</span></li>
+<li><code>pub fee: Amount</code><br><span class="muted">The network fee each payment carries.</span></li>
+<li><code>pub first_not_before_unix: u64</code><br><span class="muted">The earliest time of the first payment.</span></li>
+<li><code>pub interval_secs: u64</code><br><span class="muted">Seconds from one payment's earliest time to the next's.</span></li>
+<li><code>pub count: u32</code><br><span class="muted">How many payments, <code>1..=MAX_SCHEDULE_PAYMENTS</code>.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SubscriptionSchedule">
+<h3><code>xcr_sdk::SubscriptionSchedule</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SubscriptionSchedule</code></pre>
+<p>A signed subscription: <code>count</code> pre-signed payments on one lane, consecutive in sequence and each valid <code>interval_secs</code> after the one before.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub payments: Vec&lt;SignedPresignedTransferV2&gt;</code></li>
+<li><code>pub fn cancel_seq(&amp;self) -&gt; Option&lt;u64&gt;</code><br><span class="muted">The sequence number that cancels every payment of the schedule not yet made, when the lane is moved forward to it (<code>xcr_contracts::lanes_and_bundles::sign_lane_advance</code>).</span></li>
+<li><code>pub fn total_with_fees(&amp;self) -&gt; Option&lt;Amount&gt;</code><br><span class="muted">Everything the schedule can ever take from the Pocket, fees included.</span></li>
+<li><code>pub fn codes(&amp;self) -&gt; Vec&lt;String&gt;</code><br><span class="muted">The codes to hand to the recipient, first payment first.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="presign_subscription_schedule">
+<h3><code>xcr_sdk::presign_subscription_schedule</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn presign_subscription_schedule(master_seed: &amp;[u8; 32], terms: &amp;SubscriptionTerms) -&gt; Result&lt;SubscriptionSchedule, &amp;'static str&gt;</code></pre>
+<p>Signs a subscription: <code>terms.count</code> payments of <code>terms.amount</code> to <code>terms.recipient</code> on lane <code>terms.lane_id</code>, numbered <code>first_lane_seq, first_lane_seq + 1, ...</code> and valid from <code>first_not_before_unix, first_not_before_unix + interval_secs, ...</code>.</p>
+</article>
+<article class="ref-item" id="verify_subscription_schedule">
+<h3><code>xcr_sdk::verify_subscription_schedule</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_subscription_schedule(codes: &amp;[&amp;str], recipient: &amp;Address) -&gt; Result&lt;Address, &amp;'static str&gt;</code></pre>
+<p>Checks a schedule someone handed over, as the recipient should before relying on it: every payment is signed by one sender, pays <code>recipient</code> the same amount on one lane, the sequence numbers are consecutive and no payment is valid earlier than the one before it. Returns the sender.</p>
 </article>
 <article class="ref-item" id="sign_restricted_key_bind_with_fee">
 <h3><code>xcr_sdk::sign_restricted_key_bind_with_fee</code> <span class="chip">fn</span></h3>
@@ -135,10 +197,6 @@
 <h3><code>xcr_sdk::sign_restricted_key_bind</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_restricted_key_bind(owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
-<article class="ref-item" id="restricted_key_use_digest">
-<h3><code>xcr_sdk::restricted_key_use_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn restricted_key_use_digest(owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
-</article>
 <article class="ref-item" id="sign_restricted_key_use_with_fee">
 <h3><code>xcr_sdk::sign_restricted_key_use_with_fee</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
@@ -147,27 +205,16 @@
 <h3><code>xcr_sdk::sign_restricted_key_use</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_restricted_key_use(proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
-<article class="ref-item" id="verify_restricted_key_sig">
-<h3><code>xcr_sdk::verify_restricted_key_sig</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn verify_restricted_key_sig(pubkey: &amp;PublicKey, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
-</article>
 <article class="ref-item" id="format_pay_button_json">
 <h3><code>xcr_sdk::format_pay_button_json</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn format_pay_button_json(target: &amp;str, amount_xcr: &amp;str, label: &amp;str) -&gt; String</code></pre>
 <p>Formats a pay button (<code>xcr-pay-button-v1</code>): JSON a website serves and a wallet opens, shows and pays. See <code>crate::checkout::PayButton</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>
-<article class="ref-item" id="KEY_ROLE_REVOKE">
-<h3><code>xcr_sdk::KEY_ROLE_REVOKE</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const KEY_ROLE_REVOKE: u8</code></pre>
-</article>
-<article class="ref-item" id="KEY_ROLE_POLL_ONLY">
-<h3><code>xcr_sdk::KEY_ROLE_POLL_ONLY</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const KEY_ROLE_POLL_ONLY: u8</code></pre>
-</article>
-<article class="ref-item" id="KEY_ROLE_TRADE_ONLY">
-<h3><code>xcr_sdk::KEY_ROLE_TRADE_ONLY</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const KEY_ROLE_TRADE_ONLY: u8</code></pre>
+<article class="ref-item" id="MAX_SCHEDULE_PAYMENTS">
+<h3><code>xcr_sdk::MAX_SCHEDULE_PAYMENTS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_SCHEDULE_PAYMENTS: u32</code></pre>
+<p>The most payments one subscription schedule may hold: ten years of monthly payments. Each signed payment is about 5.4 kB.</p>
 </article>
 </div>
 </main>

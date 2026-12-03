@@ -69,6 +69,7 @@
       <li><a href="#main" aria-current="page">lanes_and_bundles</a></li>
       <li><a href="#types">Types</a></li>
       <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -87,6 +88,24 @@
 <p class="lead">Payment lanes (several payers from one wallet at once) and bundles.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/lanes_and_bundles.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="types">Types</h2>
+<article class="ref-item" id="LanePayTimeError">
+<h3><code>xcr_sdk::LanePayTimeError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum LanePayTimeError</code></pre>
+<p>Why a lane payment is refused for its time.</p>
+<details class="members"><summary>Variants and methods (1)</summary><ul>
+<li><code>TooEarly</code><br><span class="muted">The seal that would run the payment is dated before the payment's earliest time.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="LaneAdvanceError">
+<h3><code>xcr_sdk::LaneAdvanceError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum LaneAdvanceError</code></pre>
+<p>Why moving a lane forward is refused.</p>
+<details class="members"><summary>Variants and methods (3)</summary><ul>
+<li><code>BadLane</code><br><span class="muted">Lanes are numbered <code>1..=MAX_LANE_ID</code>.</span></li>
+<li><code>NotForward</code><br><span class="muted">The lane already expects <code>current_seq</code>, which is at or past <code>new_seq</code>.</span></li>
+<li><code>TooFar</code><br><span class="muted"><code>new_seq</code> is above <code>MAX_LANE_ADVANCE_SEQ</code>.</span></li>
+</ul></details>
+</article>
 <article class="ref-item" id="BundleOp">
 <h3><code>xcr_sdk::BundleOp</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum BundleOp</code></pre>
@@ -113,6 +132,41 @@
 <h3><code>xcr_sdk::sign_parallel_lane_pay</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_parallel_lane_pay(master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
+<article class="ref-item" id="parallel_lane_pay_v2_digest">
+<h3><code>xcr_sdk::parallel_lane_pay_v2_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn parallel_lane_pay_v2_digest(sender: &amp;Address, recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Hash32</code></pre>
+<p>What the sender signs for a lane payment that cannot be made before a given time. It is also the payment's id.</p>
+</article>
+<article class="ref-item" id="sign_parallel_lane_pay_v2">
+<h3><code>xcr_sdk::sign_parallel_lane_pay_v2</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_parallel_lane_pay_v2(master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<p>Signs a lane payment that no node accepts before <code>not_before_unix</code>: <code>(sender, pubkey, tx_id, signature)</code>.</p>
+</article>
+<article class="ref-item" id="check_lane_pay_not_before">
+<h3><code>xcr_sdk::check_lane_pay_not_before</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub const fn check_lane_pay_not_before(not_before_unix: u64, seal_time_unix: u64) -&gt; Result&lt;(), LanePayTimeError&gt;</code></pre>
+<p>Whether a lane payment signed with <code>not_before_unix</code> may run in a seal dated <code>seal_time_unix</code>: it may from the first seal dated at or after <code>not_before_unix</code>.</p>
+</article>
+<article class="ref-item" id="next_lane_seq">
+<h3><code>xcr_sdk::next_lane_seq</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub const fn next_lane_seq(lane_seq: u64) -&gt; Option&lt;u64&gt;</code></pre>
+<p>The sequence number a lane expects after a payment at <code>lane_seq</code>, or <code>None</code> when the lane has no number left.</p>
+</article>
+<article class="ref-item" id="lane_advance_digest">
+<h3><code>xcr_sdk::lane_advance_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn lane_advance_digest(sender: &amp;Address, lane_id: u32, new_seq: u64, fee: Amount) -&gt; Hash32</code></pre>
+<p>What the Pocket's owner signs to move a lane forward to <code>new_seq</code> without paying anyone. It is also the operation's id.</p>
+</article>
+<article class="ref-item" id="sign_lane_advance">
+<h3><code>xcr_sdk::sign_lane_advance</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_lane_advance(master_seed: &amp;[u8; 32], lane_id: u32, new_seq: u64, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<p>Signs moving lane <code>lane_id</code> forward to <code>new_seq</code>: <code>(sender, pubkey, tx_id, signature)</code>.</p>
+</article>
+<article class="ref-item" id="check_lane_advance">
+<h3><code>xcr_sdk::check_lane_advance</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub const fn check_lane_advance(lane_id: u32, current_seq: u64, new_seq: u64) -&gt; Result&lt;(), LaneAdvanceError&gt;</code></pre>
+<p>Whether lane <code>lane_id</code>, which now expects <code>current_seq</code> (0 for a lane never used), may be moved forward to <code>new_seq</code>. On <code>Ok</code> the handler stores <code>new_seq</code> as the lane's next number.</p>
+</article>
 <article class="ref-item" id="encode_bundle_ops">
 <h3><code>xcr_sdk::encode_bundle_ops</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn encode_bundle_ops(ops: &amp;[BundleOp]) -&gt; Vec&lt;u8&gt;</code></pre>
@@ -132,6 +186,17 @@
 <article class="ref-item" id="verify_bundle_or_lane_sig">
 <h3><code>xcr_sdk::verify_bundle_or_lane_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_bundle_or_lane_sig(pubkey: &amp;PublicKey, sender: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="MAX_LANE_ID">
+<h3><code>xcr_sdk::MAX_LANE_ID</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_LANE_ID: u32</code></pre>
+<p>The highest lane id a Pocket may use (lanes are numbered <code>1..=MAX_LANE_ID</code>).</p>
+</article>
+<article class="ref-item" id="MAX_LANE_ADVANCE_SEQ">
+<h3><code>xcr_sdk::MAX_LANE_ADVANCE_SEQ</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_LANE_ADVANCE_SEQ: u64</code></pre>
+<p>The highest sequence number a lane can be advanced to (<code>check_lane_advance</code>). Payments move a lane one step at a time, so no lane that stops here can ever count up to <code>u64::MAX</code>.</p>
 </article>
 </div>
 </main>

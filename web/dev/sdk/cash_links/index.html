@@ -250,11 +250,6 @@
 <pre class="sig"><code>pub const CASH_LINK_SWEEP_EXPIRY: u64</code></pre>
 <p>Expiry of the sweep's held payment: never. Only its recipient (the claimer's real address) can ever take it; the one-time account that made it can never reclaim it.</p>
 </article>
-<article class="ref-item" id="CASH_LINK_REFUND_IS_MANUAL">
-<h3><code>xcr_sdk::CASH_LINK_REFUND_IS_MANUAL</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const CASH_LINK_REFUND_IS_MANUAL: bool</code></pre>
-<p>An unclaimed cash link is refunded only when the sender sends the reclaim transaction after the expiry (<code>crate::sign_held_payment_claim</code> with the sender's own seed). Wallets branch on this constant where they offer &quot;take back&quot;: when the network refunds expired held payments by itself at an epoch seal, it becomes <code>false</code> and that step goes away.</p>
-</article>
 </div>
 </main>
 </div>

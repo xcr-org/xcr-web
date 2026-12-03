@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::key_rotation · Credits for developers</title>
+<meta name="description" content="Changing an account's key without changing its address.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">key_rotation</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">key_rotation</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::key_rotation</code></h1>
+<p class="lead">Changing an account's key without changing its address.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/key_rotation.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="KeyRecord">
+<h3><code>xcr_sdk::key_rotation::KeyRecord</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct KeyRecord</code></pre>
+<p>What the ledger keeps for an account whose key is no longer simply &quot;the key that hashes to the address&quot;: one that has rotated, or has registered an escape root.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub generation: u32</code><br><span class="muted">How many rotations the account has made. 0 for an account that has only registered an escape root.</span></li>
+<li><code>pub active_pubkey: PublicKey</code><br><span class="muted">The one key that may act for the account. 33 bytes on disk: scheme and root.</span></li>
+<li><code>pub escape_root: Option&lt;Hash32&gt;</code><br><span class="muted">The root of the account's hash-only escape key, if it registered one.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="RotationLimits">
+<h3><code>xcr_sdk::key_rotation::RotationLimits</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct RotationLimits&lt;'a&gt;</code></pre>
+<p>The limits a network puts on rotations. The handler takes them from its rule table.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub max_future_epochs: u64</code><br><span class="muted">How many epochs before the epoch a certificate names it may already run. 0 means a certificate never runs before its own epoch.</span></li>
+<li><code>pub max_age_epochs: u64</code><br><span class="muted">How many epochs after the epoch a certificate names it may still run. A certificate signed and not sent within this time can never be used.</span></li>
+<li><code>pub allowed_new_schemes: &amp;'a [SignatureScheme]</code><br><span class="muted">The signature schemes an incoming key may have.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="KeyRotationError">
+<h3><code>xcr_sdk::key_rotation::KeyRotationError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum KeyRotationError</code></pre>
+<p>Why a rotation is refused.</p>
+<details class="members"><summary>Variants and methods (13)</summary><ul>
+<li><code>WrongAccount</code><br><span class="muted">The certificate is for another account.</span></li>
+<li><code>GenerationExhausted</code><br><span class="muted">The account has made 2^32 - 1 rotations.</span></li>
+<li><code>WrongGeneration</code><br><span class="muted">The certificate's generation is not the one after the stored generation. A certificate already used, or one skipping ahead, lands here.</span></li>
+<li><code>NotTheActiveKey</code><br><span class="muted">The certificate's outgoing key is not the account's active key.</span></li>
+<li><code>SameKey</code><br><span class="muted">The incoming key is the outgoing key.</span></li>
+<li><code>SchemeNotAllowed</code><br><span class="muted">The incoming key's scheme is not one the network accepts for accounts.</span></li>
+<li><code>NotYetValid</code><br><span class="muted">The certificate names an epoch too far ahead of the seal.</span></li>
+<li><code>Expired</code><br><span class="muted">The certificate names an epoch too long before the seal.</span></li>
+<li><code>NoProofOfPossession</code><br><span class="muted">The incoming key did not sign the certificate.</span></li>
+<li><code>BadOutgoingSignature</code><br><span class="muted">The outgoing key did not sign the certificate.</span></li>
+<li><code>NoEscapeRoot</code><br><span class="muted">The certificate is signed under an escape key but the account registered no escape root.</span></li>
+<li><code>WrongEscapeKey</code><br><span class="muted">The escape key is not the one whose root the account registered.</span></li>
+<li><code>BadEscapeSignature</code><br><span class="muted">The escape key did not sign the certificate.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="EscapeRootError">
+<h3><code>xcr_sdk::key_rotation::EscapeRootError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum EscapeRootError</code></pre>
+<p>Why registering an escape root is refused.</p>
+<details class="members"><summary>Variants and methods (3)</summary><ul>
+<li><code>NotTheActiveKey</code><br><span class="muted">The key is not the account's active key.</span></li>
+<li><code>BadSignature</code><br><span class="muted">The signature is not the active key's over the registration.</span></li>
+<li><code>AlreadyRegistered</code><br><span class="muted">The account already has an escape root. It is set once.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="authorised_spend_key">
+<h3><code>xcr_sdk::key_rotation::authorised_spend_key</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn authorised_spend_key(account: &amp;Address, key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey) -&gt; bool</code></pre>
+<p>The one test of &quot;may this key act for this account&quot;. Every handler that today compares <code>pubkey.to_address()</code> with an address must ask this instead.</p>
+</article>
+<article class="ref-item" id="verify_account_sig">
+<h3><code>xcr_sdk::key_rotation::verify_account_sig</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_account_sig(account: &amp;Address, key_record: Option&lt;&amp;KeyRecord&gt;, pubkey: &amp;PublicKey, digest: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks a signature the way handlers check an account's own signature, but through <code>authorised_spend_key</code>: <code>pubkey</code> may act for <code>account</code> and <code>sig</code> is its signature over <code>digest</code>.</p>
+</article>
+<article class="ref-item" id="check_key_rotation">
+<h3><code>xcr_sdk::key_rotation::check_key_rotation</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_key_rotation(account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, cert: &amp;KeyRotationCert, seal_epoch: EpochId, limits: &amp;RotationLimits&lt;'_&gt;) -&gt; Result&lt;KeyRecord, KeyRotationError&gt;</code></pre>
+<p>The key record to store when <code>cert</code> runs for <code>account</code> in the seal of epoch <code>seal_epoch</code>.</p>
+</article>
+<article class="ref-item" id="sign_key_rotation">
+<h3><code>xcr_sdk::key_rotation::sign_key_rotation</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_key_rotation(account: &amp;Address, generation: u32, outgoing_seed: &amp;[u8; 32], incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
+<p>Signs a routine rotation of <code>account</code> from the key of <code>outgoing_seed</code> to the key of <code>incoming_seed</code>, as generation <code>generation</code>, for epoch <code>effective_epoch</code>. Both seeds are wallet seeds (<code>crate::keys::pocket_keypair</code>).</p>
+</article>
+<article class="ref-item" id="sign_key_rotation_with_escape">
+<h3><code>xcr_sdk::key_rotation::sign_key_rotation_with_escape</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_key_rotation_with_escape(account: &amp;Address, generation: u32, previous_pubkey: &amp;PublicKey, escape: &amp;ForsStatelessKeypair, incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
+<p>Signs a rotation of <code>account</code> away from <code>previous_pubkey</code> under the account's escape key, for when the outgoing key can no longer be trusted to sign.</p>
+</article>
+<article class="ref-item" id="escape_keypair">
+<h3><code>xcr_sdk::key_rotation::escape_keypair</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn escape_keypair(master_seed: &amp;[u8; 32]) -&gt; ForsStatelessKeypair</code></pre>
+<p>The wallet's hash-only escape keypair. It comes from the same seed as the account key, so it protects against the account's signature algorithms being broken, not against the seed being stolen. Building it hashes 8,192 leaves.</p>
+</article>
+<article class="ref-item" id="escape_root_register_digest">
+<h3><code>xcr_sdk::key_rotation::escape_root_register_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn escape_root_register_digest(account: &amp;Address, active_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+<p>What the account's active key signs to register its escape root. Also the operation's id.</p>
+</article>
+<article class="ref-item" id="sign_escape_root_register">
+<h3><code>xcr_sdk::key_rotation::sign_escape_root_register</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_escape_root_register(master_seed: &amp;[u8; 32], escape: &amp;ForsStatelessPublicKey, fee: Amount) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>Signs registering <code>escape</code> as the escape key of the wallet's own account, which must not have rotated yet: <code>(account, pubkey, tx_id, signature)</code>.</p>
+</article>
+<article class="ref-item" id="check_escape_root_registration">
+<h3><code>xcr_sdk::key_rotation::check_escape_root_registration</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_escape_root_registration(account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
+<p>The key record to store when <code>account</code> registers <code>escape_root</code>.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="ESCAPE_KEY_TAG">
+<h3><code>xcr_sdk::key_rotation::ESCAPE_KEY_TAG</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ESCAPE_KEY_TAG: &amp;str</code></pre>
+<p>Domain tag for a wallet's escape key.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::cancel_copilot · Credits for developers</title>
+<meta name="description" content="A co-pilot for cancellable sends.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">cancel_copilot</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">cancel_copilot</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::cancel_copilot</code></h1>
+<p class="lead">A co-pilot for cancellable sends.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/cancel_copilot.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="CopilotChange">
+<h3><code>xcr_sdk::cancel_copilot::CopilotChange</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum CopilotChange</code></pre>
+<p>What a registration asks for.</p>
+<details class="members"><summary>Variants and methods (5)</summary><ul>
+<li><code>Set</code><br><span class="muted">Make this key the co-pilot (adding one, or replacing the one there is).</span></li>
+<li><code>Remove</code><br><span class="muted">Have no co-pilot.</span></li>
+<li><code>pub const fn target(&amp;self) -&gt; Option&lt;PublicKey&gt;</code><br><span class="muted">The co-pilot there is once the change has taken effect.</span></li>
+<li><code>pub fn encode(&amp;self) -&gt; [u8; 34]</code><br><span class="muted">34 bytes: a flag (1 for <code>Set</code>, 0 for <code>Remove</code>), the key's scheme and its 32-byte root; all zero for <code>Remove</code>.</span></li>
+<li><code>pub fn decode(bytes: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>Self::encode</code>; <code>None</code> for anything else, so every change has one encoding.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CopilotRecord">
+<h3><code>xcr_sdk::cancel_copilot::CopilotRecord</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct CopilotRecord</code></pre>
+<p>What the ledger keeps for one owner.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub current: Option&lt;PublicKey&gt;</code><br><span class="muted">The co-pilot in force until <code>pending</code> takes over.</span></li>
+<li><code>pub pending: Option&lt;CopilotChange&gt;</code><br><span class="muted">A change that has been accepted and is waiting for its time.</span></li>
+<li><code>pub pending_effective_unix: u64</code><br><span class="muted">When <code>pending</code> takes effect: at the first seal dated at or after it. Zero when there is no pending change.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SignedCopilotRegistration">
+<h3><code>xcr_sdk::cancel_copilot::SignedCopilotRegistration</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedCopilotRegistration</code></pre>
+<p>A registration, signed by the owner and ready to send.</p>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<li><code>pub tx_id: Hash32</code></li>
+<li><code>pub owner: Address</code></li>
+<li><code>pub owner_pubkey: PublicKey</code></li>
+<li><code>pub change: CopilotChange</code></li>
+<li><code>pub effective_from_unix: u64</code></li>
+<li><code>pub fee: Amount</code></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted">Whether the id is the digest of these fields and the signature is the owner's over it.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CopilotRegisterError">
+<h3><code>xcr_sdk::cancel_copilot::CopilotRegisterError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum CopilotRegisterError</code></pre>
+<p>Why a registration is refused.</p>
+<details class="members"><summary>Variants and methods (4)</summary><ul>
+<li><code>OwnKey</code><br><span class="muted">The co-pilot key is the owner's own key.</span></li>
+<li><code>UnsupportedKey</code><br><span class="muted">The co-pilot key is not a hybrid account key.</span></li>
+<li><code>NoChange</code><br><span class="muted">The owner already has exactly this co-pilot (or none) and nothing is pending.</span></li>
+<li><code>TimeOutOfRange</code><br><span class="muted">The time the change would take effect does not fit in 64 bits.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="SendState">
+<h3><code>xcr_sdk::cancel_copilot::SendState</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum SendState</code></pre>
+<p>Where a cancellable send stands in the ledger.</p>
+<details class="members"><summary>Variants and methods (3)</summary><ul>
+<li><code>Pending</code></li>
+<li><code>Settled</code></li>
+<li><code>Cancelled</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CopilotCancelSend">
+<h3><code>xcr_sdk::cancel_copilot::CopilotCancelSend</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct CopilotCancelSend&lt;'a&gt;</code></pre>
+<p>What the ledger holds about the send a co-pilot wants to cancel.</p>
+<details class="members"><summary>Public fields and methods (5)</summary><ul>
+<li><code>pub send_id: &amp;'a Hash32</code></li>
+<li><code>pub sender: &amp;'a Address</code></li>
+<li><code>pub cancel_until_unix: u64</code><br><span class="muted">The send can be cancelled in seals dated before this time.</span></li>
+<li><code>pub state: SendState</code></li>
+<li><code>pub copilot_at_creation: Option&lt;&amp;'a PublicKey&gt;</code><br><span class="muted">The sender's co-pilot in force at the seal that created the send, stored on the send.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CopilotCancel">
+<h3><code>xcr_sdk::cancel_copilot::CopilotCancel</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct CopilotCancel</code></pre>
+<p>An accepted co-pilot cancel.</p>
+<details class="members"><summary>Public fields and methods (2)</summary><ul>
+<li><code>pub refund_to: Address</code><br><span class="muted">The only Pocket the send's amount may be paid back to: the sender's.</span></li>
+<li><code>pub cancel_id: Hash32</code><br><span class="muted">The id to record the cancel under.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="CopilotCancelError">
+<h3><code>xcr_sdk::cancel_copilot::CopilotCancelError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum CopilotCancelError</code></pre>
+<p>Why a co-pilot's cancel is refused.</p>
+<details class="members"><summary>Variants and methods (6)</summary><ul>
+<li><code>NoCopilot</code><br><span class="muted">The sender had no co-pilot when the send was made.</span></li>
+<li><code>NotTheCopilot</code><br><span class="muted">The key is not the one that was the sender's co-pilot when the send was made.</span></li>
+<li><code>BadSignature</code><br><span class="muted">The signature is not that key's over this send's co-pilot cancel digest.</span></li>
+<li><code>AlreadySettled</code></li>
+<li><code>AlreadyCancelled</code></li>
+<li><code>WindowEnded</code><br><span class="muted">The seal is dated at or after the send's cancel deadline.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="effective_copilot">
+<h3><code>xcr_sdk::cancel_copilot::effective_copilot</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn effective_copilot(record: Option&lt;&amp;CopilotRecord&gt;, seal_time_unix: u64) -&gt; Option&lt;PublicKey&gt;</code></pre>
+<p>The co-pilot in force for an owner at a seal dated <code>seal_time_unix</code>: the pending change's if its time has come, otherwise the current one. This is what the ledger stores on a cancellable send created in that seal (<code>copilot_at_creation</code>).</p>
+</article>
+<article class="ref-item" id="copilot_register_digest">
+<h3><code>xcr_sdk::cancel_copilot::copilot_register_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn copilot_register_digest(owner: &amp;Address, change: &amp;CopilotChange, effective_from_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<p>What the owner signs to register, replace or remove their co-pilot. Also the operation's id.</p>
+</article>
+<article class="ref-item" id="sign_copilot_register">
+<h3><code>xcr_sdk::cancel_copilot::sign_copilot_register</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_copilot_register(master_seed: &amp;[u8; 32], change: CopilotChange, effective_from_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedCopilotRegistration, CopilotRegisterError&gt;</code></pre>
+<p>Signs a co-pilot registration with the owner's key. <code>effective_from_unix</code> is the earliest time the owner wants the change to take effect; 0 means as soon as the rules allow.</p>
+</article>
+<article class="ref-item" id="check_copilot_registration">
+<h3><code>xcr_sdk::cancel_copilot::check_copilot_registration</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_copilot_registration(owner: &amp;Address, record: Option&lt;&amp;CopilotRecord&gt;, change: &amp;CopilotChange, effective_from_unix: u64, seal_time_unix: u64, change_delay_secs: u64) -&gt; Result&lt;CopilotRecord, CopilotRegisterError&gt;</code></pre>
+<p>The record to store when <code>owner</code>'s signed registration runs in a seal dated <code>seal_time_unix</code>. The handler has already checked the owner's signature over <code>copilot_register_digest</code> and that the id was not used before.</p>
+</article>
+<article class="ref-item" id="copilot_cancel_digest">
+<h3><code>xcr_sdk::cancel_copilot::copilot_cancel_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn copilot_cancel_digest(send_id: &amp;Hash32, sender: &amp;Address, copilot: &amp;Address) -&gt; Hash32</code></pre>
+<p>What a co-pilot signs to cancel <code>send_id</code>, a send made by <code>sender</code>. It is also the id the cancel is recorded under.</p>
+</article>
+<article class="ref-item" id="sign_copilot_cancel">
+<h3><code>xcr_sdk::cancel_copilot::sign_copilot_cancel</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_copilot_cancel(copilot_seed: &amp;[u8; 32], send_id: &amp;Hash32, sender: &amp;Address) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>Signs the cancel of <code>sender</code>'s send <code>send_id</code> with the co-pilot's key: <code>(copilot_pubkey, cancel_id, signature)</code>.</p>
+</article>
+<article class="ref-item" id="check_copilot_cancel">
+<h3><code>xcr_sdk::cancel_copilot::check_copilot_cancel</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_copilot_cancel(send: &amp;CopilotCancelSend&lt;'_&gt;, copilot_pubkey: &amp;PublicKey, sig: &amp;[u8], seal_time_unix: u64) -&gt; Result&lt;CopilotCancel, CopilotCancelError&gt;</code></pre>
+<p>Whether <code>copilot_pubkey</code>'s signature <code>sig</code> cancels <code>send</code> in a seal dated <code>seal_time_unix</code>.</p>
+</article>
+<article class="ref-item" id="copilot_key_code">
+<h3><code>xcr_sdk::cancel_copilot::copilot_key_code</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn copilot_key_code(copilot_pubkey: &amp;PublicKey) -&gt; String</code></pre>
+<p>The code a co-pilot shows or sends to the owner (<code>xcrcopilot1_&lt;66 hex&gt;</code>): the key's scheme byte and 32-byte root.</p>
+</article>
+<article class="ref-item" id="parse_copilot_key_code">
+<h3><code>xcr_sdk::cancel_copilot::parse_copilot_key_code</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn parse_copilot_key_code(code: &amp;str) -&gt; Option&lt;PublicKey&gt;</code></pre>
+<p>Reads a <code>copilot_key_code</code>. <code>None</code> if it is malformed or not a hybrid account key.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="COPILOT_KEY_PREFIX">
+<h3><code>xcr_sdk::cancel_copilot::COPILOT_KEY_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const COPILOT_KEY_PREFIX: &amp;str</code></pre>
+<p>Prefix of the code a co-pilot gives the owner: their public key.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

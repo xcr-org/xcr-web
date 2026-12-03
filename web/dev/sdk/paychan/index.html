@@ -110,7 +110,7 @@
 <h3><code>xcr_sdk::SubBitPayChanVoucher</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct SubBitPayChanVoucher</code></pre>
 <p>High-precision (<code>10^-12 XCR</code>) off-chain streaming voucher (<code>xcrchanp1_&lt;hex&gt;</code>) allowing AI inference, per-packet mesh routing, and joule-scale energy metering even if <code>1 bit</code> (<code>10^-6 XCR</code>) appreciates above <code>$0.01</code> over centuries. Rounds down to whole <code>bits</code> at L1 channel close.</p>
-<details class="members"><summary>Public fields and methods (11)</summary><ul>
+<details class="members"><summary>Public fields and methods (12)</summary><ul>
 <li><code>pub channel_id: Hash32</code></li>
 <li><code>pub cumulative_pico_xcr: u128</code></li>
 <li><code>pub signature: Vec&lt;u8&gt;</code></li>
@@ -120,8 +120,35 @@
 <li><code>pub fn sign_subbit_tick(master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_pico_xcr: u128) -&gt; Self</code></li>
 <li><code>pub fn settleable_l1_amount(&amp;self, channel_deposit: Amount) -&gt; Amount</code><br><span class="muted">Whole-bit Layer-1 settlement amount (<code>floor(cumulative_pico_xcr / 1_000_000)</code>), clamped to <code>channel_deposit</code>.</span></li>
 <li><code>pub fn verify_offchain(&amp;self, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_pico_xcr: u128) -&gt; bool</code></li>
+<li><code>pub fn verify_signature(&amp;self, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ChannelCloseProof">
+<h3><code>xcr_sdk::ChannelCloseProof</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ChannelCloseProof</code></pre>
+<p>The voucher a channel is closed with: either kind the payer may have signed.</p>
+<details class="members"><summary>Variants and methods (6)</summary><ul>
+<li><code>WholeBit</code></li>
+<li><code>SubBit</code></li>
+<li><code>pub const fn channel_id(&amp;self) -&gt; &amp;Hash32</code><br><span class="muted">The channel the voucher names.</span></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads either voucher code: <code>xcrchan1_...</code> or <code>xcrchanp1_...</code>.</span></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
+<li><code>pub fn settle_amount_bits(&amp;self, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, deposit: Amount, already_settled: Amount, expired: bool) -&gt; Result&lt;Amount, ChannelCloseError&gt;</code><br><span class="muted">The channel's new settled total, in whole bits, if it is closed with this voucher.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ChannelCloseError">
+<h3><code>xcr_sdk::ChannelCloseError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ChannelCloseError</code></pre>
+<p>Why a channel close is refused.</p>
+<details class="members"><summary>Variants and methods (6)</summary><ul>
+<li><code>WrongChannel</code><br><span class="muted">The voucher was signed for another channel.</span></li>
+<li><code>CapacityOverflow</code><br><span class="muted">What the channel still holds plus what it has paid does not fit in 64 bits.</span></li>
+<li><code>ExceedsDeposit</code><br><span class="muted">A whole-bit voucher for more than the channel ever held.</span></li>
+<li><code>BadSignature</code><br><span class="muted">The signature is not the payer's over this voucher.</span></li>
+<li><code>ZeroBeforeExpiry</code><br><span class="muted">The voucher is worth no whole bit, and the channel has not expired.</span></li>
+<li><code>Stale</code><br><span class="muted">The voucher is worth no more than the channel has already paid.</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
