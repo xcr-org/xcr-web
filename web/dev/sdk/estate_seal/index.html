@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::estate_seal · Credits for developers</title>
+<meta name="description" content="Estate seal (xcrestate1_): the inheritance kit split into K-of-N guardian cards.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">estate_seal</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">estate_seal</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::estate_seal</code></h1>
+<p class="lead">Estate seal (<code>xcrestate1_</code>): the inheritance kit split into K-of-N guardian cards.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/estate_seal.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="EstateSealError">
+<h3><code>xcr_sdk::EstateSealError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum EstateSealError</code></pre>
+<p>Why cards could not be made, read or combined.</p>
+<details class="members"><summary>Variants and methods (13)</summary><ul>
+<li><code>InvalidParameters</code><br><span class="muted"><code>2 &lt;= threshold &lt;= total &lt;= 16</code> does not hold.</span></li>
+<li><code>LetterTooLong</code><br><span class="muted">The letter to the heirs is longer than <code>MAX_ESTATE_LETTER_BYTES</code>.</span></li>
+<li><code>InvalidLegacyKey</code><br><span class="muted">The legacy sweep key is empty or longer than <code>MAX_ESTATE_KEY_BYTES</code>.</span></li>
+<li><code>NotAnEstateCard</code><br><span class="muted">The text does not start with <code>ESTATE_CARD_PREFIX</code>.</span></li>
+<li><code>MalformedCard</code><br><span class="muted">The text has the prefix but is not a well-formed card.</span></li>
+<li><code>UnsupportedVersion</code><br><span class="muted">The card was written by a newer format this build cannot read.</span></li>
+<li><code>ChecksumFailed</code><br><span class="muted">The card was damaged in copying: its checksum does not match.</span></li>
+<li><code>IncompleteParts</code><br><span class="muted">A card printed in parts is missing some of them.</span></li>
+<li><code>NoCards</code><br><span class="muted">No card was given.</span></li>
+<li><code>MixedEstates</code><br><span class="muted">The cards belong to different estates (or different splits of one estate).</span></li>
+<li><code>DuplicateCard</code><br><span class="muted">The same card was given twice.</span></li>
+<li><code>InsufficientCards</code><br><span class="muted">Fewer cards than the threshold.</span></li>
+<li><code>IntegrityFailed</code><br><span class="muted">The cards agree with each other but do not open the kit: at least one is not a genuine card of this estate.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="EstateKit">
+<h3><code>xcr_sdk::EstateKit</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct EstateKit</code></pre>
+<p>What the heirs need after the owner's death: the account the Legacy Split plan belongs to, the restricted legacy sweep key for its shielded pool notes, and the owner's letter.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub owner: Address</code><br><span class="muted">The owner's account (Pocket address): the <code>--owner</code> of the claim, finalize and sweep steps.</span></li>
+<li><code>pub legacy_key: Vec&lt;u8&gt;</code><br><span class="muted">The legacy sweep key as raw bytes (the hex part of an <code>xcrlegacy1_</code> code).</span></li>
+<li><code>pub letter: String</code><br><span class="muted">A letter to the heirs or executor; empty if none.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="EstateCard">
+<h3><code>xcr_sdk::EstateCard</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct EstateCard</code></pre>
+<p>One guardian's card: a share of the kit's key and the encrypted kit. See the module text for what a single card reveals.</p>
+<details class="members"><summary>Public fields and methods (10)</summary><ul>
+<li><code>pub const fn version(&amp;self) -&gt; u8</code><br><span class="muted">Format version of this card.</span></li>
+<li><code>pub const fn threshold(&amp;self) -&gt; u8</code><br><span class="muted">How many cards open the estate.</span></li>
+<li><code>pub const fn total_cards(&amp;self) -&gt; u8</code><br><span class="muted">How many cards were made.</span></li>
+<li><code>pub const fn index(&amp;self) -&gt; u8</code><br><span class="muted">Which card this is, from 1.</span></li>
+<li><code>pub const fn estate_id(&amp;self) -&gt; [u8; 8]</code><br><span class="muted">Names the estate: the same on every card of one split, and a hash of the encrypted kit, so it says nothing about the owner.</span></li>
+<li><code>pub fn estate_id_hex(&amp;self) -&gt; String</code><br><span class="muted">The estate id as printed on a card: sixteen hex characters in groups of four.</span></li>
+<li><code>pub fn to_text(&amp;self) -&gt; String</code><br><span class="muted">The card as one line of text: <code>xcrestate1_&lt;url-safe base64&gt;</code>.</span></li>
+<li><code>pub fn from_text(text: &amp;str) -&gt; Result&lt;Self, EstateSealError&gt;</code><br><span class="muted">Reads a card from its text.</span></li>
+<li><code>pub fn to_qr_parts(&amp;self) -&gt; Vec&lt;String&gt;</code><br><span class="muted">The card as numbered <code>xcrpart1_</code> parts, each small enough for one QR code.</span></li>
+<li><code>pub fn format_guardian_card(&amp;self) -&gt; String</code><br><span class="muted">A card to print and hand to a guardian: what it is, then its parts, one per line.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="split_estate_kit">
+<h3><code>xcr_sdk::split_estate_kit</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn split_estate_kit(kit: &amp;EstateKit, threshold: u8, total_cards: u8, entropy: &amp;[u8; 32]) -&gt; Result&lt;Vec&lt;EstateCard&gt;, EstateSealError&gt;</code></pre>
+<p>Seals <code>kit</code> and splits it into <code>total_cards</code> cards, any <code>threshold</code> of which open it. <code>entropy</code> must be fresh secret randomness: it picks the kit's key and the shares.</p>
+</article>
+<article class="ref-item" id="combine_estate_cards">
+<h3><code>xcr_sdk::combine_estate_cards</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn combine_estate_cards(cards: &amp;[EstateCard]) -&gt; Result&lt;EstateKit, EstateSealError&gt;</code></pre>
+<p>Opens the kit from at least <code>threshold</code> distinct cards of one estate. Anything else is refused with the reason; a wrong kit is never returned.</p>
+</article>
+<article class="ref-item" id="read_estate_cards">
+<h3><code>xcr_sdk::read_estate_cards</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn read_estate_cards(text: &amp;str) -&gt; Result&lt;Vec&lt;EstateCard&gt;, EstateSealError&gt;</code></pre>
+<p>Reads every card found in <code>text</code>: whole <code>xcrestate1_</code> cards and cards printed as <code>xcrpart1_</code> parts, in any order, separated by spaces or line breaks. Other words (the headings of a printed card) are passed over. A card given twice is returned twice, for <code>combine_estate_cards</code> to refuse.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="ESTATE_CARD_PREFIX">
+<h3><code>xcr_sdk::ESTATE_CARD_PREFIX</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ESTATE_CARD_PREFIX: &amp;str</code></pre>
+<p>Text prefix of one estate guardian card.</p>
+</article>
+<article class="ref-item" id="ESTATE_CARD_VERSION">
+<h3><code>xcr_sdk::ESTATE_CARD_VERSION</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ESTATE_CARD_VERSION: u8</code></pre>
+<p>Card format written by this build.</p>
+</article>
+<article class="ref-item" id="MAX_ESTATE_LETTER_BYTES">
+<h3><code>xcr_sdk::MAX_ESTATE_LETTER_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_ESTATE_LETTER_BYTES: usize</code></pre>
+<p>Longest letter to the heirs, in UTF-8 bytes. The letter is padded to a fixed block so every card of every estate has the same length whether or not a letter is enclosed.</p>
+</article>
+<article class="ref-item" id="MAX_ESTATE_KEY_BYTES">
+<h3><code>xcr_sdk::MAX_ESTATE_KEY_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_ESTATE_KEY_BYTES: usize</code></pre>
+<p>Longest legacy sweep key a kit carries, in bytes (today's key is 3,712 bytes).</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

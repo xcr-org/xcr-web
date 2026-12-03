@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">166 commands, 105 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">170 commands, 106 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -397,8 +397,26 @@
 </article>
 <article class="ref-item" id="cmd-legacy-export-executor-card">
 <h3><code>legacy-export-executor-card</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>Exports a restricted <code>xcrlegacy1_…</code> executor card with zero spend authority while you are alive; after legacy finalization it sweeps private shielded pool notes strictly into your on-chain beneficiary percentages.</p>
+<p>Exports a restricted <code>xcrlegacy1_…</code> executor card. While you are alive it cannot spend, but whoever holds it can see your shielded notes; after legacy finalization it sweeps private shielded pool notes strictly into your on-chain beneficiary percentages.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-estate-seal-split">
+<h3><code>estate-seal-split</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Splits what your heirs need into guardian cards (<code>xcrestate1_…</code>), any K of N of which open it. Fewer than K reveal nothing.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--out &lt;file&gt;</code> <code>--threshold &lt;number&gt;</code> <code>--shares &lt;number&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-estate-seal-inspect">
+<h3><code>estate-seal-inspect</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Shows what estate cards say about themselves, without opening anything.</p>
+</article>
+<article class="ref-item" id="cmd-estate-seal-combine">
+<h3><code>estate-seal-combine</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Opens an estate offline from K guardian cards and prints the account, the key and the letter.</p>
+</article>
+<article class="ref-item" id="cmd-estate-seal-claim">
+<h3><code>estate-seal-claim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Opens an estate from K guardian cards and takes the next step the network allows: begin the claim, finalise it, sweep.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code></p>
 </article>
 <article class="ref-item" id="cmd-legacy-sweep-pool">
 <h3><code>legacy-sweep-pool</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -962,16 +980,16 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">116</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">116</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">118</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">118</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">116</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">117</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">40</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
 <tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">33</td></tr>
-<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">20</td></tr>
+<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
@@ -981,12 +999,13 @@
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">3</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
-<tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">3</td></tr>
-<tr><td><code>--shares</code></td><td>number</td><td><code>3</code></td><td class="num">1</td></tr>
+<tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
+<tr><td><code>--shares</code></td><td>number</td><td><code>3</code></td><td class="num">2</td></tr>
 <tr><td><code>--shares-list</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--cards</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--pubkey</code></td><td>hex</td><td>none</td><td class="num">7</td></tr>
 <tr><td><code>--unsigned</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--signed</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
