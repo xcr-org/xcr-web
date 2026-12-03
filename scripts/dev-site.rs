@@ -1340,7 +1340,15 @@ fn parse_enum(src: &str, name: &str) -> Vec<Variant> {
 }
 
 fn gen_node_rpc(search: &mut Vec<SearchEntry>) -> (String, String) {
-    let src = read("crates/xcr-net/src/rpc.rs");
+    // The enums live in `rpc.rs`; their `encode_into` bodies (the tag numbers)
+    // live in `rpc/request_encode.rs` and `rpc/response_encode.rs`.
+    let mut src = read("crates/xcr-net/src/rpc.rs");
+    for part in ["crates/xcr-net/src/rpc/request_encode.rs", "crates/xcr-net/src/rpc/response_encode.rs"] {
+        if resolve_source_path(part).exists() {
+            src.push('\n');
+            src.push_str(&read(part));
+        }
+    }
     let mut tables = Vec::new();
     for (name, label) in [("NodeRpcRequest", "request"), ("NodeRpcResponse", "response")] {
         let vs = parse_enum(&src, name);
