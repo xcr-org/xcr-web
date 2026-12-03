@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">205 commands, 119 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">209 commands, 120 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -775,6 +775,24 @@
 <p>Backs a group pledge with an amount, held until it closes.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--group-pledge-id &lt;id&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-milestone-pledge-create">
+<h3><code>milestone-pledge-create</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Starts a pledge whose pot is paid to the beneficiary in 2 to 4 stages (<code>--tranche 2500@funded --tranche 3500@+30d …</code>, shares in hundredths of a percent). Back it with <code>group-pledge-join</code>.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--label &lt;text&gt;</code> <code>--window &lt;text&gt;</code> <code>--tranche &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-milestone-pledge-show">
+<h3><code>milestone-pledge-show</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows a milestone pledge: its stages, what has been paid, how much of the pot has voted to stop, and what a stop would refund.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-milestone-pledge-veto">
+<h3><code>milestone-pledge-veto</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>As a backer: votes to stop the remaining stages. When backers holding more than half the pot have voted, everything not yet paid is refunded to all backers in proportion.</p>
+</article>
+<article class="ref-item" id="cmd-milestone-pledge-unveto">
+<h3><code>milestone-pledge-unveto</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Withdraws your vote to stop, until the vote has passed.</p>
+</article>
 <article class="ref-item" id="cmd-group-pledge-finalize">
 <h3><code>group-pledge-finalize</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Closes a group pledge once its goal is met or its deadline has passed.</p>
@@ -1149,15 +1167,15 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">138</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">138</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">140</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">140</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">133</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">135</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
-<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">46</td></tr>
+<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">47</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
-<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">38</td></tr>
+<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">39</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
@@ -1181,7 +1199,7 @@
 <tr><td><code>--signed</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--batch</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--ways</code></td><td>number</td><td><code>2</code></td><td class="num">2</td></tr>
-<tr><td><code>--label</code></td><td>text</td><td><code>Subscription</code></td><td class="num">4</td></tr>
+<tr><td><code>--label</code></td><td>text</td><td><code>Subscription</code></td><td class="num">5</td></tr>
 <tr><td><code>--interval-secs</code></td><td>seconds</td><td><code>2592000</code></td><td class="num">1</td></tr>
 <tr><td><code>--id</code></td><td>id</td><td><code>1</code></td><td class="num">2</td></tr>
 <tr><td><code>--txs</code></td><td>number</td><td><code>300</code></td><td class="num">1</td></tr>
@@ -1191,18 +1209,19 @@
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--preimage</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">27</td></tr>
-<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">27</td></tr>
+<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">28</td></tr>
+<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">28</td></tr>
 <tr><td><code>--script</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--session-key</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--sponsor-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--ticker</code></td><td>text</td><td><code>VIP2027</code></td><td class="num">1</td></tr>
 <tr><td><code>--supply</code><br><code>--units</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--heir</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--window</code></td><td>text</td><td><code>3600</code></td><td class="num">19</td></tr>
-<tr><td><code>--timelock-secs</code></td><td>seconds</td><td><code>3600</code></td><td class="num">19</td></tr>
+<tr><td><code>--window</code></td><td>text</td><td><code>3600</code></td><td class="num">20</td></tr>
+<tr><td><code>--timelock-secs</code></td><td>seconds</td><td><code>3600</code></td><td class="num">20</td></tr>
 <tr><td><code>--check</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--reading</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--tranche</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--asset</code></td><td>text</td><td><code>BTC-LN</code></td><td class="num">2</td></tr>
 <tr><td><code>--counter-amount</code></td><td>text</td><td><code>0.00100000</code></td><td class="num">1</td></tr>
 <tr><td><code>--sell</code></td><td>nothing (a switch)</td><td>on</td><td class="num">3</td></tr>
