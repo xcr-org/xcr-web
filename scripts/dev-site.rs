@@ -1554,7 +1554,7 @@ fn take_sig(lines: &[&str], k: &mut usize) -> String {
 /// (`pub use xcr_contracts::tokens::*;`), or keep them in files of its own
 /// (`mod plans; pub use plans::*;`, with the code in `<module>/plans.rs`). The reference documents
 /// what the module offers, so this returns the source it re-exports, in the order of the
-/// `pub use` lines.
+/// `pub use` lines, then any of its files that only add methods.
 ///
 /// When the contents come from another crate, they are followed by whatever the SDK file adds
 /// itself; its own module comment only points at that crate and is dropped. When they come
@@ -1563,6 +1563,11 @@ fn take_sig(lines: &[&str], k: &mut usize) -> String {
 fn follow_glob_reexports(name: &str, own: &str) -> String {
     let mut followed = String::new();
     let mut from_other_crate = false;
+    let mut children: Vec<&str> = own
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix("mod ")?.strip_suffix(';'))
+        .filter(|c| *c != "tests")
+        .collect();
     for line in own.lines() {
         let Some(path) = line.trim().strip_prefix("pub use ").and_then(|r| r.strip_suffix("::*;")) else {
             continue;
@@ -1576,15 +1581,14 @@ fn follow_glob_reexports(name: &str, own: &str) -> String {
             followed.push_str(src.split("#[cfg(test)]").next().unwrap_or(""));
             followed.push('\n');
             from_other_crate = true;
-        } else if !path.contains("::") && own.lines().any(|l| l.trim() == format!("mod {path};")) {
-            let src = read(&format!("crates/xcr-sdk/src/{name}/{path}.rs"));
-            for l in src.split("#[cfg(test)]").next().unwrap_or("").lines() {
-                if !l.trim_start().starts_with("//!") {
-                    followed.push_str(l);
-                    followed.push('\n');
-                }
-            }
+        } else if !path.contains("::") && children.iter().any(|c| *c == path) {
+            push_child(&mut followed, name, path);
+            children.retain(|c| *c != path);
         }
+    }
+    // A file with only methods of types declared elsewhere has nothing to re-export.
+    for child in children {
+        push_child(&mut followed, name, child);
     }
     if followed.is_empty() {
         return own.to_owned();
@@ -1600,6 +1604,17 @@ fn follow_glob_reexports(name: &str, own: &str) -> String {
         }
     }
     followed
+}
+
+/// Appends the source of `<module>/<child>.rs`, without its tests and its module comment.
+fn push_child(out: &mut String, module: &str, child: &str) {
+    let src = read(&format!("crates/xcr-sdk/src/{module}/{child}.rs"));
+    for l in src.split("#[cfg(test)]").next().unwrap_or("").lines() {
+        if !l.trim_start().starts_with("//!") {
+            out.push_str(l);
+            out.push('\n');
+        }
+    }
 }
 
 fn parse_sdk() -> Vec<SdkModule> {
