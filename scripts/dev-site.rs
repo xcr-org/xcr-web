@@ -323,6 +323,7 @@ const CLI_FLAG_SKIP: &[(&str, &[&str])] = &[("burn-xcr", &["--escrow-id", "--sup
 /// Plain summaries of the SDK modules.
 const SDK_MODULES: &[(&str, &str)] = &[
     ("address_check", "Look-alike address protection: is a recipient known, new, or made to look like one the wallet knows?"),
+    ("admin_cookie", "Owner-only 256-bit loopback authentication cookie (<code>admin.cookie</code>) for local daemon lifecycle and release-seeding RPCs."),
     ("bolt11_swap", "Lightning invoices and Bitcoin P2WSH scripts for swaps between XCR and Bitcoin."),
     ("bundle_plans", "Plans a bundle (up to 16 steps that all happen or none do) in the wallet, before anything is signed."),
     ("cancellable_sends", "Payments with a short cancel window, during which only the sender can take them back."),
@@ -908,7 +909,7 @@ fn value_hint(flag: &str, var: &str) -> &'static str {
         "node_addr" => "ip:port",
         "node_list" => "ip:port,…",
         "wallet_path" | "bundle_path" | "out_path" | "new_wallet_path" | "sponsor_wallet"
-        | "manifest_path" => "file",
+        | "manifest_path" | "admin_cookie_path" => "file",
         "amount_override" => "XCR",
         "recipient" => "recipient",
         "tax_year" => "year",

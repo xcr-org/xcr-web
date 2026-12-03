@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">150 commands, 100 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">150 commands, 101 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -834,17 +834,17 @@
 <article class="ref-item" id="cmd-shutdown">
 <h3><code>shutdown</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Asks a node to shut down cleanly. Only for a node you run.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-unlock-genesis">
 <h3><code>unlock-genesis</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Operator tool: unlocks mainnet epoch 0 with the agreed Bitcoin block hash (<code>--beacon</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--memo &lt;text&gt;</code> <code>--beacon &lt;hex&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--memo &lt;text&gt;</code> <code>--beacon &lt;hex&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-unlock-genesis-headers">
 <h3><code>unlock-genesis-headers</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Unlocks mainnet epoch 0 trustlessly on any peer using the 160-byte Bitcoin parent and child block headers (<code>--headers</code> or <code>--parent-header</code> and <code>--child-header</code>), verifying SHA-256d Proof-of-Work and timestamp crossing without trusting any server.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--headers &lt;hex&gt;</code> <code>--child-header &lt;hex&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--headers &lt;hex&gt;</code> <code>--child-header &lt;hex&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <h2 id="maint">Maintainers and testing</h2>
 <p>Release signing and tools for testing your own network.</p>
@@ -866,7 +866,7 @@
 <article class="ref-item" id="cmd-node-release-seed">
 <h3><code>node-release-seed</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Verifies a local <code>xcr-node</code> binary against a signed <code>XCR_NODE_RELEASE_V1</code> manifest (<code>--manifest</code>, <code>--bundle</code>) and seeds its <code>32 KiB</code> Merkle-proved chunks into one or more nodes so the P2P swarm distributes the update without a central server.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--nodes &lt;ip:port,…&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--manifest &lt;file&gt;</code> <code>--target &lt;platform&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--nodes &lt;ip:port,…&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--manifest &lt;file&gt;</code> <code>--target &lt;platform&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-bench">
 <h3><code>bench</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -972,6 +972,7 @@
 <tr><td><code>--target</code></td><td>platform</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--admin-cookie</code></td><td>file</td><td>none</td><td class="num">4</td></tr>
 </tbody>
 </table></div>
 <!-- /gen:cli-options -->
