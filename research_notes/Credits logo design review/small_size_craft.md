@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # Small-size craft: making the Credits (XCR) mark work at every size and in every context
 
 Research date: 2026-12-01. Mark under review: two-layer shield (outer 135° gradient #1bb6c3 teal to #0d6ac3 blue; inner layer white at 16% opacity, inset) carrying a white "Double-Bar V" (square caps, sharp mitred point, stroke ~12.5 units in a 188-unit-tall shield). Contexts: iOS/Android app icon, favicon, exchange ticker icon (often circle-cropped, 16–32 px), tray icon, GitHub avatar on #0b1220.

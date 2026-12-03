@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # Crypto, fintech and shield-brand landscape for the Credits (XCR) mark
 
 Mark under review: a two-layer shield (outer 135° gradient teal #1bb6c3 to blue #0d6ac3; inner layer white at 16% opacity) carrying a white "Double-Bar V" (∀-like, two horizontal bars). Uses: exchange and wallet ticker icon (usually cropped to a circle, 16–32 px), app icon, favicon.

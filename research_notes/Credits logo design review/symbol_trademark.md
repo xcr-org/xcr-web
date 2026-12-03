@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # Symbol confusion and trademark distinctiveness: Credits (XCR) Double-Bar V shield mark
 
 > Design-risk research, not legal advice. Clearance and registrability opinions need a qualified trademark attorney and a professional search (USPTO, EUIPO/TMview, UKIPO, WIPO Global Brand Database). Researched 2026-12-01. Several primary sources (Unicode PDFs, EUIPO guidelines, WIPO Vienna tables) could not be retrieved by the fetch tool. Where a claim rests on prior knowledge rather than a source fetched this session, it sits under Inferences or Gaps and is marked as such.

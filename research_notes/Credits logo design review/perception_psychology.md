@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # Perception and psychology of logo design, applied to the Credits (XCR) mark
 
 Mark under review: a two-layer shield (outer: 135° gradient teal #1bb6c3 to blue #0d6ac3; inner: white at 16% opacity) carrying a white "Double-Bar V" currency symbol (a V or turned A, like ∀, crossed by two horizontal bars as in € or ¥; square caps; sharp mitred point at the bottom). Brand values: private, instant, safe digital cash with a 24-hour "Safety Vault". Used as app icon, favicon, exchange ticker icon, GitHub avatar on dark #0b1220.

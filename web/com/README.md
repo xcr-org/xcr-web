@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # xcr-credits.com
 
 The product site for everyday people (see [`docs/WEBSITES.md`](../../docs/WEBSITES.md)). Static

@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # Credits Websites & Brand Kit (`xcr-web`)
 
 Official static websites, shared design system tokens, brand kit, and research reports for **Credits (`XCR`)**:

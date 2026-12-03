@@ -1,3 +1,5 @@
+<p align="center"><img src="../../assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
+
 # xcr-credits.org
 
 The project site: what Credits is trying to do, the whitepaper, how it works, upgrades and

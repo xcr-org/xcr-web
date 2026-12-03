@@ -2301,6 +2301,8 @@ fn serve(port: u16) {
                     "svg" => "image/svg+xml",
                     "woff2" => "font/woff2",
                     "png" => "image/png",
+                    "jpg" | "jpeg" => "image/jpeg",
+                    "webp" => "image/webp",
                     _ => "application/octet-stream",
                 };
                 ("200 OK", b, ct)
