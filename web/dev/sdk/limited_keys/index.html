@@ -114,6 +114,16 @@
 <li><code>pub fn sign_session_spend(&amp;self, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs a spend order using ONLY the delegated <code>session_secret</code> (master seed not required!).</span></li>
 </ul></details>
 </article>
+<article class="ref-item" id="LimitedKeyAdjustment">
+<h3><code>xcr_sdk::limited_keys::LimitedKeyAdjustment</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct LimitedKeyAdjustment</code></pre>
+<p>An owner's signed change to a limited key's cap and end date.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub tx_id: Hash32</code></li>
+<li><code>pub owner_pubkey: PublicKey</code></li>
+<li><code>pub sig: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="limited_key_spend_digest">
 <h3><code>xcr_sdk::limited_key_spend_digest</code> <span class="chip">fn</span></h3>
@@ -135,6 +145,21 @@
 <article class="ref-item" id="sign_limited_key_revoke">
 <h3><code>xcr_sdk::sign_limited_key_revoke</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_limited_key_revoke(owner_master_seed: &amp;[u8; 32], session_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+</article>
+<article class="ref-item" id="limited_key_adjust_digest">
+<h3><code>xcr_sdk::limited_keys::limited_key_adjust_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn limited_key_adjust_digest(session_id: &amp;Hash32, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; Hash32</code></pre>
+<p>What the owner signs to change a limited key's cap and end date. Also the change's id.</p>
+</article>
+<article class="ref-item" id="sign_limited_key_adjust">
+<h3><code>xcr_sdk::limited_keys::sign_limited_key_adjust</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_limited_key_adjust(owner_seed: &amp;[u8; 32], grant: &amp;LimitedKeyGrant, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; LimitedKeyAdjustment</code></pre>
+<p>Signs a change to <code>grant</code>'s cap and end date with the owner's account key.</p>
+</article>
+<article class="ref-item" id="verify_limited_key_adjust_sig">
+<h3><code>xcr_sdk::limited_keys::verify_limited_key_adjust_sig</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_limited_key_adjust_sig(grant: &amp;LimitedKeyGrant, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks a change's signature: it must come from the key's owner.</p>
 </article>
 </div>
 </main>

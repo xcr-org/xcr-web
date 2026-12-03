@@ -175,15 +175,15 @@
 <pre class="sig"><code>pub fn verify_guardian_registration_sig(owner: &amp;Address, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
 <p>Checks a registration's signature: it must come from the account's own hybrid key. A guardian (WOTS+) key, a Schnorr-only key or a multisig policy can never register one.</p>
 </article>
-<article class="ref-item" id="fresh_guardian_seed">
-<h3><code>xcr_sdk::guardian_keys::fresh_guardian_seed</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn fresh_guardian_seed(master_seed: &amp;[u8; 32], owner: &amp;Address, generation: u32, device_entropy: &amp;[u8; 32]) -&gt; [u8; 32]</code></pre>
-<p>The secret seed of a fresh guardian key. <code>device_entropy</code> is new randomness kept on the device that registered the key, so the same 24 words restored twice never give the same key.</p>
-</article>
 <article class="ref-item" id="verify_guardian_authorization">
 <h3><code>xcr_sdk::guardian_keys::verify_guardian_authorization</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_guardian_authorization(record: &amp;GuardianRecord, now_unix: u64, message: &amp;[u8], sig: &amp;Signature) -&gt; bool</code></pre>
 <p>Checks a guardian authorization against the network's record at <code>now_unix</code>: it must verify under the guardian key in force then (accepting either stateful <code>WotsPlusMerkle</code> or stateless post-quantum <code>HybridSchnorr25519MlDsa65</code>, <code>docs/LONG_TERM_SUSTAINABILITY.md</code> #20).</p>
+</article>
+<article class="ref-item" id="fresh_guardian_seed">
+<h3><code>xcr_sdk::guardian_keys::fresh_guardian_seed</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn fresh_guardian_seed(master_seed: &amp;[u8; 32], owner: &amp;Address, generation: u32, device_entropy: &amp;[u8; 32]) -&gt; [u8; 32]</code></pre>
+<p>The secret seed of a fresh guardian key. <code>device_entropy</code> is new randomness kept on the device that registered the key, so the same 24 words restored twice never give the same key.</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="GUARDIAN_ROTATION_DELAY_SECS">
