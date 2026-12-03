@@ -1279,7 +1279,52 @@ struct Variant {
     opcode: Option<u32>,
 }
 
-fn parse_enum(src: &str, name: &str) -> Vec<Variant> {
+/// Reads `(tag, variant)` pairs from a `wire_table!` body. A line is either
+/// `tag => Variant ...` or `tags => [VariantA, VariantB] via module`, where the
+/// tags (numbers, `a..=b` ranges, joined by `|`) pair with the variants in order.
+fn parse_wire_table(src: &str) -> Vec<(u32, String)> {
+    let body = &src[src.find("wire_table! {").unwrap_or_else(|| die("no wire_table!"))..];
+    let mut out = Vec::new();
+    let mut rest = body;
+    while let Some(at) = rest.find(" => ") {
+        let line_start = rest[..at].rfind('\n').map_or(0, |i| i + 1);
+        let left = rest[line_start..at].trim();
+        let right = &rest[at + 4..];
+        rest = right;
+        let mut tags = Vec::new();
+        let mut ok = !left.is_empty();
+        for part in left.split('|') {
+            let part = part.trim();
+            if let Some((lo, hi)) = part.split_once("..=") {
+                match (lo.trim().parse::<u32>(), hi.trim().parse::<u32>()) {
+                    (Ok(lo), Ok(hi)) => tags.extend(lo..=hi),
+                    _ => ok = false,
+                }
+            } else if let Ok(n) = part.parse::<u32>() {
+                tags.push(n);
+            } else {
+                ok = false;
+            }
+        }
+        if !ok {
+            continue;
+        }
+        let ident = |t: &str| t.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect::<String>();
+        let names: Vec<String> = if let Some(list) = right.strip_prefix('[') {
+            let end = list.find(']').unwrap_or_else(|| die("unclosed variant list in wire table"));
+            list[..end].split(',').map(|n| ident(n.trim())).filter(|n| !n.is_empty()).collect()
+        } else {
+            vec![ident(right)]
+        };
+        if names.len() != tags.len() {
+            die(&format!("wire table line `{left}` names {} variants for {} tags", names.len(), tags.len()));
+        }
+        out.extend(tags.into_iter().zip(names));
+    }
+    out
+}
+
+fn parse_enum(src: &str, name: &str, table: &str) -> Vec<Variant> {
     let at = src.find(&format!("pub enum {name} {{")).unwrap_or_else(|| die(&format!("no enum {name}")));
     let open = at + src[at..].find('{').unwrap();
     let body = &src[open + 1..block_end(src, open)];
@@ -1331,44 +1376,22 @@ fn parse_enum(src: &str, name: &str) -> Vec<Variant> {
             }
         }
     }
-    // Opcodes from `encode_into`.
-    let impl_at = src.find(&format!("impl {name} {{")).unwrap_or_else(|| die(&format!("no impl {name}")));
-    let enc = fn_body(&src[impl_at..], "pub fn encode_into(").unwrap_or_else(|| die("no encode_into"));
-    for v in out.iter_mut() {
-        let key = format!("Self::{}", v.name);
-        let mut s = 0;
-        while let Some(p) = enc[s..].find(&key) {
-            let i = s + p + key.len();
-            let next = enc.as_bytes()[i];
-            if next == b' ' || next == b'{' || next == b'(' || next == b'=' || next == b'\n' || next == b',' {
-                if let Some(pp) = enc[i..].find("out.push(") {
-                    let j = i + pp + 9;
-                    let num: String = enc[j..].chars().take_while(|c| c.is_ascii_digit()).collect();
-                    if !num.is_empty() {
-                        v.opcode = num.parse().ok();
-                    }
-                }
-                break;
-            }
-            s = i;
+    // Tag numbers come from the message table (`tag => Variant ...`).
+    for (tag, variant) in parse_wire_table(table) {
+        if let Some(v) = out.iter_mut().find(|v| v.name == variant) {
+            v.opcode = Some(tag);
         }
     }
     out
 }
 
 fn gen_node_rpc(search: &mut Vec<SearchEntry>) -> (String, String) {
-    // The enums live in `rpc.rs`; their `encode_into` bodies (the tag numbers)
-    // live in `rpc/request_encode.rs` and `rpc/response_encode.rs`.
-    let mut src = read("crates/xcr-net/src/rpc.rs");
-    for part in ["crates/xcr-net/src/rpc/request_encode.rs", "crates/xcr-net/src/rpc/response_encode.rs"] {
-        if resolve_source_path(part).exists() {
-            src.push('\n');
-            src.push_str(&read(part));
-        }
-    }
+    // The enums live in `rpc.rs`; the tag numbers live in the message tables.
+    let src = read("crates/xcr-net/src/rpc.rs");
     let mut tables = Vec::new();
     for (name, label) in [("NodeRpcRequest", "request"), ("NodeRpcResponse", "response")] {
-        let vs = parse_enum(&src, name);
+        let table = read(&format!("crates/xcr-net/src/rpc/{label}_table.rs"));
+        let vs = parse_enum(&src, name, &table);
         let mut html = String::new();
         let _ = writeln!(html, "<p class=\"ref-count\">{} {label} types in <code>xcr_net::{name}</code>.</p>", vs.len());
         html.push_str("<div class=\"table-scroll\"><table class=\"ref-table\">\n<thead><tr><th scope=\"col\">Tag</th><th scope=\"col\">Message</th><th scope=\"col\">Fields</th></tr></thead>\n<tbody>\n");
