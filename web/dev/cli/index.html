@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">194 commands, 110 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">201 commands, 118 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -315,6 +315,30 @@
 <h3><code>copilot-ask-undo</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>On the co-pilot's wallet: asks the owner to undo a shielded payment (<code>--send-id</code>).</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-key">
+<h3><code>copilot-key</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>On the co-pilot's wallet: prints the code (<code>xcrcopilot1_…</code>) to give the person you watch over, so they can register you on the network.</p>
+</article>
+<article class="ref-item" id="cmd-copilot-register">
+<h3><code>copilot-register</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Registers a co-pilot on the network (<code>--code</code>). Unlike asking, a registered co-pilot can cancel your cancellable sends directly; the money only ever goes back to you. A new or changed co-pilot takes effect one full cancel window later.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--code &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-unregister">
+<h3><code>copilot-unregister</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Removes your registered co-pilot, one full cancel window later.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-status">
+<h3><code>copilot-status</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows the co-pilot the network holds for a wallet, and any change that is waiting.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--to &lt;recipient&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-copilot-cancel">
+<h3><code>copilot-cancel</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>On the co-pilot's wallet: cancels a cancellable send of the person you watch over (<code>--send-id</code>), returning it to them.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--to &lt;recipient&gt;</code> <code>--send-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-copilot-undo-code">
 <h3><code>copilot-undo-code</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -543,7 +567,7 @@
 <article class="ref-item" id="cmd-order-place">
 <h3><code>order-place</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Places a limit order on the order book: <code>--sell</code> or <code>--buy</code> a token for XCR at <code>--price-bits</code> per unit, optionally immediate-or-cancel (<code>--ioc</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code> <code>--sell</code> <code>--buy</code> <code>--ioc</code> <code>--price-bits &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--sell</code> <code>--buy</code> <code>--ioc</code> <code>--price-bits &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-order-cancel">
 <h3><code>order-cancel</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -558,17 +582,17 @@
 <article class="ref-item" id="cmd-swap">
 <h3><code>swap</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Swaps at the best price across the order book and the liquidity pools, or not at all.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code> <code>--sell</code> <code>--buy</code> <code>--min-units &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--sell</code> <code>--buy</code> <code>--min-units &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-liquidity-add">
 <h3><code>liquidity-add</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Adds XCR and a token to a liquidity pool.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-liquidity-remove">
 <h3><code>liquidity-remove</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Takes liquidity back out of a pool.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--asset-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-liquidity-list">
 <h3><code>liquidity-list</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -588,12 +612,12 @@
 <article class="ref-item" id="cmd-pay-converting">
 <h3><code>pay-converting</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Pays with one token while the recipient gets exact XCR or at least an amount of another token, converted through the order book in the same step, or nothing happens.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code> <code>--out-asset &lt;text&gt;</code> <code>--min-units &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--out-asset &lt;text&gt;</code> <code>--min-units &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-token-send-fee-in-token">
 <h3><code>token-send-fee-in-token</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Sends a token and pays the network fee in that token.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code> <code>--fee-token-units &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--fee-token-units &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-bundle">
 <h3><code>bundle</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -610,12 +634,12 @@
 <article class="ref-item" id="cmd-token-issue">
 <h3><code>token-issue</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Issues a fixed-supply token (<code>--ticker</code>, <code>--supply</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--ticker &lt;text&gt;</code> <code>--supply &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--ticker &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-token-send">
 <h3><code>token-send</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Sends units of a token.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--asset-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-token-list">
 <h3><code>token-list</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -764,7 +788,7 @@
 <article class="ref-item" id="cmd-burn-token">
 <h3><code>burn-token</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Destroys units of a token for good, with a burn receipt. It can't be undone.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--memo &lt;text&gt;</code> <code>--asset-id &lt;id&gt;</code> <code>--supply &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--memo &lt;text&gt;</code> <code>--asset-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-poll-create">
 <h3><code>poll-create</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span> <span class="chip warning">Practice network only</span></p>
@@ -820,8 +844,13 @@
 </article>
 <article class="ref-item" id="cmd-restricted-key-bind">
 <h3><code>restricted-key-bind</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Binds or revokes a restricted key that can trade or vote but never withdraw (<code>--role</code>).</p>
+<p>Binds or revokes a restricted key that can trade or vote but never withdraw (<code>--role</code>). A trade key must be given its limits: <code>--asset</code>, <code>--min-sell-bits</code>, <code>--max-buy-bits</code> and <code>--max-units-day</code>, so it can never sell your tokens cheaply or buy them dear.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--role &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-restricted-key-trade">
+<h3><code>restricted-key-trade</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>With a trade key: places a buy or sell order for its owner, inside the limits the owner set.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--units &lt;text&gt;</code> <code>--asset &lt;text&gt;</code> <code>--sell</code> <code>--buy</code> <code>--price-bits &lt;number&gt;</code> <code>--owner &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-restricted-key-poll-vote">
 <h3><code>restricted-key-poll-vote</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span> <span class="chip warning">Practice network only</span></p>
@@ -830,8 +859,13 @@
 </article>
 <article class="ref-item" id="cmd-presigned-prepare">
 <h3><code>presigned-prepare</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Prepares a transfer to be signed elsewhere, on its own payment lane so it stays valid while the wallet keeps paying.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--lane &lt;number&gt;</code></p>
+<p>Prepares a transfer to be signed elsewhere, on its own payment lane so it stays valid while the wallet keeps paying. <code>--not-before</code> sets the earliest time the network will accept it.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--lane &lt;number&gt;</code> <code>--not-before &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-lane-advance">
+<h3><code>lane-advance</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Moves a payment lane forward (<code>--lane</code>, <code>--to</code>), cancelling every pre-signed payment below that number in one transaction.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--lane &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-presigned-sign">
 <h3><code>presigned-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -915,12 +949,12 @@
 </article>
 <article class="ref-item" id="cmd-channel-tick">
 <h3><code>channel-tick</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>Signs the next payment in a channel offline, as a voucher for the recipient.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--channel-id &lt;id&gt;</code></p>
+<p>Signs the next payment in a channel offline, as a voucher for the recipient. <code>--pico</code> signs a running total finer than the smallest unit, for very small payments.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--pico &lt;text&gt;</code> <code>--channel-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-channel-close">
 <h3><code>channel-close</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Closes a channel, paying the recipient the latest voucher and returning the rest.</p>
+<p>Closes a channel, paying the recipient the latest voucher of either kind (rounded down to whole units) and returning the rest.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--voucher &lt;code&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-channel-list">
@@ -992,7 +1026,7 @@
 <article class="ref-item" id="cmd-ln-gen-invoice">
 <h3><code>ln-gen-invoice</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Makes a Lightning invoice for the Lightning side of a swap.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--memo &lt;text&gt;</code> <code>--supply &lt;number&gt;</code> <code>--window &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--memo &lt;text&gt;</code> <code>--window &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-ln-decode">
 <h3><code>ln-decode</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1095,19 +1129,20 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">129</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">129</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">135</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">135</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">127</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">129</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">43</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
-<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">34</td></tr>
+<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">37</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
+<tr><td><code>--pico</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--words</code></td><td>24 words</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--handle</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--password</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
@@ -1136,27 +1171,27 @@
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--preimage</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">26</td></tr>
-<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">26</td></tr>
+<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">27</td></tr>
+<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">27</td></tr>
 <tr><td><code>--script</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--session-key</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--sponsor-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--ticker</code></td><td>text</td><td><code>VIP2027</code></td><td class="num">1</td></tr>
-<tr><td><code>--supply</code><br><code>--units</code></td><td>number</td><td><code>1000</code></td><td class="num">11</td></tr>
+<tr><td><code>--supply</code><br><code>--units</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--heir</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--window</code></td><td>text</td><td><code>3600</code></td><td class="num">18</td></tr>
 <tr><td><code>--timelock-secs</code></td><td>seconds</td><td><code>3600</code></td><td class="num">18</td></tr>
 <tr><td><code>--check</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--asset</code></td><td>text</td><td><code>BTC-LN</code></td><td class="num">1</td></tr>
+<tr><td><code>--asset</code></td><td>text</td><td><code>BTC-LN</code></td><td class="num">2</td></tr>
 <tr><td><code>--counter-amount</code></td><td>text</td><td><code>0.00100000</code></td><td class="num">1</td></tr>
-<tr><td><code>--sell</code></td><td>nothing (a switch)</td><td>on</td><td class="num">2</td></tr>
-<tr><td><code>--buy</code></td><td>nothing (a switch)</td><td>off</td><td class="num">2</td></tr>
+<tr><td><code>--sell</code></td><td>nothing (a switch)</td><td>on</td><td class="num">3</td></tr>
+<tr><td><code>--buy</code></td><td>nothing (a switch)</td><td>off</td><td class="num">3</td></tr>
 <tr><td><code>--ioc</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--price-bits</code></td><td>number</td><td><code>10000</code></td><td class="num">1</td></tr>
+<tr><td><code>--price-bits</code></td><td>number</td><td><code>10000</code></td><td class="num">2</td></tr>
 <tr><td><code>--fee-token-units</code></td><td>number</td><td><code>1</code></td><td class="num">1</td></tr>
 <tr><td><code>--out-asset</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--min-units</code></td><td>number</td><td><code>1</code></td><td class="num">2</td></tr>
-<tr><td><code>--lane</code></td><td>number</td><td><code>1</code></td><td class="num">3</td></tr>
+<tr><td><code>--lane</code></td><td>number</td><td><code>1</code></td><td class="num">4</td></tr>
 <tr><td><code>--collection</code></td><td>text</td><td><code>CREDITS-GENESIS</code></td><td class="num">1</td></tr>
 <tr><td><code>--schema</code></td><td>text</td><td><code>ISO-AUDIT-V1</code></td><td class="num">1</td></tr>
 <tr><td><code>--param</code></td><td>text</td><td><code>min_relay_fee_bits</code></td><td class="num">3</td></tr>
@@ -1168,7 +1203,7 @@
 <tr><td><code>--feed</code></td><td>text</td><td><code>USD/XCR</code></td><td class="num">2</td></tr>
 <tr><td><code>--cents</code></td><td>number</td><td><code>500</code></td><td class="num">1</td></tr>
 <tr><td><code>--role</code></td><td>text</td><td><code>gov</code></td><td class="num">1</td></tr>
-<tr><td><code>--owner</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--owner</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--guardian</code></td><td>nothing (a switch)</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--inactivity-days</code></td><td>days</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--inactivity-epochs</code></td><td>number</td><td>none</td><td class="num">1</td></tr>
@@ -1179,12 +1214,19 @@
 <tr><td><code>--name</code></td><td>text</td><td>none</td><td class="num">8</td></tr>
 <tr><td><code>--group</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
 <tr><td><code>--as</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
+<tr><td><code>--code</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--split</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--duress-pin</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--tickets</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--first-id</code></td><td>id</td><td><code>0</code></td><td class="num">1</td></tr>
 <tr><td><code>--delay-secs</code></td><td>seconds</td><td><code>0</code></td><td class="num">1</td></tr>
+<tr><td><code>--not-before</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--min-sell-bits</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--max-buy-bits</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--max-units-day</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--max-units-order</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--max-fee-bits</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
+<tr><td><code>--max-fee-bits-day</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
