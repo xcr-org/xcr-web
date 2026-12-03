@@ -159,7 +159,7 @@ const CLI_GROUPS: &[(&str, &str, &str)] = &[
 
 /// (command, group, description, practice network only)
 const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
-    ("status", "node", "Shows the node's epoch, circulating supply, burned fees, finalized transactions, miners and peers.", false),
+    ("status", "node", "Shows the node's epoch, circulating supply, burned fees, finalized transactions, active relays and peers.", false),
     ("init-wallet", "wallet", "Creates a wallet file, registers it with the node and prints its 24 recovery words. On the practice network a new wallet starts with up to 20 practice XCR; on mainnet every wallet starts empty.", false),
     ("encrypt-wallet", "wallet", "Encrypts a wallet file with the password given in <code>--password</code>.", false),
     ("decrypt-wallet", "wallet", "Removes the password from a wallet file, after checking it.", false),
@@ -410,7 +410,7 @@ const SDK_MODULES: &[(&str, &str)] = &[
 
 /// Gateway JSON-RPC methods.
 const JSONRPC_DOCS: &[(&str, &str)] = &[
-    ("xcr_chainInfo", "Live figures from the gateway's node: epoch, supply, burned fees, finalized transactions, miners and peers."),
+    ("xcr_chainInfo", "Live figures from the gateway's node: epoch, supply, burned fees, finalized transactions, active relays and peers."),
     ("xcr_getBalance", "An account's balance and nonce, with the Merkle proof the gateway checked them against."),
     ("xcr_getMerkleProof", "The same answer as <code>xcr_getBalance</code>, for when you want the raw proof."),
     ("xcr_supplyCheck", "Accounts for every coin: balances, waiting payments, locked contracts and burns, and lists group pledges."),

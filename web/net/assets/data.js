@@ -1,17 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// xcr-credits.net: the one place the site gets network data from.
+// xcr-credits.net: the one place the site gets aggregate network data from.
 //
-// Today that is the snapshot `xcr-gateway --snapshot` writes every ~10 minutes
-// (.github/workflows/explorer.yml, crates/xcr-gateway/src/explorer.rs) and publishes as
-// explorer.json on the `explorer-data` branch. It carries network totals and one probe per seed
-// validator; it has no transaction lists, no per-epoch history and no lookups.
-//
-// When a public gateway exists, set `GATEWAY` to its origin (and add that origin to each page's
-// Content-Security-Policy `connect-src`). The gateway serves the same snapshot shape at
-// /api/explorer, and address and transaction lookups at /api/inspect, so nothing else changes.
+// Reads the periodic network-only snapshot published by `xcr-gateway --snapshot` as explorer.json
+// on the `explorer-data` branch (carrying strictly aggregate network and ledger totals, with no
+// individual device listings, regions, or private transaction amounts).
 
-const GATEWAY = null; // e.g. "https://gateway.example" once one is public
+const GATEWAY = null;
 const SNAPSHOT_URL = "https://raw.githubusercontent.com/xcr-org/xcr-gateway/explorer-data/explorer.json";
 
 /** Seconds after which a snapshot counts as out of date (the job runs every 10 minutes). */
@@ -21,16 +16,13 @@ export const REFRESH_MS = 60 * 1000;
 export const RAW_SNAPSHOT_URL = SNAPSHOT_URL;
 export const LOOKUPS_AVAILABLE = GATEWAY !== null;
 
-// `?data=/path/to/fixture.json` points the site at a same-origin snapshot, for local testing.
 function snapshotUrl() {
   const override = new URLSearchParams(location.search).get("data");
   if (override && override.startsWith("/") && !override.startsWith("//")) return override;
   if (GATEWAY) return `${GATEWAY}/api/explorer`;
-  // A per-minute query string gets past CDN caching without hammering it.
   return `${SNAPSHOT_URL}?t=${Math.floor(Date.now() / 60000)}`;
 }
 
-// "∀ 375699.688684 XCR" -> "375699.688684" (kept as a string so no digit is lost).
 function amount(s) {
   const m = /([0-9]+(?:\.[0-9]+)?)/.exec(String(s ?? ""));
   return m ? m[1] : "0";
@@ -39,72 +31,63 @@ const count = (n) => (typeof n === "number" ? n : null);
 const isHex64 = (s) => typeof s === "string" && /^[0-9a-f]{64}$/i.test(s);
 
 function normalise(d) {
-  const validators = (Array.isArray(d.validators) ? d.validators : []).map((v) => ({
-    region: String(v.region ?? "Unknown region"),
-    online: v.online === true,
-    rttMs: count(v.rtt_ms),
-    address: String(v.validator ?? ""),
-    epoch: count(v.epoch),
-    supply: amount(v.circulating_supply),
-    burned: amount(v.total_burned),
-    finalizedTx: count(v.finalized_txs),
-    peers: count(v.connected_peers),
-    peersSeen24h: count(v.peers_seen_24h),
-    miners: count(v.active_miners),
-    stateRoot: isHex64(v.state_root) ? v.state_root.toLowerCase() : null,
-  }));
-  const online = validators.filter((v) => v.online);
+  const online = d.network_online === true;
   const stateRoot = isHex64(d.canonical_state_root) ? d.canonical_state_root.toLowerCase() : null;
   const generatedAt = new Date(Number(d.generated_unix) * 1000);
   const genesis = Date.parse(d.mainnet_genesis_utc);
-  // With no validator online the gateway reports zeros; those aren't real figures, so they become null.
-  const known = online.length > 0;
-  const miners = online.map((v) => v.miners).filter((n) => n !== null);
   return {
     generatedAt,
     ageSeconds: Math.max(0, (Date.now() - generatedAt.getTime()) / 1000),
     network: String(d.network ?? ""),
     mainnetGenesis: Number.isNaN(genesis) ? new Date("2027-01-01T00:00:00Z") : new Date(genesis),
-    validatorsOnline: count(d.online_validators) ?? online.length,
-    validatorsTotal: count(d.total_validators) ?? validators.length,
-    nodesOnline: count(d.nodes_online_now),
-    nodesSeen24h: count(d.nodes_seen_24h),
-    activeMiners: miners.length ? Math.max(...miners) : null,
+    online,
     synced: d.consensus_synced === true,
-    epoch: known ? count(d.epoch) : null,
-    supply: known ? amount(d.circulating_supply) : null,
-    burned: known ? amount(d.total_burned) : null,
-    finalizedTx: known ? count(d.finalized_tx_count) : null,
+    epoch: online ? count(d.epoch) : null,
+    supply: online ? amount(d.circulating_supply) : null,
+    burned: online ? amount(d.total_burned) : null,
+    finalizedTx: online ? count(d.finalized_tx_count) : null,
     stateRoot,
-    agreeing: stateRoot ? online.filter((v) => v.stateRoot === stateRoot).length : 0,
-    validators,
   };
 }
 
 /**
- * The overall health, in words, from a normalised snapshot.
+ * Overall network health, in plain words, from a normalised snapshot.
  * level: "ok" | "warn" | "down"
  */
 export function health(s) {
-  if (s.validatorsOnline === 0) {
-    return { level: "down", word: "Offline", answer: "No. No validator answered the last check.", title: "The practice network is offline", detail: "No validator answered the last check." };
+  if (!s.online) {
+    return {
+      level: "down",
+      word: "Offline",
+      answer: "No. The practice network isn't answering right now.",
+      title: "The practice network is offline",
+      detail: "The last network snapshot received no response from the mesh.",
+    };
   }
   if (s.ageSeconds > STALE_AFTER_S) {
-    return { level: "warn", word: "Out of date", answer: "We can't say for sure: the last check is over 30 minutes old.", title: "Status may be out of date", detail: "The last snapshot is older than 30 minutes." };
+    return {
+      level: "warn",
+      word: "Out of date",
+      answer: "We can't say for sure: the last snapshot is over 30 minutes old.",
+      title: "Status may be out of date",
+      detail: "The last network snapshot is older than 30 minutes.",
+    };
   }
-  if (s.validatorsOnline === s.validatorsTotal && s.synced) {
-    return { level: "ok", word: "Healthy", answer: `Yes. All ${s.validatorsOnline} validators are online and in sync.`, title: "All validators are online and in sync", detail: `${s.validatorsOnline} of ${s.validatorsTotal} validators answered and agree on the latest epoch.` };
+  if (s.synced) {
+    return {
+      level: "ok",
+      word: "Healthy",
+      answer: "Yes. The network is online and confirming payments.",
+      title: "The network is online and in sync",
+      detail: "Relays agree on the latest epoch and ledger state root.",
+    };
   }
   return {
     level: "warn",
-    word: "Degraded",
-    answer: s.synced
-      ? `Mostly. ${s.validatorsOnline} of ${s.validatorsTotal} validators are online.`
-      : `Not fully. ${s.validatorsOnline} of ${s.validatorsTotal} validators are online and some are catching up.`,
-    title: `${s.validatorsOnline} of ${s.validatorsTotal} validators online${s.synced ? "" : ", catching up"}`,
-    detail: s.synced
-      ? `${s.validatorsTotal - s.validatorsOnline} validator${s.validatorsTotal - s.validatorsOnline === 1 ? "" : "s"} didn't answer the last check.`
-      : "The validators that answered are more than one epoch apart.",
+    word: "Syncing",
+    answer: "Online, catching up on the latest epoch.",
+    title: "The network is online and catching up",
+    detail: "Relays are synchronising the latest epoch transition.",
   };
 }
 
@@ -117,11 +100,6 @@ export async function snapshot() {
   return normalise(d);
 }
 
-/**
- * What a search box query is. Handles are `@` plus letters, digits, `_`, `.` or `-`; addresses
- * start `xcr1_`; transaction ids are hex (the gateway accepts 6 to 140 characters); epochs are
- * whole numbers.
- */
 export function classify(raw) {
   const q = String(raw ?? "").trim();
   if (!q) return { kind: "empty", value: "" };
@@ -134,14 +112,6 @@ export function classify(raw) {
   return { kind: "invalid", value: q };
 }
 
-/**
- * Looks up an address or transaction through the gateway's /api/inspect.
- * Returns { available: false } while no public gateway exists.
- * Otherwise the gateway's own reply, one of:
- *   { found: false, error }
- *   { found: true, type: "account", target, balance, nonce, epoch, merkle_verified, proof_bytes, authenticated_root, confirmed_continents, regions }
- *   { found: true, type: "transaction", target, epoch, state_root, confirmed_continents, regions }
- */
 export async function inspect(query) {
   if (!GATEWAY) return { available: false };
   const r = await fetch(`${GATEWAY}/api/inspect?q=${encodeURIComponent(query)}`, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });

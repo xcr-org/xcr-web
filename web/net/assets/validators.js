@@ -1,14 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// xcr-credits.net validators: summary tiles and the full validators table.
-import { $, fill, fmtInt, renderHealth, startLive } from "./ui.js";
-import { renderValidators } from "./validators-table.js";
+// xcr-credits.net relays: aggregate network totals and how relays keep the network running.
+import { fill, fmtInt, amountNodes, renderHealth, startLive } from "./ui.js";
 
 startLive((s) => {
-  renderHealth(s); // fills the "Updated … ago" line
-  fill("validators-online", `${s.validatorsOnline} of ${s.validatorsTotal}`);
-  fill("nodes-online", fmtInt(s.nodesOnline));
-  fill("nodes-seen", fmtInt(s.nodesSeen24h));
-  fill("miners", fmtInt(s.activeMiners));
-  renderValidators($("[data-validators]"), s, ["region", "status", "epoch", "tx", "peers", "seen", "miners", "rtt", "root", "address"]);
+  renderHealth(s);
+  fill("epoch", fmtInt(s.epoch));
+  fill("tx-count", fmtInt(s.finalizedTx));
+  fill("supply", ...amountNodes(s.supply));
+  fill("burned", ...amountNodes(s.burned));
 });

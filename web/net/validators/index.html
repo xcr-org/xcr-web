@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Validators and nodes · Credits Network</title>
-  <meta name="description" content="The validators and nodes of the Credits (XCR) practice network: where they run, what they report, and how to run your own.">
+  <title>Relays · Credits Network</title>
+  <meta name="description" content="How relays keep the Credits (XCR) network running, confirm payments, and rotate committees — and how to run your own.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../../shared/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../shared/credits.css">
@@ -36,7 +36,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="../explorer/">Explorer</a>
       <a href="../status/">Status</a>
-      <a href="../validators/" aria-current="page">Validators</a>
+      <a href="../validators/" aria-current="page">Relays</a>
       <a href="../releases/">Releases</a>
     </nav>
     <div class="header-actions">
@@ -50,7 +50,7 @@
           <a href="../">Home</a>
           <a href="../explorer/">Explorer</a>
           <a href="../status/">Status</a>
-          <a href="../validators/" aria-current="page">Validators</a>
+          <a href="../validators/" aria-current="page">Relays</a>
           <a href="../releases/">Releases</a>
         </nav>
       </details>
@@ -62,19 +62,9 @@
   <div class="container">
     <div class="page-head">
       <span class="chip warning"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#flag-banner"/></svg>Practice network</span>
-      <h1>Validators and nodes</h1>
-      <p class="lead">The validators that finalise payments on the practice network, what each one reports, and the computers connected to them.</p>
+      <h1>Relays</h1>
+      <p class="lead">Every relay on Credits contributes Proof of Network Compute work, forwards encrypted traffic, and participates in rotating 60-second settlement committees.</p>
     </div>
-
-    <noscript>
-      <div class="banner" role="note">
-        <svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#info"/></svg>
-        <div>
-          <strong>The live table needs JavaScript</strong>
-          <p>The same figures are in the <a href="https://raw.githubusercontent.com/xcr-org/xcr-gateway/explorer-data/explorer.json">raw network snapshot</a> (JSON, one entry per validator under <code>validators</code>).</p>
-        </div>
-      </div>
-    </noscript>
 
     <div class="live-only">
       <div class="banner danger" data-live-error hidden role="alert">
@@ -87,72 +77,36 @@
 
       <section class="net-section" aria-labelledby="now-title">
         <div class="section-title-row">
-          <h2 id="now-title">Right now</h2>
-          <span class="caption">Updated <span data-live="checked" class="skeleton">10 minutes ago</span></span>
+          <h2 id="now-title">Network totals</h2>
+          <span class="caption">Updated <span data-live="checked" class="skeleton">just now</span></span>
         </div>
         <div class="grid grid-4">
-          <div class="stat stat-sm"><div><div class="stat-label">Validators online</div><div class="stat-value"><span data-live="validators-online" class="skeleton">0 of 0</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#shield-check"/></svg></span></div>
-          <div class="stat stat-sm"><div><div class="stat-label">Computers online now</div><div class="stat-value"><span data-live="nodes-online" class="skeleton">00</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#share-network"/></svg></span></div>
-          <div class="stat stat-sm"><div><div class="stat-label">Seen in the last 24 hours</div><div class="stat-value"><span data-live="nodes-seen" class="skeleton">00</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#clock"/></svg></span></div>
-          <div class="stat stat-sm"><div><div class="stat-label">Active miners</div><div class="stat-value"><span data-live="miners" class="skeleton">00</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#cpu"/></svg></span></div>
-        </div>
-      </section>
-
-      <section class="net-section" aria-labelledby="table-title">
-        <h2 id="table-title" class="section-title">Validators</h2>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Validators table (scrolls sideways on small screens)">
-          <table class="table">
-            <thead>
-              <tr><th scope="col">Region</th><th scope="col">Status</th><th scope="col" class="num">Epoch</th><th scope="col" class="num">Finalised transactions</th><th scope="col" class="num">Peers online</th><th scope="col" class="num">Peers seen in 24 h</th><th scope="col" class="num">Active miners</th><th scope="col" class="num">Response time</th><th scope="col">State</th><th scope="col">Validator</th></tr>
-            </thead>
-            <tbody data-validators>
-              <tr><td colspan="10"><span class="skeleton skeleton-line w80"></span><span class="skeleton skeleton-line w60"></span><span class="skeleton skeleton-line w80"></span></td></tr>
-            </tbody>
-          </table>
+          <div class="stat stat-sm"><div><div class="stat-label">Latest epoch</div><div class="stat-value"><span data-live="epoch" class="skeleton">0,000</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#cube"/></svg></span></div>
+          <div class="stat stat-sm"><div><div class="stat-label">Transactions confirmed</div><div class="stat-value"><span data-live="tx-count" class="skeleton">000</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#receipt"/></svg></span></div>
+          <div class="stat stat-sm"><div><div class="stat-label">XCR in circulation</div><div class="stat-value"><span data-live="supply" class="skeleton">000,000.00</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#coins"/></svg></span></div>
+          <div class="stat stat-sm"><div><div class="stat-label">XCR burned in fees</div><div class="stat-value"><span data-live="burned" class="skeleton">0.00</span></div></div><span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#fire"/></svg></span></div>
         </div>
       </section>
     </div>
 
     <div class="two-col">
-      <section class="net-section" aria-labelledby="who-title">
+      <section class="net-section" aria-labelledby="how-title">
         <div class="card">
-          <div class="card-head"><h2 id="who-title" class="section-title mb-0">Who runs them</h2></div>
-          <p>Anyone can run a node, and no node is special. Each epoch's committee is drawn from everyone mining, so who validates changes as nodes come and go. Nodes and apps find each other through introductions and remember who they met; the few addresses built into the software are only a first contact.</p>
-          <p>On mainnet, the committees that finalise payments are elected from compute work rather than appointed.</p>
-          <div class="banner" role="note">
-            <svg class="i" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#info"/></svg>
-            <div>
-              <strong>Not published yet</strong>
-              <p>Operator names, the software version each validator runs, and uptime history. The network snapshot is a single moment in time, and a status call that reports versions is planned for after genesis.</p>
-            </div>
-          </div>
+          <div class="card-head"><h2 id="how-title" class="section-title mb-0">No privileged relays</h2></div>
+          <p>Anyone can join or leave the mesh at any time, and no relay holds special status. Every 60-second epoch seals a Share-DAG of verified compute work, pays every contributor proportionally without pools, and draws the next settlement committee from active relays.</p>
+          <p>By design, the network publishes aggregate ledger state rather than tracking individual operators, locations, or IP addresses.</p>
         </div>
       </section>
 
       <section class="net-section" aria-labelledby="run-title">
         <div class="card">
-          <div class="card-head"><h2 id="run-title" class="section-title mb-0">Run a node</h2></div>
+          <div class="card-head"><h2 id="run-title" class="section-title mb-0">Run a relay</h2></div>
           <p>Download <code>xcr-node</code> from the <a href="../releases/">releases page</a>, check its SHA-256, then join the practice network:</p>
           <pre><code>xcr-node peer --testnet</code></pre>
-          <p class="muted">Requirements, configuration and upgrades are on <a href="https://xcr-credits.dev/">xcr-credits.dev</a>, the developer site.</p>
+          <p class="muted">Setup, systemd configuration, and self-upgrade guides are on <a href="https://xcr-credits.dev/run-a-node/">xcr-credits.dev</a>.</p>
         </div>
       </section>
     </div>
-
-    <section class="net-section" aria-labelledby="terms-title">
-      <h2 id="terms-title" class="section-title">What the columns mean</h2>
-      <div class="card">
-        <dl class="kv">
-          <div><dt>Epoch</dt><dd>The latest epoch the validator has finalised. Validators more than one epoch apart are catching up.</dd></div>
-          <div><dt>Finalised transactions</dt><dd>All transactions the validator has finalised since the practice network started.</dd></div>
-          <div><dt>Peers online, peers seen in 24 h</dt><dd>Other computers connected to this validator now, and in the last day.</dd></div>
-          <div><dt>Active miners</dt><dd>Computers this validator sees contributing compute work.</dd></div>
-          <div><dt>Response time</dt><dd>How long the validator took to answer the status check, measured from GitHub's servers, not from you.</dd></div>
-          <div><dt>State</dt><dd>Whether the validator's state root matches the network's. A match means it holds exactly the same balances and history.</dd></div>
-          <div><dt>Validator</dt><dd>The validator's own address on the network.</dd></div>
-        </dl>
-      </div>
-    </section>
   </div>
 </main>
 

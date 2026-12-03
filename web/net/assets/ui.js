@@ -10,7 +10,6 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-/** An icon from assets/icons.svg, hidden from assistive technology (the words carry the meaning). */
 export function icon(name, cls = "i") {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", cls);
@@ -22,7 +21,6 @@ export function icon(name, cls = "i") {
   return svg;
 }
 
-/** Builds an element: el("span", { class: "chip" }, "text", child, ...). */
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -30,15 +28,15 @@ export function el(tag, attrs = {}, ...children) {
     node.setAttribute(k, v === true ? "" : String(v));
   }
   for (const c of children.flat()) {
-    if (c === null || c === undefined || c === false) continue;
+    if (c === null || vUndefined(c) || c === false) continue;
     node.append(c instanceof Node ? c : String(c));
   }
   return node;
 }
+function vUndefined(v) { return v === undefined; }
 
 export const fmtInt = (n) => (n === null || n === undefined ? "–" : Number(n).toLocaleString("en-US"));
 
-/** "375699.688684" -> { int: "375,699", frac: ".688684" }; at least two decimals, every digit kept. */
 export function splitAmount(s) {
   const [i = "0", f = ""] = String(s).split(".");
   const int = i.replace(/^0+(?=\d)/, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -55,17 +53,14 @@ export function ago(sec) {
   return h < 48 ? `${h} hours ago` : `${Math.round(h / 24)} days ago`;
 }
 export const utc = (d) => d.toUTCString().replace("GMT", "UTC");
-/** "1 January 2027 at 00:00 UTC" */
 export const longDate = (d) => `${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
 
-/** A long hex string in readable groups of eight. */
-export function hashNode(hex, label) {
+export function hashNode(hex) {
   const wrap = el("span", { class: "hash" });
   for (let i = 0; i < hex.length; i += 8) wrap.append(el("span", { class: "group" }, hex.slice(i, i + 8)));
   return wrap;
 }
 
-/** Fills every [data-live=name] with content (text or nodes) and clears its loading state. */
 export function fill(name, ...content) {
   for (const node of $$(`[data-live="${name}"]`)) {
     node.classList.remove("skeleton");
@@ -74,7 +69,6 @@ export function fill(name, ...content) {
   }
 }
 
-/** An XCR amount for a stat tile: big whole part, smaller decimals, unit. */
 export function amountNodes(s) {
   if (s === null) return ["–"];
   const a = splitAmount(s);
@@ -89,7 +83,6 @@ export function statusChip(level, word) {
 }
 export const onlineChip = (online) => (online ? statusChip("ok", "Online") : statusChip("down", "Offline"));
 
-/** Fills a [data-health] block: icon tile, title, detail, last-checked line. */
 export function renderHealth(s) {
   const h = health(s);
   for (const box of $$("[data-health]")) {
@@ -105,14 +98,11 @@ export function renderHealth(s) {
   fill("health-detail", h.detail);
   fill("health-answer", h.answer);
   fill("epoch", fmtInt(s.epoch));
-  fill("validators-online", `${s.validatorsOnline} of ${s.validatorsTotal}`);
-  fill("validator-dots", ...validatorDots(s));
   fill("health-chip", statusChip(h.level, h.word));
   fill("checked", el("time", { datetime: s.generatedAt.toISOString(), title: utc(s.generatedAt) }, ago(s.ageSeconds)));
   return h;
 }
 
-/** The mainnet countdown in [data-countdown]; ticks every second. */
 export function startCountdown(getGenesis) {
   const box = $("[data-countdown]");
   if (!box) return;
@@ -131,10 +121,6 @@ export function startCountdown(getGenesis) {
   setInterval(tick, 1000);
 }
 
-/**
- * Loads the snapshot now and every minute. `render(snapshot)` draws the page; on failure the
- * [data-live-error] banner explains, and figures already shown stay up with that warning.
- */
 export function startLive(render, onFirstError) {
   let last = null;
   let failed = false;
@@ -156,11 +142,7 @@ export function startLive(render, onFirstError) {
         for (const n of $$("[data-health]")) n.removeAttribute("aria-busy");
         fill("health-title", "Status unknown");
         fill("health-detail", "The network snapshot didn't load.");
-        fill("health-answer", "We can't tell right now: the network check didn't load.");
-        for (const tb of $$("[data-validators]")) {
-          const cols = tb.closest("table").querySelectorAll("thead th").length;
-          tb.replaceChildren(el("tr", {}, el("td", { colspan: cols, class: "wrap" }, "Couldn't load the validators.")));
-        }
+        fill("health-answer", "We can't tell right now: the network snapshot didn't load.");
         if (onFirstError) onFirstError(e);
       }
       return;
@@ -173,27 +155,18 @@ export function startLive(render, onFirstError) {
   setInterval(load, REFRESH_MS);
 }
 
-
-/** One dot per validator: filled for online, hollow for offline. The words beside them say the same. */
-export function validatorDots(s) {
-  return s.validators.map((v) => el("span", { class: `dot ${v.online ? "on" : "off"}`, title: `${v.region}: ${v.online ? "online" : "offline"}`, "aria-hidden": "true" }));
-}
-
-/** A "?" toggletip: a short plain-language explanation that opens in place. */
 export function tip(label, text) {
   return el("details", { class: "tip" },
     el("summary", {}, icon("question", "i i-sm"), el("span", { class: "visually-hidden" }, label)),
     el("p", { class: "tip-body" }, text));
 }
 
-/** A row for a .kv-plain list: icon, plain label, optional toggletip, then the value. */
 export function plainRow(iconName, label, value, help) {
   return el("div", {},
     el("dt", {}, icon(iconName, "i i-sm"), label, help ? tip(`About “${label}”`, help) : null),
     el("dd", {}, value));
 }
 
-/** A value the chain keeps private, said plainly so it reads as protection, not a gap. */
 export function privateValue(text, why) {
   return el("span", {}, el("span", { class: "private-value" }, icon("lock", "i i-sm"), text), why ? el("span", { class: "why" }, why) : null);
 }

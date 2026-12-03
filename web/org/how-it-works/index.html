@@ -107,7 +107,7 @@
         <p>Each minute, up to 21 of the computers that did the network's work are drawn by a lottery, weighted by their work, to confirm payments. An ordinary payment changes only the sender's own account, so it doesn't wait in line behind anyone else's: each member checks the signature, the fee and the daily limit, locks the sender's next transaction number so the same money can't be spent twice, and votes.</p>
         <ul>
           <li>The quorum is <span class="mono">⌊2W/3⌋ + 1</span> of the committee's voting weight <span class="mono">W</span>, so fewer than a third acting dishonestly can't finalise a conflicting payment.</li>
-          <li>Votes are batched: a validator signs one Merkle root over every transaction it's voting on, and each gets an inclusion proof. An idle validator signs at once.</li>
+          <li>Votes are batched: a relay signs one Merkle root over every transaction it's voting on, and each gets an inclusion proof. An idle relay signs at once.</li>
           <li>The cap of 21 keeps a certificate of post-quantum votes small. A lottery, rather than the biggest 21, stops finality settling with the same large operators.</li>
           <li>Operations on shared state, such as recovering a Vault, are ordered in three message rounds instead, about 450 ms.</li>
         </ul>
@@ -150,7 +150,7 @@
         <text class="t-muted" x="264" y="272" text-anchor="middle">phones never vote</text>
         <text class="t-muted" x="180" y="310" text-anchor="middle">Supply starts at zero on 1 January 2027.</text>
       </svg>
-      <figcaption>A laptop is paid every minute without joining a mining pool, and splitting one machine into many identities earns nothing extra.</figcaption>
+      <figcaption>A laptop is paid every minute without joining a pool, and splitting one machine into many identities earns nothing extra.</figcaption>
     </figure>
     <details class="readmore">
       <summary>Read more: Proof of Network Compute and new coins</summary>
@@ -160,7 +160,7 @@
           <li><strong>Proving</strong> (graphics cards and servers) folds the minute's transactions into a proof, and only runs when there are transactions.</li>
           <li><strong>Relaying</strong> forwards messages between well-connected machines.</li>
           <li><strong>Phones</strong> do the same CPU work and are paid the same per piece, into their own Pocket, but are never chosen to vote, because they can't stay online like a full node.</li>
-          <li><strong>Rewards go where the miner chose:</strong> the reward address is bound into the work itself, so a node that relays a share can't redirect it.</li>
+          <li><strong>Rewards go where the worker chose:</strong> the reward address is bound into the work itself, so a peer that forwards a share can't redirect it.</li>
           <li><strong>New coins:</strong> 100 XCR per minute at launch; the part above a 5 XCR tail halves every year. About 52.56 M XCR in year 1 and 126.1 M after ten years, then 2.628 M a year before fee burns.</li>
           <li><strong>A launch nobody can get ahead of:</strong> nodes wait until 00:00 UTC on 1 January 2027, and the first Bitcoin block mined after that moment seeds the first minute.</li>
         </ul>
@@ -283,7 +283,7 @@
       <summary>Read more: what's protected, and what isn't yet</summary>
       <div class="readmore-body">
         <ul>
-          <li>Account signatures, validator votes, multisig accounts, network connections and private addresses each pair classical cryptography (Schnorr, X25519) with NIST's post-quantum standards (ML-DSA-65, ML-KEM-768).</li>
+          <li>Account signatures, relay votes, multisig accounts, network connections and private addresses each pair classical cryptography (Schnorr, X25519) with NIST's post-quantum standards (ML-DSA-65, ML-KEM-768).</li>
           <li>Switching later would mean every holder moving their coins before a deadline, and coins whose owners are gone being either frozen or left for an attacker. Starting protected avoids that choice.</li>
           <li>Not quantum-safe yet: the key that signs desktop releases (a post-quantum key is planned). The original shielded pool wasn't quantum-safe either, so it was removed before launch. Nothing here has been independently audited yet.</li>
           <li>The cost: a simple transfer grows from under 1.2 KB to about 3.5 KB.</li>
