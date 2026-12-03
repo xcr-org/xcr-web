@@ -892,7 +892,18 @@ fn parse_cli() -> Cli {
     for line in src.lines() {
         if let Some(m) = line.trim().strip_prefix("mod ").and_then(|r| r.strip_suffix(';')) {
             all_src.push('\n');
-            all_src.push_str(&read(&format!("crates/xcr-cli/src/{m}.rs")));
+            let file = format!("crates/xcr-cli/src/{m}.rs");
+            if resolve_source_path(&file).exists() {
+                all_src.push_str(&read(&file));
+                continue;
+            }
+            // A folder module (`src/x/mod.rs`) that declares one file per group of commands.
+            for sub in read(&format!("crates/xcr-cli/src/{m}/mod.rs")).lines() {
+                if let Some(s) = sub.trim().strip_prefix("pub mod ").and_then(|r| r.strip_suffix(';')) {
+                    all_src.push_str(&read(&format!("crates/xcr-cli/src/{m}/{s}.rs")));
+                    all_src.push('\n');
+                }
+            }
         }
     }
 
