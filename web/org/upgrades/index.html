@@ -83,11 +83,12 @@
 <a href="#7-for-node-operators">7. For node operators</a>
 <a href="#8-for-upgrade-authors-add-dont-redefine">8. For upgrade authors: add, don't redefine</a>
 <a href="#9-status">9. Status</a>
+<a href="#10-multi-repository-update-tiers-and-rapid-security-fixes">10. Multi-repository update tiers and rapid security fixes</a>
 </details>
 </nav>
 <article class="prose doc">
 <h1 id="upgrades">Upgrades <a class="heading-anchor" href="#upgrades" aria-label="Link to this section">#</a></h1>
-<p><strong>Status:</strong> Phase A is built and tested, not yet released, and meant to land before genesis; Phase B ships after genesis with the first signalled upgrade (see §9) · <strong>Last updated:</strong> 1 December 2026 · <strong>Mainnet launch:</strong> 1 January 2027</p>
+<p><strong>Status:</strong> Phase A, Phase B (<code>85%</code> compute-signalled <code>RuleSchedule</code>), and the zero-CDN P2P Merkle-Swarm Self-Updater (<code>1% -&gt; 10% -&gt; 100%</code> Canary Waves) are all built, verified, and live in <code>v0.5.1</code> ahead of genesis (see §9 and §10) · <strong>Last updated:</strong> 3 December 2026 · <strong>Mainnet launch:</strong> 1 January 2027</p>
 <p>This document explains how the rules of Credits (<code>XCR</code>) change after launch, who decides, which rules can never change, and what node operators and upgrade authors need to do. Parts of it describe software that is still being built. §9 says exactly which parts exist today.</p>
 <p><strong>In brief.</strong></p>
 <ul>
@@ -314,6 +315,26 @@
 </tbody>
 </table>
 </div>
+<hr>
+<h2 id="10-multi-repository-update-tiers-and-rapid-security-fixes">10. Multi-repository update tiers and rapid security fixes <a class="heading-anchor" href="#10-multi-repository-update-tiers-and-rapid-security-fixes" aria-label="Link to this section">#</a></h2>
+<p>Because Credits is separated into seven repositories (<a href="https://github.com/xcr-org/xcr-core/blob/main/docs/RELEASE_AND_OPERATIONS.md">RELEASE_AND_OPERATIONS.md</a>), most updates and security patches ship <strong>without</strong> any chain reset or 60-day consensus signalling cycle:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead><tr><th scope="col">Tier</th><th scope="col">Repositories / Scope</th><th scope="col">Network Coordination Needed</th></tr></thead>
+<tbody>
+<tr><td><strong>Tier 1 — Client, Web &amp; Merchant Edge</strong></td><td><code>xcr-web</code>, <code>xcr-ios</code>, <code>xcr-android</code>, <code>xcr-ui</code>, <code>xcr-gateway</code></td><td><strong>None.</strong> Publish or redeploy independently at any time; zero node restarts.</td></tr>
+<tr><td><strong>Tier 2 — Rolling Node &amp; Desktop Patches</strong></td><td><code>xcr-desktop</code>, plus non-consensus <code>xcr-core</code> updates (P2P/RPC DoS guards, catch-up validation, performance, CLI/SDK helpers, additive client RPC tags)</td><td><strong>None.</strong> Existing and patched nodes share identical state roots; <code>xcr-node</code> rolls forward via P2P <code>1% -&gt; 10% -&gt; 100%</code> Canary Waves keeping <code>.xcr-data</code> intact.</td></tr>
+<tr><td><strong>Tier 3 — Consensus / Wire Rule Additions</strong></td><td><code>xcr-core</code> changes to <code>state_merkle_root()</code>, PoNC share validity, ZK/STARK verifiers, or WAL record meanings</td><td><strong>Epoch-gated via <code>RuleSchedule</code></strong> (§3 <code>85%</code> compute signalling for features; §4 fixed-epoch <code>required_by_epoch</code> for consensus bug fixes). Mainnet never resets.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="four-rapid-response-lanes-for-security-flaws-between-wider-upgrades">Four rapid-response lanes for security flaws between wider upgrades <a class="heading-anchor" href="#four-rapid-response-lanes-for-security-flaws-between-wider-upgrades" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Wallet, UI, or Gateway fixes (<code>Tier 1</code> / <code>xcr-desktop</code>):</strong> Tag a point release and publish a V3 hybrid-signed <code>XCR_UPDATE_V1</code> desktop manifest (checked on launch and every 30 minutes) or mobile store update.</li>
+<li><strong>Node P2P, RPC, or DoS fixes (<code>Tier 2</code>):</strong> Sign an <code>XCR_NODE_RELEASE_V1</code> manifest and seed chunks into any node via <code>xcr-cli node-release-seed</code>. Peers verify <code>32 KiB</code> Merkle proofs, run <code>&lt;staged_bin&gt; --self-check</code>, roll out across <code>1% -&gt; 10% -&gt; 100%</code> Canary Health Waves without any central CDN, and auto-revert to <code>xcr-node.prev</code> if a binary fails boot health checks.</li>
+<li><strong>BFT Quorum Containment (<code>&gt; 1/3</code> validator shield):</strong> Because validators verify transaction and contract validity before signing votes (<code>on_contract_vote_request</code> / <code>FastTransfer</code>), a patch that rejects malformed exploit inputs blocks <code>2/3</code> <code>QuorumCertificate</code> formation across the <strong>entire</strong> network as soon as <code>&gt; 1/3</code> of committee weight updates.</li>
+<li><strong>Consensus-splitting or inflation bugs (§4 fixed-epoch emergency fix):</strong> Gate the minimal rule repair at a near-term <code>required_by_epoch = N</code> in <code>RuleSchedule</code>, distribute via <code>XCR_NODE_RELEASE_V1</code> + <code>XCR_UPDATE_V1</code> (withholding exploit specifics until after epoch <code>N</code>), and activate synchronously across all upgraded nodes at epoch <code>N</code>.</li>
+</ol>
 <p class="source-note">This page is generated from <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/UPGRADES.md"><code>docs/UPGRADES.md</code></a> in the Credits repository, which is the source of truth.</p>
 </article>
 </div>

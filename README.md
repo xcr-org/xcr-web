@@ -46,6 +46,14 @@ rustc --edition 2021 -O web/org/tools/build.rs -o target/org-build
 
 See [`docs/WEBSITES.md`](docs/WEBSITES.md) and [`docs/DESIGN.md`](docs/DESIGN.md) for deployment details (Cloudflare Workers Builds via `web/wrangler/*.jsonc`) and visual guidelines.
 
+### Drift-Check Rules (`scripts/dev-site.rs`)
+
+GitHub Actions (`Websites` workflow) checks out `xcr-core` and `xcr-gateway` on every push and fails if `web/dev/` drifts from the Rust sources:
+- Adding a public module in `xcr-sdk` requires an entry in `SDK_MODULES` in `scripts/dev-site.rs`.
+- Adding a CLI subcommand or flag variable in `xcr-cli/src/main.rs` requires an entry in `CLI_DOCS` / `value_hint`.
+- Adding a JSON-RPC method (`jsonrpc.rs`) or HTTP route (`live_wallet.rs` / `lib.rs`) in `xcr-gateway` requires an entry in `JSONRPC_DOCS` / `HTTP_DOCS`.
+- Whenever `xcr-core/docs/{WHITEPAPER,CONSENSUS_PONC,QUANTUM_READINESS,UPGRADES,SECURITY}.md` changes, also run `target/org-build` to refresh `web/org/`.
+
 ## License
 
 Licensed under **GNU AGPLv3-or-later** ([`LICENSE`](LICENSE)); brand assets are governed by [`TRADEMARK.md`](TRADEMARK.md).
