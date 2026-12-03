@@ -202,7 +202,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <p><code>xcr-net</code> is licensed under Apache-2.0, like every crate in <code>xcr-core</code>; see <a href="../sdk/#licence">Licence</a>.</p>
 <h3 id="node-requests">Requests</h3>
 <!-- gen:rpc-node-requests -->
-<p class="ref-count">101 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
+<p class="ref-count">102 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
 <div class="table-scroll"><table class="ref-table">
 <thead><tr><th scope="col">Tag</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead>
 <tbody>
@@ -292,6 +292,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <tr id="req-CreateCancellableSend"><td class="num">150</td><td><code>CreateCancellableSend</code><br><span class="muted">Sends <code>amount</code> to <code>recipient</code> with a cancel window: the sender may cancel until <code>cancel_until_unix</code>, and the payment settles by itself a grace period later (<code>xcr_sdk::cancellable_sends</code>). <code>send_id</code> is the signed id.</span></td><td><code>send_id: Hash32</code> <code>sender: Address</code> <code>sender_pubkey: PublicKey</code> <code>recipient: Address</code> <code>amount: Amount</code> <code>cancel_until_unix: u64</code> <code>fee: Amount</code> <code>salt: [u8; 16]</code> <code>sig: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-CancelCancellableSend"><td class="num">151</td><td><code>CancelCancellableSend</code><br><span class="muted">The sender cancels a cancellable send inside its window. Only the sender's signature over the cancel id counts.</span></td><td><code>send_id: Hash32</code> <code>sender: Address</code> <code>sender_pubkey: PublicKey</code> <code>sig: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-GetCancellableSends"><td class="num">152</td><td><code>GetCancellableSends</code><br><span class="muted">Pending cancellable sends from or to <code>address</code> (read-only), answered with <code>NodeRpcResponse::CancellableSends</code>.</span></td><td><code>address: Address</code></td></tr>
+<tr id="req-GetContractReceipt"><td class="num">153</td><td><code>GetContractReceipt</code><br><span class="muted">Asks for the result of a contract operation this client sent and was told is pending (<code>NodeRpcResponse::ContractPending</code>). Answered with the operation's own answer once the seal that lists it has been applied, and with <code>ContractPending</code> until then (<code>tag 153</code>).</span></td><td><code>op_id: Hash32</code></td></tr>
 <tr id="req-WithCookie"><td class="num">193</td><td><code>WithCookie</code><br><span class="muted">Wraps an inner request with an 8-byte stateless return-routability cookie (<code>tag 175</code>).</span></td><td><code>cookie: [u8; 8]</code> <code>inner: Box&lt;NodeRpcRequest&gt;</code></td></tr>
 <tr id="req-VaultDeposit"><td class="num">193</td><td><code>VaultDeposit</code><br><span class="muted">Deposits XCR from <code>Pocket</code> into on-chain 24-hour <code>Savings Vault</code> (<code>tag 180</code>).</span></td><td><code>crate::rpc_vault_and_legacy::VaultDepositWire</code></td></tr>
 <tr id="req-VaultQueueWithdrawal"><td class="num">193</td><td><code>VaultQueueWithdrawal</code><br><span class="muted">Queues a time-locked withdrawal from on-chain <code>Savings Vault</code> (<code>tag 181</code>).</span></td><td><code>crate::rpc_vault_and_legacy::VaultQueueWire</code></td></tr>
@@ -312,7 +313,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <!-- /gen:rpc-node-requests -->
 <h3 id="node-responses">Responses</h3>
 <!-- gen:rpc-node-responses -->
-<p class="ref-count">41 response types in <code>xcr_net::NodeRpcResponse</code>.</p>
+<p class="ref-count">42 response types in <code>xcr_net::NodeRpcResponse</code>.</p>
 <div class="table-scroll"><table class="ref-table">
 <thead><tr><th scope="col">Tag</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead>
 <tbody>
@@ -353,6 +354,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <tr id="resp-FamilyPocketRecord"><td class="num">90</td><td><code>FamilyPocketRecord</code><br><span class="muted">One limited key's state, owner changes and latest payments (tag 76).</span></td><td><code>crate::rpc_family_guardian::FamilyPocketWire</code></td></tr>
 <tr id="resp-CancellableSends"><td class="num">90</td><td><code>CancellableSends</code><br><span class="muted">Pending cancellable sends from or to the queried address, at most <code>MAX_CANCELLABLE_SENDS_REPLY</code>, with the node's clock and the grace after each deadline before the send settles, so a wallet can show &quot;cancellable for 12 min&quot;.</span></td><td><code>now_unix: u64</code> <code>settle_grace_secs: u64</code> <code>sends: Vec&lt;CancellableSendWireRecord&gt;</code></td></tr>
 <tr id="resp-RetryWithCookie"><td class="num">–</td><td><code>RetryWithCookie</code><br><span class="muted">9-byte stateless anti-amplification challenge (<code>tag 105</code>); <code>rpc_call</code> echoes it automatically.</span></td><td><code>cookie: [u8; 8]</code></td></tr>
+<tr id="resp-ContractPending"><td class="num">–</td><td><code>ContractPending</code><br><span class="muted">The node holds this contract operation and has passed it on, but no seal has run it yet (<code>tag 106</code>). Contract operations run only where a certified epoch seal lists them, in the seal's order and at the seal's time, so every node gets the same result. Sending the same request again returns this until the operation has run, and its receipt after that. <code>rpc_call</code> and <code>PersistentRpcChannel::call</code> do that by themselves.</span></td><td><code>op_id: Hash32</code> <code>retry_after_ms: u32</code></td></tr>
 <tr id="resp-VaultInfo"><td class="num">–</td><td><code>VaultInfo</code><br><span class="muted">On-chain <code>VaultState</code> snapshot (<code>tag 110</code>).</span></td><td><code>crate::rpc_vault_and_legacy::VaultInfoWire</code></td></tr>
 <tr id="resp-LegacyOwnerStatus"><td class="num">–</td><td><code>LegacyOwnerStatus</code><br><span class="muted">Metadata-only Heartbeat Legacy Split status for the account owner (<code>tag 111</code>).</span></td><td><code>crate::rpc_vault_and_legacy::LegacyOwnerStatusWire</code></td></tr>
 <tr id="resp-FinalizedLegacyPage"><td class="num">–</td><td><code>FinalizedLegacyPage</code><br><span class="muted">Page of strictly finalized legacy distributions (<code>tag 112</code>).</span></td><td><code>total_finalized: u32</code> <code>start_index: u32</code> <code>entries: Vec&lt;crate::rpc_vault_and_legacy::FinalizedLegacyEntryWire&gt;</code></td></tr>
