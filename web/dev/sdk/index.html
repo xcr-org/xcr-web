@@ -120,7 +120,7 @@ fn main() {
 <tr><td><a href="admin_cookie/"><code>admin_cookie</code></a></td><td>Owner-only 256-bit loopback authentication cookie (<code>admin.cookie</code>) for local daemon lifecycle and release-seeding RPCs.</td><td class="num">7</td></tr>
 <tr><td><a href="bolt11_swap/"><code>bolt11_swap</code></a></td><td>Lightning invoices and Bitcoin P2WSH scripts for swaps between XCR and Bitcoin.</td><td class="num">5</td></tr>
 <tr><td><a href="bundle_plans/"><code>bundle_plans</code></a></td><td>Plans a bundle (up to 16 steps that all happen or none do) in the wallet, before anything is signed.</td><td class="num">11</td></tr>
-<tr><td><a href="cancel_copilot/"><code>cancel_copilot</code></a></td><td>A co-pilot for cancellable sends.</td><td class="num">18</td></tr>
+<tr><td><a href="cancel_copilot/"><code>cancel_copilot</code></a></td><td>A registered co-pilot who may cancel a cancellable send back to its sender, and never spend.</td><td class="num">18</td></tr>
 <tr><td><a href="cancellable_sends/"><code>cancellable_sends</code></a></td><td>Payments with a short cancel window, during which only the sender can take them back.</td><td class="num">13</td></tr>
 <tr><td><a href="cash_links/"><code>cash_links</code></a></td><td>PIN cash links (<code>xcrcash1_</code>): send XCR by a link in a message, built on held payments.</td><td class="num">21</td></tr>
 <tr><td><a href="century_backup/"><code>century_backup</code></a></td><td>Language-neutral Reed–Solomon <code>RS(44, 36)</code> numeric seed plate that self-heals corroded or misread groups over multi-century storage.</td><td class="num">9</td></tr>
@@ -143,13 +143,14 @@ fn main() {
 <tr><td><a href="hex/"><code>hex</code></a></td><td>Hex encoding and decoding.</td><td class="num">7</td></tr>
 <tr><td><a href="history/"><code>history</code></a></td><td>The wallet's encrypted activity log, and the tax CSV built from it.</td><td class="num">15</td></tr>
 <tr><td><a href="htlc_offers/"><code>htlc_offers</code></a></td><td>Hash-locked escrows and swap offers for atomic swaps with other coins.</td><td class="num">5</td></tr>
-<tr><td><a href="key_rotation/"><code>key_rotation</code></a></td><td>Changing an account's key without changing its address.</td><td class="num">14</td></tr>
+<tr><td><a href="key_rotation/"><code>key_rotation</code></a></td><td>The rule for changing an account's key. Written and tested; not yet enforced by the node.</td><td class="num">14</td></tr>
 <tr><td><a href="keystore/"><code>keystore</code></a></td><td>Password-encrypted wallet files (<code>XCRENC03</code> / <code>XCRENC01</code>) and seeds that wipe themselves from memory.</td><td class="num">19</td></tr>
 <tr><td><a href="lanes_and_bundles/"><code>lanes_and_bundles</code></a></td><td>Payment lanes (several payers from one wallet at once) and bundles.</td><td class="num">20</td></tr>
 <tr><td><a href="legacy_and_vault/"><code>legacy_and_vault</code></a></td><td>On-chain Safety Vault digests, multi-recipient stealth-blinded Heartbeat Legacy Splits and ML-KEM-768 512-byte encrypted personal messages.</td><td class="num">19</td></tr>
 <tr><td><a href="light_client/"><code>light_client</code></a></td><td>A light client that follows the network's certified state with very little memory.</td><td class="num">2</td></tr>
 <tr><td><a href="limited_keys/"><code>limited_keys</code></a></td><td>Limited keys (<code>xcrlimitkey1_</code>) for apps and scripts, and covered fees.</td><td class="num">6</td></tr>
 <tr><td><a href="liquidity_pools/"><code>liquidity_pools</code></a></td><td>Liquidity pools and best-price swaps.</td><td class="num">13</td></tr>
+<tr><td><a href="metered_checks/"><code>metered_checks</code></a></td><td>Metered cheques (<code>xcrmeter1_</code>): a ceiling for a pump, charger or hotel that the payee can cash only up to the running total the payer's device signed.</td><td class="num">12</td></tr>
 <tr><td><a href="mnemonic/"><code>mnemonic</code></a></td><td>The 24 recovery words.</td><td class="num">6</td></tr>
 <tr><td><a href="multisig/"><code>multisig</code></a></td><td>k-of-n multisig wallets over the cold-transfer flow.</td><td class="num">6</td></tr>
 <tr><td><a href="node_update/"><code>node_update</code></a></td><td>Post-quantum signed multi-platform node release manifests (<code>XCR_NODE_RELEASE_V1</code>), <code>32 KiB</code> binary Merkle chunk proofs for P2P swarm distribution and deterministic canary rollout schedules.</td><td class="num">16</td></tr>

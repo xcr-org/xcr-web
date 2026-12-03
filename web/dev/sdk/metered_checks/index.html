@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gen:head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>xcr_sdk::metered_checks · Credits for developers</title>
+<meta name="description" content="Metered cheques (xcrmeter1_): a ceiling for a pump, charger or hotel that the payee can cash only up to the running total the payer's device signed.">
+<link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../shared/credits.css">
+<link rel="stylesheet" href="../../assets/dev.css">
+<script src="../../../shared/theme.js"></script>
+<script src="../../assets/dev.js" defer></script>
+<!-- /gen:head -->
+</head>
+<body data-root="../../">
+<!-- gen:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-switcher" aria-label="Credits sites">
+  <div class="container">
+    <a href="https://xcr-credits.com/">Product</a>
+    <a href="https://xcr-credits.org/">Project</a>
+    <a href="https://xcr-credits.dev/" aria-current="true">Developers</a>
+    <a href="https://xcr-credits.net/">Network</a>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../">
+      <img src="../../../shared/logo.svg" alt="" width="28" height="28">
+      <span>Credits</span><span class="site-name">Developers</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Safety</a><a href="../../accept-payments/">Payments</a><a href="../../sdk/" aria-current="true">Reference</a><a href="../../run-a-node/">Run a node</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192V40a88,88,0,0,1,0,176Z"/></svg></button>
+      <details class="mobile-nav">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></summary>
+        <nav class="mobile-nav-panel" aria-label="Main"><a href="../../how-it-works/">How it works</a><a href="../../quick-start/">Quick start</a><a href="../../building-safely/">Building safely</a><a href="../../accept-payments/">Accept payments</a><a href="../../sdk/" aria-current="true">SDK reference</a><a href="../../rpc/">RPC reference</a><a href="../../cli/">CLI reference</a><a href="../../run-a-node/">Run a node</a></nav>
+      </details>
+      <a class="btn btn-primary btn-sm" href="../../#hello">Start building</a>
+    </div>
+  </div>
+</header>
+<!-- /gen:header -->
+<div class="container">
+<div class="docs-layout">
+<!-- gen:sidebar -->
+<aside class="docs-nav" aria-label="Developer docs">
+  <div class="docs-search" data-search hidden>
+    <label for="docs-search-input" class="visually-hidden">Search the docs</label>
+    <div class="search"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="docs-search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results"></div>
+    <p id="docs-search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ul id="docs-search-results" class="search-results"></ul>
+  </div>
+  <details class="docs-menu" open>
+    <summary>Contents</summary>
+    <h4>Get started</h4>
+    <a href="../../how-it-works/">How it works</a>
+    <a href="../../quick-start/">Quick start</a>
+    <a href="../../building-safely/">Building safely</a>
+    <h4>Build</h4>
+    <a href="../../accept-payments/">Accept payments</a>
+    <h4>Reference</h4>
+    <a href="../../sdk/" aria-current="true">SDK reference</a>
+    <ul class="toc">
+      <li><a href="#main" aria-current="page">metered_checks</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#functions">Functions</a></li>
+    </ul>
+    <a href="../../rpc/">RPC reference</a>
+    <a href="../../cli/">CLI reference</a>
+    <h4>Operate</h4>
+    <a href="../../run-a-node/">Run a node</a>
+    <h4>Elsewhere</h4>
+    <a href="https://xcr-credits.net/">Network status</a>
+    <a href="https://github.com/xcr-org/xcr-core">Source code</a>
+  </details>
+</aside>
+<!-- /gen:sidebar -->
+<main id="main" class="docs-main" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">metered_checks</span></nav>
+<div class="prose wide">
+<h1><code>xcr_sdk::metered_checks</code></h1>
+<p class="lead">Metered cheques (<code>xcrmeter1_</code>): a ceiling for a pump, charger or hotel that the payee can cash only up to the running total the payer's device signed.</p>
+<p class="muted">Generated from <code>crates/xcr-sdk/src/metered_checks.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="MeteredCheckError">
+<h3><code>xcr_sdk::MeteredCheckError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum MeteredCheckError</code></pre>
+<p>Why a metered cheque, a reading, a cash or a cancel is refused.</p>
+<details class="members"><summary>Variants and methods (16)</summary><ul>
+<li><code>ZeroCeiling</code><br><span class="muted">The ceiling is zero.</span></li>
+<li><code>DrawerKeyMismatch</code><br><span class="muted">The drawer's key does not hash to the drawer's address.</span></li>
+<li><code>IdMismatch</code><br><span class="muted">The id is not the hash of the cheque's fields.</span></li>
+<li><code>BadDrawerSignature</code><br><span class="muted">The drawer's signature over the cheque is missing or wrong.</span></li>
+<li><code>MeterKeyIsPayee</code><br><span class="muted">The meter key is the payee's own key, so the payee could sign their own readings.</span></li>
+<li><code>Expired</code><br><span class="muted">The seal is dated after the cheque's expiry.</span></li>
+<li><code>NotThePayee</code><br><span class="muted">The key that signed the cash does not hash to the payee's address.</span></li>
+<li><code>BadPayeeSignature</code><br><span class="muted">The payee's signature over the cash is missing or wrong.</span></li>
+<li><code>ReadingForAnotherCheque</code><br><span class="muted">The reading names another cheque.</span></li>
+<li><code>BadReadingSignature</code><br><span class="muted">The reading is not signed by this cheque's meter key.</span></li>
+<li><code>ZeroAmount</code><br><span class="muted">The amount to take is zero.</span></li>
+<li><code>AboveReading</code><br><span class="muted">The amount to take is above the reading's running total.</span></li>
+<li><code>AboveCeiling</code><br><span class="muted">The amount to take is above the cheque's ceiling.</span></li>
+<li><code>ReadingWentDown</code><br><span class="muted">A new reading is below the last one signed.</span></li>
+<li><code>NotTheDrawer</code><br><span class="muted">The key that signed the cancel does not hash to the drawer's address.</span></li>
+<li><code>BadCancelSignature</code><br><span class="muted">The drawer's signature over the cancel is missing or wrong.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="MeteredCheck">
+<h3><code>xcr_sdk::MeteredCheck</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct MeteredCheck</code></pre>
+<p>A signed metered cheque (<code>xcrmeter1_&lt;hex&gt;</code>): a 194-byte body followed by the drawer's signature, which carries its own key bundle so the cheque verifies with no chain state.</p>
+<details class="members"><summary>Public fields and methods (19)</summary><ul>
+<li><code>pub check_id: Hash32</code></li>
+<li><code>pub drawer: Address</code></li>
+<li><code>pub drawer_pubkey: PublicKey</code></li>
+<li><code>pub payee: Address</code></li>
+<li><code>pub max_amount: Amount</code><br><span class="muted">The ceiling: the most the payee can ever take.</span></li>
+<li><code>pub expiry_unix: u64</code><br><span class="muted">The last moment a seal may cash the cheque.</span></li>
+<li><code>pub meter_pubkey: PublicKey</code><br><span class="muted">The key whose readings limit what the payee may take.</span></li>
+<li><code>pub salt: [u8; 16]</code></li>
+<li><code>pub drawer_sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub const PREFIX: &amp;'static str</code></li>
+<li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the fixed body before the drawer's signature.</span></li>
+<li><code>pub fn compute_id(drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: &amp;PublicKey, salt: &amp;[u8; 16]) -&gt; Hash32</code><br><span class="muted">The cheque's id: a hash of every field under the metered cheque's own domain.</span></li>
+<li><code>pub fn issue(drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: PublicKey, salt: [u8; 16]) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Writes and signs a metered cheque. No money moves and none is locked.</span></li>
+<li><code>pub fn verify(&amp;self) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Checks the cheque by itself: a ceiling above zero, the drawer's key, the id and the drawer's signature over the id.</span></li>
+<li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
+<li><code>pub fn decode_unverified(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads the layout of <code>Self::to_bytes</code> without checking anything it says. A caller that uses this must run <code>Self::verify</code> (or <code>check_metered_cash</code>, which does) before it trusts the result.</span></li>
+<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads and verifies a cheque.</span></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="MeterReading">
+<h3><code>xcr_sdk::MeterReading</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct MeterReading</code></pre>
+<p>A reading (<code>xcrreading1_&lt;hex&gt;</code>): the meter key's signature on a running total for one cheque. Readings only go up; the payee keeps the latest and may drop the others.</p>
+<details class="members"><summary>Public fields and methods (12)</summary><ul>
+<li><code>pub check_id: Hash32</code></li>
+<li><code>pub cumulative_amount: Amount</code><br><span class="muted">Everything owed so far, not the step since the last reading.</span></li>
+<li><code>pub meter_sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub const PREFIX: &amp;'static str</code></li>
+<li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the fixed body before the meter key's signature.</span></li>
+<li><code>pub const MAX_RAW_LEN: usize</code><br><span class="muted">Largest encoded reading (a hybrid signature with its key bundle).</span></li>
+<li><code>pub fn sign(meter_secret: &amp;[u8; 32], check: &amp;MeteredCheck, cumulative_amount: Amount, last_signed: Option&lt;Amount&gt;) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Signs the next reading with the meter key of <code>meter_secret</code>. <code>last_signed</code> is the total of the last reading this device signed for the cheque, if any: a lower total is refused, and so is one above the cheque's ceiling, which could never be cashed.</span></li>
+<li><code>pub fn verify_for(&amp;self, check: &amp;MeteredCheck) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Whether this reading is for <code>check</code> and signed by its meter key.</span></li>
+<li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
+<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads the layout of <code>Self::to_bytes</code>. The signature is checked against a cheque by <code>Self::verify_for</code>.</span></li>
+<li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
+<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="MeteredCash">
+<h3><code>xcr_sdk::MeteredCash</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct MeteredCash&lt;'a&gt;</code></pre>
+<p>A payee's request to cash a metered cheque, as a node receives it.</p>
+<details class="members"><summary>Public fields and methods (5)</summary><ul>
+<li><code>pub check: &amp;'a MeteredCheck</code></li>
+<li><code>pub reading: &amp;'a MeterReading</code><br><span class="muted">The reading the cash relies on: normally the latest the payee holds.</span></li>
+<li><code>pub amount: Amount</code><br><span class="muted">The amount the payee takes.</span></li>
+<li><code>pub payee_pubkey: &amp;'a PublicKey</code></li>
+<li><code>pub payee_sig: &amp;'a [u8]</code><br><span class="muted">The payee's signature over <code>metered_cash_digest</code>.</span></li>
+</ul></details>
+</article>
+<h2 id="functions">Functions</h2>
+<article class="ref-item" id="meter_keypair">
+<h3><code>xcr_sdk::meter_keypair</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn meter_keypair(meter_secret: &amp;[u8; 32]) -&gt; Keypair</code></pre>
+<p>The meter keypair for a 32-byte secret the payer's device made for one cheque. The secret reaches this function as an argument: this crate has no random generator.</p>
+</article>
+<article class="ref-item" id="meter_reading_digest">
+<h3><code>xcr_sdk::meter_reading_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn meter_reading_digest(check_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
+<p>The digest the meter key signs for a reading: this cheque, and the running total so far.</p>
+</article>
+<article class="ref-item" id="metered_cash_digest">
+<h3><code>xcr_sdk::metered_cash_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn metered_cash_digest(check_id: &amp;Hash32, amount_taken: Amount, reading_cumulative_amount: Amount) -&gt; Hash32</code></pre>
+<p>The digest the payee signs to cash: this cheque, the amount taken, and the running total of the reading the cash relies on.</p>
+</article>
+<article class="ref-item" id="metered_cancel_digest">
+<h3><code>xcr_sdk::metered_cancel_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn metered_cancel_digest(check_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<p>The digest the drawer signs to cancel a metered cheque that has not been cashed.</p>
+</article>
+<article class="ref-item" id="check_metered_cash">
+<h3><code>xcr_sdk::check_metered_cash</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_metered_cash(cash: &amp;MeteredCash&lt;'_&gt;, seal_time_unix: u64) -&gt; Result&lt;Amount, MeteredCheckError&gt;</code></pre>
+<p>Decides a cash at <code>seal_time_unix</code>, the time of the seal that runs it, and returns the amount the payee may be paid.</p>
+</article>
+<article class="ref-item" id="check_metered_cancel">
+<h3><code>xcr_sdk::check_metered_cancel</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_metered_cancel(check: &amp;MeteredCheck, drawer_pubkey: &amp;PublicKey, drawer_sig: &amp;[u8]) -&gt; Result&lt;(), MeteredCheckError&gt;</code></pre>
+<p>Decides a cancel: the cheque is genuine and the cancel is signed by its drawer. A cancel is allowed at any time, including after expiry.</p>
+</article>
+<article class="ref-item" id="sign_metered_cash">
+<h3><code>xcr_sdk::sign_metered_cash</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_metered_cash(payee_master_seed: &amp;[u8; 32], check: &amp;MeteredCheck, reading: &amp;MeterReading, amount: Amount) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), MeteredCheckError&gt;</code></pre>
+<p>Signs a cash as the payee: <code>amount</code> against <code>reading</code>. Refuses what a node would refuse for the amount, so a payee learns it before sending anything.</p>
+</article>
+<article class="ref-item" id="sign_metered_cancel">
+<h3><code>xcr_sdk::sign_metered_cancel</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_metered_cancel(drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (PublicKey, Vec&lt;u8&gt;)</code></pre>
+<p>Signs a cancel as the drawer. Returns the drawer's key and the signature.</p>
+</article>
+</div>
+</main>
+</div>
+</div>
+<!-- gen:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://xcr-credits.com/"><img src="../../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+      </div>
+      <div>
+        <h4>Credits sites</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/">Product</a></li>
+          <li><a href="https://xcr-credits.org/">Project</a></li>
+          <li><a href="https://xcr-credits.dev/">Developers</a></li>
+          <li><a href="https://xcr-credits.net/">Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="https://xcr-credits.org/security/">Security</a></li>
+          <li><a href="https://xcr-credits.org/licence/">Licence</a></li>
+          <li><a href="https://xcr-credits.org/brand/">Brand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="https://xcr-credits.com/help/">Help centre</a></li>
+          <li><a href="https://github.com/xcr-org/xcr-core">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Credits contributors. Software under Apache-2.0. No trackers, no cookies.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

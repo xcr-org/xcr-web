@@ -202,7 +202,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <p><code>xcr-net</code> is licensed under Apache-2.0, like every crate in <code>xcr-core</code>; see <a href="../sdk/#licence">Licence</a>.</p>
 <h3 id="node-requests">Requests</h3>
 <!-- gen:rpc-node-requests -->
-<p class="ref-count">109 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
+<p class="ref-count">110 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
 <div class="table-scroll"><table class="ref-table">
 <thead><tr><th scope="col">Tag</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead>
 <tbody>
@@ -315,6 +315,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <tr id="req-RegisterCopilot"><td class="num">202</td><td><code>RegisterCopilot</code><br><span class="muted">The owner registers, replaces or removes (<code>copilot: None</code>) the co-pilot of their cancellable sends (<code>xcr_sdk::cancel_copilot</code>, <code>tag 202</code>). <code>tx_id</code> is the signed id. Removing or replacing a co-pilot in force takes effect only after the network's longest cancel window.</span></td><td><code>tx_id: Hash32</code> <code>owner: Address</code> <code>owner_pubkey: PublicKey</code> <code>copilot: Option&lt;PublicKey&gt;</code> <code>effective_from_unix: u64</code> <code>fee: Amount</code> <code>salt: [u8; 16]</code> <code>sig: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-CopilotCancelSend"><td class="num">203</td><td><code>CopilotCancelSend</code><br><span class="muted">The sender's co-pilot cancels a cancellable send inside its window (<code>tag 203</code>). Only the key stored on the send as the sender's co-pilot when it was made counts, and the money goes back to the sender and nowhere else.</span></td><td><code>send_id: Hash32</code> <code>sender: Address</code> <code>copilot_pubkey: PublicKey</code> <code>sig: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-GetCopilot"><td class="num">204</td><td><code>GetCopilot</code><br><span class="muted">An owner's registered co-pilot (read-only, <code>tag 204</code>), answered with <code>NodeRpcResponse::CopilotStatus</code>.</span></td><td><code>owner: Address</code></td></tr>
+<tr id="req-CashOrCancelMeteredCheck"><td class="num">205</td><td><code>CashOrCancelMeteredCheck</code><br><span class="muted">Cashes or cancels a metered cheque (<code>xcr_sdk::metered_checks</code>, <code>tag 205</code>).</span></td><td><code>is_cancel: bool</code> <code>check_bytes: Vec&lt;u8&gt;</code> <code>check_id: Hash32</code> <code>actor_pubkey: PublicKey</code> <code>actual_amount: Amount</code> <code>reading_amount: Amount</code> <code>reading_sig: Vec&lt;u8&gt;</code> <code>actor_sig: Vec&lt;u8&gt;</code></td></tr>
 </tbody>
 </table></div>
 <!-- /gen:rpc-node-requests -->
