@@ -34,7 +34,7 @@ Tokens live in `crates/xcr-ui/src/tokens.rs` (apps) and `web/shared/credits.css`
 | `brand-teal` | `#1888b8` | gradient start: the top of the logo's outer shield |
 | `brand-blue` | `#094d8e` | gradient end: the bottom of the logo's outer shield |
 | `brand-gradient` | vertical, `brand-teal` at the top → `brand-blue` | balance card, website heroes, app icon. One gradient surface per screen at most |
-| `accent-yellow` | `#ffffff` | the one call to action on a gradient, a white button with `#0b5eaa` text (the name is historical) |
+| `accent-cta` | `#ffffff` | the call-to-action accent: the one call to action on a gradient, a white button with `accent-cta-text` (`#0b5eaa`) text |
 
 ### The mark
 

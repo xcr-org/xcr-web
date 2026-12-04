@@ -29,8 +29,8 @@
   --brand-teal: #1888b8;
   --brand-blue: #094d8e;
   --brand-gradient: linear-gradient(180deg, var(--brand-teal) 0%, var(--brand-blue) 100%);
-  --accent-yellow: #ffffff;
-  --accent-yellow-text: #0b5eaa;
+  --accent-cta: #ffffff;
+  --accent-cta-text: #0b5eaa;
 
   --primary: #0b5eaa;
   --primary-hover: #094d8e;
@@ -379,8 +379,8 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 .btn-outline:hover { background: var(--surface-sunken); color: var(--text); }
 .btn-ghost { background: transparent; color: var(--text-muted); }
 .btn-ghost:hover { background: var(--surface-sunken); color: var(--text); }
-.btn-yellow { background: var(--accent-yellow); color: var(--accent-yellow-text); }
-.btn-yellow:hover { background: #e8f0f9; color: #094d8e; }
+.btn-cta { background: var(--accent-cta); color: var(--accent-cta-text); }
+.btn-cta:hover { background: #e8f0f9; color: #094d8e; }
 .btn-on-gradient { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 .btn-on-gradient:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
 .btn-lg { min-height: 52px; padding: 0 var(--space-6); font-size: 1rem; border-radius: 10px; }
