@@ -227,6 +227,7 @@
 <li><strong>When it starts:</strong> once the network passes objective thresholds of at least 10,000 independent compute nodes, 500 autonomous systems and 43,200 epochs of deep liquidity.</li>
 <li><strong>What it adds:</strong> <code>EpochLifecycleEngine</code> enables over-collateralised <code>ReserveVault</code>s, minted at no less than 200% collateral and liquidated at 150%. These rules are implemented and tested in <code>xcr-consensus</code>; the node does not enable them today.</li>
 <li><strong>How it's steered:</strong> an integer <code>PidRateController</code> tracks a trimmed-median price index of nine pillars.</li>
+<li><strong>Software releases:</strong> at the same thresholds the release keyholders retire, and new releases install only when 85% of the network's compute signals for them (<a href="../upgrades/">UPGRADES.md</a> §11; specified, not yet active).</li>
 </ul></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
