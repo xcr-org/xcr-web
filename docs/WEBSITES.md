@@ -37,7 +37,7 @@ web/
 Primary action: **Get Credits** (download).
 
 - **Home:** hero on the brand gradient ("Digital cash that's private, instant and yours"), the apps with real screenshots, what you can do (send and receive, swap, earn with your computer, the Safety Vault, pay and get paid, do things together), safety in plain words, a short "how it works", download again.
-- **Download:** Credits Desktop (Windows, macOS, Linux) with checksums and signature instructions, auto-detecting the visitor's platform, and the status of the Android and iPhone apps, which are not in the stores yet.
+- **Download:** Credits Desktop (Windows, Linux) with checksums and signature instructions, auto-detecting the visitor's platform, and "coming soon" cards for Mac, Android and iPhone, which are not released until each has been fully tested.
 - **Features:** one page per home in the app (Pay, Trade, Grow, Together, Ownership, Family and recovery, Security), written for people, not engineers. A feature that exists only in the command line or SDK is not described as an app feature.
 - **Help centre:** getting started, backing up and restoring, fees, safety and scams, troubleshooting, contact.
 - **Safety:** how the Safety Vault, review sheets and cancellable sends protect you; how to spot scams.

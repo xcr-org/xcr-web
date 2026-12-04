@@ -60,6 +60,17 @@
           <h3>Mainnet genesis</h3>
           <div class="card">
             <p>Epoch 0 of <code>xcr-mainnet-2027</code>. Mainnet opens on 1 January 2027 at 00:00 UTC, or earlier if the network is ready. Until then, mainnet nodes wait in standby so no work can be done ahead of time. At launch, the first Bitcoin block mined at or after the launch time seeds the first epoch, with circulating supply at exactly zero. Until that moment, anything live is the practice network.</p>
+            <p>At launch, Credits ships as nodes (<code>xcr-node</code> for Linux), Credits Desktop for Windows and Linux, and the command-line tools for Windows and Linux. Fewer platforms at the start means a sooner launch, and nobody relies on an app that hasn&#39;t been fully tested.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="icon-tile">{{icon:device-mobile}}</span>
+        <div>
+          <div class="when">After launch, no date given</div>
+          <h3>Credits for Mac, iPhone and Android <span class="chip">{{icon:clock}}Coming soon</span></h3>
+          <div class="card">
+            <p>The apps for macOS, iPhone and iPad, and Android are built in the open and keep gaining features alongside the desktop app, but they are not released until each has been fully tested. Developers can build them from source today: <a href="https://github.com/xcr-org/xcr-desktop">xcr-desktop</a> (macOS), <a href="https://github.com/xcr-org/xcr-ios">xcr-ios</a> and <a href="https://github.com/xcr-org/xcr-android">xcr-android</a>.</p>
           </div>
         </div>
       </li>
@@ -69,7 +80,7 @@
           <div class="when">No date given</div>
           <h3>Newer features in the apps <span class="chip">{{icon:clock}}Private balance still to come</span></h3>
           <div class="card">
-            <p>Metered cheques, pledges paid in stages, cash links with a PIN, group tabs for splitting costs, estate cards, the new-recipient shield and co-pilot, and Silent SOS now have screens in both Credits Desktop and Credits Mobile. The private balance is still used from the command-line wallet and the SDK; the apps don't have a screen for it yet. The gateway's paid streams and micropass are available to developers.</p>
+            <p>Metered cheques, pledges paid in stages, cash links with a PIN, group tabs for splitting costs, estate cards, the new-recipient shield and co-pilot, and Silent SOS now have screens in both Credits Desktop and Credits Mobile (coming soon). The private balance is still used from the command-line wallet and the SDK; the apps don't have a screen for it yet. The gateway's paid streams and micropass are available to developers.</p>
             <p class="muted">Key rotation is specified and has a reserved place in the rules, but no node applies it, so it is not available. <a href="https://xcr-credits.dev/sdk/">SDK reference</a></p>
           </div>
         </div>
@@ -124,6 +135,8 @@
           <tr><td><a href="{{root}}upgrades/#6-what-mainnet-doesnt-have-coin-weighted-parameter-voting">Advisory polls</a></td><td><span class="chip">{{icon:info}}Practice network only</span></td><td>Results are never applied on any network. Mainnet refuses them.</td></tr>
           <tr><td><a href="{{root}}upgrades/#9-status">Signed desktop and node update manifests</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Desktop, node and <code>xcr-cli release-verify</code> require a classical and a post-quantum signature. The post-quantum release key must be pinned before the next release.</td></tr>
           <tr><td><a href="{{root}}security/#4-verifying-the-code">External audit</a></td><td><span class="chip warning">{{icon:clock}}Not done yet</span></td><td>Recommended as value on mainnet grows.</td></tr>
+          <tr><td><a href="https://xcr-credits.com/download/">Apps at launch</a></td><td><span class="chip success">{{icon:check-circle}}Ready</span></td><td>Nodes on Linux; Credits Desktop and the command-line tools on Windows and Linux.</td></tr>
+          <tr><td><a href="https://xcr-credits.com/download/">Credits for Mac, iPhone and Android</a></td><td><span class="chip">{{icon:clock}}Coming soon</span></td><td>Built in the open; released once fully tested.</td></tr>
           <tr><td><a href="{{root}}security/#3-threats-and-mitigations">Catch-up sync verification</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Sync chunks are checked against ledger state roots and compute-share proofs; peers that don't match are rejected.</td></tr>
         </tbody>
       </table>

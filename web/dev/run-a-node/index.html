@@ -93,7 +93,7 @@
 
 <h2 id="requirements">What you need</h2>
 <ul>
-<li><strong>A computer that stays on</strong>, running Linux, macOS or Windows. Each release has a node-only download for Linux on x86-64 and ARM64; the macOS and Windows builds come in the tools archive that the <a href="../quick-start/#install">installer</a> uses. No minimum hardware is published yet.</li>
+<li><strong>A computer that stays on</strong>, running Linux or Windows. Each release has a node-only download for Linux on x86-64 and ARM64; the Windows build comes in the tools archive that the <a href="../quick-start/#install">installer</a> uses. Prebuilt macOS binaries are coming soon; on a Mac, build from source for now. No minimum hardware is published yet.</li>
 <li><strong>A reachable UDP port</strong> so other nodes can talk to yours: 9501 on the practice network, 9500 on mainnet. Open it in your firewall and forward it on your router if you're behind one.</li>
 <li><strong>Disk space for the data directory</strong>, which holds the ledger's write-ahead log (<code>credit.wal</code>). It grows with the network; <a href="#maintain"><code>compact-wal</code></a> shrinks it.</li>
 <li><strong>CPU time.</strong> Compute shares use half your cores by default, leaving the rest for checking proofs and signatures. A graphics card, if the node finds one, helps with proofs only while there are transactions to prove.</li>
@@ -106,7 +106,7 @@ curl -fsSLO https://github.com/xcr-org/xcr-core/releases/download/v0.5.2-testnet
 sha256sum -c xcr-node-linux-x86_64.tar.gz.sha256
 tar -xzf xcr-node-linux-x86_64.tar.gz
 ./xcr-node --version</code></pre></div>
-<p>Only continue if <code>sha256sum</code> prints <code>OK</code>. The archive holds <code>xcr-node</code> and its licence. For macOS or Windows, or to get <code>xcr-cli</code> too, use the installer or a source build from the <a href="../quick-start/#install">Quick start</a>.</p>
+<p>Only continue if <code>sha256sum</code> prints <code>OK</code>. The archive holds <code>xcr-node</code> and its licence. For Windows, or to get <code>xcr-cli</code> too, use the installer; on a Mac, use a source build from the <a href="../quick-start/#install">Quick start</a>.</p>
 
 <h2 id="practice">Join the practice network</h2>
 <div class="code-block"><pre><code>./xcr-node peer --testnet --bind 0.0.0.0:9501 --data-dir ./my-testnet-node</code></pre></div>
