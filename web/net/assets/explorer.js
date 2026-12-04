@@ -2,7 +2,7 @@
 
 // xcr-credits.net explorer: search results and aggregate network totals (zero device listings).
 import { classify, inspect, LOOKUPS_AVAILABLE } from "./data.js";
-import { $, el, icon, fill, fmtInt, fmtAmount, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, utc, ago, longDate, plainRow, privateValue } from "./ui.js";
+import { $, el, icon, fill, showTileWhen, fmtInt, fmtAmount, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, utc, ago, longDate, plainRow, privateValue } from "./ui.js";
 
 const params = new URLSearchParams(location.search);
 const query = classify(params.get("q"));
@@ -172,6 +172,7 @@ function render(s) {
   renderHealth(s);
   fill("epoch", fmtInt(s.epoch));
   fill("tx-count", fmtInt(s.finalizedTx));
+  showTileWhen("tx-count", s.finalizedTx > 0);
   fill("supply", ...amountNodes(s.supply));
   fill("burned", ...amountNodes(s.burned));
   fill("state-root", s.stateRoot ? hashNode(s.stateRoot) : "Offline");

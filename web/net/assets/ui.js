@@ -69,6 +69,15 @@ export function fill(name, ...content) {
   }
 }
 
+// A stat tile whose counter is still zero reads as "broken" on a new network, so it stays out of
+// sight until the first one is counted. The tile's row closes up around it.
+export function showTileWhen(name, show) {
+  for (const node of $$(`[data-live="${name}"]`)) {
+    const tile = node.closest(".stat");
+    if (tile) tile.hidden = !show;
+  }
+}
+
 export function amountNodes(s) {
   if (s === null) return ["–"];
   const a = splitAmount(s);

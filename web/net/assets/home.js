@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // xcr-credits.net home: network health, aggregate network totals, latest epoch, and mainnet countdown.
-import { fill, fmtInt, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, longDate, $$ } from "./ui.js";
+import { fill, showTileWhen, fmtInt, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, longDate, $$ } from "./ui.js";
 
 let genesis = new Date("2027-01-01T00:00:00Z");
 
@@ -13,6 +13,7 @@ function render(s) {
   fill("supply", ...amountNodes(s.supply));
   fill("burned", ...amountNodes(s.burned));
   fill("tx-count", fmtInt(s.finalizedTx));
+  showTileWhen("tx-count", s.finalizedTx > 0);
   fill("state-root", s.stateRoot ? hashNode(s.stateRoot) : "Offline");
   fill("consensus-chip", s.online
     ? (s.synced ? statusChip("ok", "In sync") : statusChip("warn", "Syncing"))

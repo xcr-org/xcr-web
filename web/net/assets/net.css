@@ -389,3 +389,7 @@ pre { white-space: pre-wrap; word-break: break-all; }
 .node-list .list-row { flex-wrap: wrap; }
 .node-list .list-row > div:nth-child(2) { flex: 1 1 180px; min-width: 0; }
 .node-list code { word-break: break-all; }
+
+/* Stat tiles share a row evenly however many are showing (a zero counter stays hidden). */
+.stat-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.data-note > .i { display: inline-block; vertical-align: -2px; margin-right: 4px; color: var(--success); }

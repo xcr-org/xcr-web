@@ -192,7 +192,7 @@
     <div class="live-only">
       <section class="net-section" aria-labelledby="overview-title">
         <h2 id="overview-title" class="section-title">The network in numbers</h2>
-        <div class="grid grid-3">
+        <div class="grid stat-row">
           <div class="stat">
             <div>
               <div class="stat-label">Transactions confirmed</div>
@@ -247,19 +247,11 @@
                 <dd><span data-live="consensus-chip"><span class="chip skeleton">Checking</span></span></dd>
               </div>
             </dl>
+            <p class="data-note mt-4"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock"/></svg> Payments are private, so this site shows network totals only, never individual payments.</p>
           </section>
         </div>
 
         <div class="grid">
-          <section class="card" aria-labelledby="tx-title">
-            <div class="card-head"><h3 id="tx-title">Latest payments</h3></div>
-            <div class="empty">
-              <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock"/></svg></span>
-              <h4 class="mb-0">Private by design</h4>
-              <p>This site publishes aggregate totals only. It doesn't list individual payments.</p>
-            </div>
-          </section>
-
           <section class="card" aria-labelledby="mainnet-title">
             <div class="card-head"><h3 id="mainnet-title">Earliest mainnet launch in the current release</h3></div>
             <dl class="countdown" data-countdown aria-describedby="genesis-note">
