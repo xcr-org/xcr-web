@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Privacy specification · Credits Project</title>
-<meta name="description" content="How Credits keeps payments private, and how people can still show a shop or an auditor what it needs: stealth addresses, the private pool, proofs and receipts.">
+<meta name="description" content="How Credits keeps payments private while letting you show a shop or an auditor what it needs: stealth addresses, the private pool and receipts.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/shared/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/credits.css">
@@ -84,8 +84,8 @@
 </nav>
 <article class="prose doc">
 <figure class="screen-crop doc-banner"><img src="/shared/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" decoding="async"></figure>
-<h1 id="credits-xcr-privacy-and-compliance-specification">Credits (<code>XCR</code>) Privacy and Compliance Specification <a class="heading-anchor" href="#credits-xcr-privacy-and-compliance-specification" aria-label="Link to this section">#</a></h1>
-<p><strong>Version:</strong> 0.4 (November 2026) · <strong>Crates:</strong> <code>xcr-crypto</code>, <code>xcr-zk</code>, <code>xcr-stark</code>, <code>xcr-sdk</code></p>
+<h1 id="credits-xcr-privacy-and-compliance-specification">Credits (<code>XCR</code>) privacy and compliance specification <a class="heading-anchor" href="#credits-xcr-privacy-and-compliance-specification" aria-label="Link to this section">#</a></h1>
+<p><strong>Version:</strong> 0.4 (December 2026) · <strong>Crates:</strong> <code>xcr-crypto</code>, <code>xcr-zk</code>, <code>xcr-stark</code>, <code>xcr-sdk</code>, <code>xcr-wallet</code></p>
 <p>This specification describes how Credits keeps everyday payments private, and how users can still show a regulated merchant or institution what it needs to know without giving anyone standing access to their finances.</p>
 <hr>
 <h2 id="1-the-principle-everyday-privacy-that-works-with-commerce">1. The principle: everyday privacy that works with commerce <a class="heading-anchor" href="#1-the-principle-everyday-privacy-that-works-with-commerce" aria-label="Link to this section">#</a></h2>
@@ -96,8 +96,8 @@
 </ol>
 <p>Regulated merchants, employers and institutions, for their part, often need assurance that a payment isn't from stolen or sanctioned funds. Credits serves both:</p>
 <ul>
-<li><strong>The base layer is private by default</strong> and has no <code>freeze()</code> or <code>blacklist()</code> keys.</li>
-<li><strong>Users prove what's needed, when it's needed.</strong> A zero-knowledge Proof of Innocence shows that funds didn't come from flagged sources, without revealing balances, counterparties or identity. Viewing keys let a user show an auditor their history, by choice.</li>
+<li><strong>The base layer offers private payments</strong> (stealth addresses, section 2, and a shielded pool, section 3) and has no <code>freeze()</code> or <code>blacklist()</code> keys.</li>
+<li><strong>Users prove what's needed, when it's needed.</strong> A Proof of Innocence (section 4) shows that funds come from a published set of clean deposits, without revealing balances, counterparties or identity. Viewing keys let a user show an auditor their history, by choice.</li>
 </ul>
 <p>The regulatory side of this is covered in <a href="https://github.com/xcr-org/xcr-core/blob/main/docs/FINANCIAL_REGULATION.md">FINANCIAL_REGULATION.md</a>.</p>
 <hr>
@@ -124,7 +124,7 @@
 <li><strong>Balance</strong> (<code>ConfidentialTransferProof</code>). Validators check that value is conserved directly on the commitments, with a Schnorr proof on <math><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math>:</li>
 </ol>
 <div class="math-block"><math display="block"><semantics><mrow><mo>∑</mo><msub><mi>C</mi><mrow><mtext>in</mtext></mrow></msub><mo>−</mo><mo>∑</mo><msub><mi>C</mi><mrow><mtext>out</mtext></mrow></msub><mo>−</mo><mtext>fee</mtext><mo>⋅</mo><mi>B</mi><mo>=</mo><msub><mi>r</mi><mrow><mtext>excess</mtext></mrow></msub><mo>⋅</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">\sum C_{\text{in}} - \sum C_{\text{out}} - \text{fee} \cdot B = r_{\text{excess}} \cdot H</annotation></semantics></math></div>
-<p>Ordinary fast-path payments also show their amount in clear. Hiding sender, recipient and amount together is what the shielded pool is for.</p>
+<p>An ordinary fast-path payment (<code>FastTransfer</code>) names its sender and shows its amount in clear; its stealth address hides the recipient. Hiding sender, recipient and amount together is what the shielded pool is for.</p>
 <hr>
 <h2 id="3-the-shielded-pool-xcr-stark">3. The shielded pool (<code>xcr-stark</code>) <a class="heading-anchor" href="#3-the-shielded-pool-xcr-stark" aria-label="Link to this section">#</a></h2>
 <p>For users who want sender, recipient and amount all hidden, with protection that survives quantum computers:</p>
@@ -149,17 +149,16 @@ The proof is bound to the rest of the transaction, so it is also the spend autho
 <li><strong>Scanning.</strong> A wallet trial-decrypts each note with its incoming viewing key, on every core, so no node learns which notes are the wallet's. It keeps an encrypted cache of what it has scanned, so later scans fetch only new notes.</li>
 <li><strong>Turnstile.</strong> The pool's public balance limits every withdrawal, so even a forged proof couldn't take out more than went in.</li>
 </ul>
-<p>This pool has <strong>not yet been externally audited</strong>.</p>
+<p>The pool is live in the code and has no deposit cap. <code>xcr-stark</code> has <strong>not yet been externally audited</strong>.</p>
 <hr>
 <h2 id="4-proofs-of-innocence-privacy-pools">4. Proofs of Innocence (Privacy Pools) <a class="heading-anchor" href="#4-proofs-of-innocence-privacy-pools" aria-label="Link to this section">#</a></h2>
 <p>When paying a regulated merchant, payroll provider or institution:</p>
 <ol>
 <li><strong>Clean-deposit sets, published at the edge.</strong> Compliance groups, security researchers or regional institutions publish Merkle roots <math><semantics><mrow><msub><mi>R</mi><mrow><mtext>clean</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\text{clean}}</annotation></semantics></math> of deposits they consider clean, excluding known theft or ransomware proceeds. Validators stay neutral: only the receiving party checks the root.</li>
-<li><strong>The proof</strong> (<code>ProofOfInnocence</code>).
+<li><strong>The proof.</strong> The code has two forms.
 <ul>
-<li>The sender's wallet proves, on the device, that its funds come from a commitment in <math><semantics><mrow><msub><mi>R</mi><mrow><mtext>clean</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\text{clean}}</annotation></semantics></math>. It also produces a domain-separated nullifier so the proof can't be reused.</li>
-<li><strong>Shared with the recipient:</strong> the clean-set root, the nullifier, a tag binding the proof to the transaction, and the proof <math><semantics><mrow><mtext>\pi</mtext></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</li>
-<li><strong>Kept private:</strong> which deposit in the set was used, the wallet's balances and its history.</li>
+<li><strong>Membership proof</strong> (<code>xcr_zk::ProofOfInnocence</code>), which the SDK attaches to a fast-path payment (<code>build_fast_payment</code>). The sender's wallet shows, on the device, that a blinded commitment is a leaf of <math><semantics><mrow><msub><mi>R</mi><mrow><mtext>clean</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\text{clean}}</annotation></semantics></math>, and produces a domain-separated nullifier and a tag binding the proof to the transaction, so the proof can't be reused. The recipient receives the clean-set root, the nullifier, the binding tag, the blinded commitment and its Merkle path. The path shows which leaf of the set was used; the commitment hides the amount, and the wallet's balances and history stay private.</li>
+<li><strong>Zero-knowledge proof</strong> (<code>xcr_stark::CleanOriginProof</code>), for shielded-pool notes. A STARK shows that the prover holds a note whose commitment is in <math><semantics><mrow><msub><mi>R</mi><mrow><mtext>clean</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">R_{\text{clean}}</annotation></semantics></math> and binds an exclusion nullifier to the transaction, without revealing the note, its position, its value or its owner. The recipient receives only the root, the exclusion nullifier and the binding tag. This proof is implemented and tested in <code>xcr-stark</code>; the wallet and CLI do not yet produce it.</li>
 </ul></li>
 </ol>
 <hr>
@@ -201,7 +200,8 @@ The proof is bound to the rest of the transaction, so it is also the spend autho
 <li><strong>Assets.</strong> Each public pocket counted signs an ownership proof (<code>xcrown1_</code>, hybrid Schnorr + ML-DSA-65) over a challenge naming the report, the liability root and the asset total <code>A</code>, so a proof can't be reused in another report. Pocket balances are public.</li>
 <li><strong>Surplus.</strong> A Bulletproof over <code>A·B − C_L</code>, which commits to <code>A − L</code> with blinding <code>−Σ r_i</code>, shows <code>A ≥ L</code>.</li>
 </ol>
-<p>A verifier checks every range proof (batched), rebuilds the tree, checks each ownership proof against the challenge, reads each pocket's balance from a node (it must still hold at least what was counted), and checks the surplus proof. Each customer receives an entry (<code>xcrreserve1_</code>) opening their own leaf and checks it is in the report as stated.</p>
+<p>A verifier checks every range proof (batched), rebuilds the tree, checks each ownership proof against the challenge, reads each pocket's balance from a node (it must still hold at least what was counted), and checks the surplus proof.</p>
+<p>Each customer receives an entry (<code>xcrreserve1_</code>) opening their own leaf, and checks it against what they know themselves: their customer id at the business and the least they are owed (<code>check_entry</code>). The leaf's tag is recomputed from the id the customer supplies, not one written in the entry, the leaf's commitment must open to the entry's balance, and that balance must be at least what the customer expects. An entry made for another customer, or one that counts less, is refused, so one leaf can't be handed to many customers. The verifier also refuses a report in which a customer tag or a pocket appears twice.</p>
 <ul>
 <li><strong>Kept private:</strong> every customer's balance and identity, and the total owed (so also the surplus).</li>
 <li><strong>Shown:</strong> the pockets counted and their balances (public on chain anyway), and the number of leaves (padding can blur it).</li>
@@ -218,7 +218,7 @@ The proof is bound to the rest of the transaction, so it is also the spend autho
     <div class="footer-grid">
       <div>
         <a class="brand" href="../../"><img src="/shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027. Until then, anything live is the practice network.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced. Until then, anything live is the practice network.</p>
       </div>
       <div>
         <h2 class="footer-title">Credits sites</h2>
