@@ -133,30 +133,25 @@ nav:
       </div>
     </section>
 
-    <section class="section alt" aria-labelledby="apps-title">
+    <section class="section alt apps-showcase" aria-labelledby="apps-title">
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow">The apps</span>
           <h2 id="apps-title">On your phone and your computer</h2>
-          <p class="lead-muted">The same 24 words open your wallet in every Credits app.</p>
+          <p>The same 24 words open your wallet in every Credits app. Practice money has no value, so you can learn safely before mainnet opens.</p>
         </div>
-        <ul class="platforms">
-          <li class="card"><span class="icon-tile">{{i:windows-logo}}</span><div><h3>Windows</h3><p class="chip success">{{i:check-circle}}Ready to try</p></div></li>
-          <li class="card"><span class="icon-tile">{{i:linux-logo}}</span><div><h3>macOS and Linux</h3><p class="chip success">{{i:check-circle}}Ready to try</p></div></li>
-          <li class="card"><span class="icon-tile">{{i:android-logo}}</span><div><h3>Android</h3><p class="chip">{{i:clock}}Store review</p></div></li>
-          <li class="card"><span class="icon-tile">{{i:apple-logo}}</span><div><h3>iPhone</h3><p class="chip">{{i:clock}}Store review</p></div></li>
+        <div class="apps-stage">
+          <figure class="desktop-frame"><div class="desktop-bar" aria-hidden="true"><span></span><span></span><span></span></div><img class="only-light" src="{{root}}img/desktop-home-light.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"><img class="only-dark" src="{{root}}img/desktop-home-dark.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"></figure>
+          {{shot:vault|The Safety Vault in the phone app: 290.00 XCR saved, and a withdrawal that can still be cancelled|device device-sm apps-phone}}
+        </div>
+        <ul class="platform-strip" aria-label="Where Credits runs">
+          <li>{{i:windows-logo}}<span><strong>Windows</strong> Ready to try</span></li>
+          <li>{{i:desktop}}<span><strong>macOS and Linux</strong> Ready to try</span></li>
+          <li>{{i:android-logo}}<span><strong>Android</strong> In store review</span></li>
+          <li>{{i:apple-logo}}<span><strong>iPhone</strong> In store review</span></li>
         </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="band gradient-deep center">
-          <h2 id="cta-title">Try Credits on the practice network</h2>
-          <p>Practice money has no value, so you can learn safely. Mainnet opens when the network is ready; the date will be announced.</p>
-          <div class="row">
-            <a class="btn btn-yellow btn-lg" href="download/">{{i:download-simple}}Get Credits</a>
-          </div>
+        <div class="row apps-actions">
+          <a class="btn btn-primary btn-lg" href="download/">{{i:download-simple}}Get Credits</a>
         </div>
       </div>
     </section>

@@ -380,3 +380,38 @@ html { scroll-padding-top: 92px; }
 .page-head .head-shot { width: min(100%, 200px); }
 /* The glow behind phone frames may reach past the screen edge; clip it without making a scroller. */
 main { overflow-x: clip; }
+
+/* ---------- The apps: Credits Desktop in a window, the phone app beside it ---------- */
+.desktop-frame {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 48px rgba(9, 30, 66, 0.16);
+}
+.desktop-frame img { width: 100%; height: auto; }
+.desktop-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+.desktop-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); opacity: 0.5; }
+.apps-stage { position: relative; max-width: 980px; margin: 0 auto; padding-right: 0; }
+.apps-stage .desktop-frame { width: 100%; }
+.apps-stage .apps-phone { position: absolute; right: -3%; bottom: -10%; width: 23%; min-width: 120px; padding: 6px; border-radius: 30px; }
+.apps-stage .apps-phone img { border-radius: 25px; }
+.apps-stage .apps-phone::before { display: none; }
+@media (max-width: 639px) {
+  .platform-strip { margin-top: var(--space-10); }
+  .apps-stage .apps-phone { position: relative; right: auto; bottom: auto; width: 46%; margin: calc(var(--space-10) * -1) auto 0; }
+}
+.platform-strip {
+  list-style: none;
+  margin: calc(var(--space-20) + var(--space-10)) auto 0;
+  padding: 0;
+  max-width: 980px;
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.platform-strip li { display: flex; gap: var(--space-3); align-items: center; font-size: 0.9375rem; color: var(--text-muted); }
+.platform-strip li > svg { width: 24px; height: 24px; flex: none; color: var(--text); }
+.platform-strip strong { display: block; color: var(--text); font-weight: 600; }
+.apps-actions { justify-content: center; margin-top: var(--space-8); }
+.download-shot { max-width: 880px; margin: var(--space-6) 0 var(--space-8); }
