@@ -698,6 +698,60 @@ fn resolve_source_path(path: &str) -> PathBuf {
     }
 }
 
+/// The crates of xcr-core's workspace, from the `members` list of its `Cargo.toml`.
+fn core_crates() -> Vec<String> {
+    let path = core_root().join("Cargo.toml");
+    let manifest = fs::read_to_string(&path).unwrap_or_else(|e| die(&format!("{}: {e}", path.display())));
+    let start = manifest.find("members = [").unwrap_or_else(|| die("xcr-core Cargo.toml: no workspace members"));
+    let end = start + manifest[start..].find(']').unwrap_or_else(|| die("xcr-core Cargo.toml: unterminated members"));
+    manifest[start..end]
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix("\"crates/"))
+        .map(|l| l.trim_end_matches(',').trim_end_matches('"').to_owned())
+        .collect()
+}
+
+/// Every "<number> crates" (also "<number> Rust crates", "<number> workspace crates") in this
+/// repository's README, docs and site files must give xcr-core's true crate count, so a page
+/// can't keep an old number after core gains a crate. The generated org pages take their
+/// numbers from xcr-core's documents, which xcr-core's own tests keep right.
+fn crate_count_errors(n: usize) -> Vec<String> {
+    let mut errs = Vec::new();
+    let mut files = vec![PathBuf::from("README.md")];
+    let mut dirs = vec![PathBuf::from("docs"), PathBuf::from("web")];
+    while let Some(d) = dirs.pop() {
+        for ent in fs::read_dir(&d).into_iter().flatten().flatten() {
+            let p = ent.path();
+            if p.is_dir() {
+                dirs.push(p);
+            } else if p.extension().is_some_and(|x| x == "md" || x == "html") {
+                files.push(p);
+            }
+        }
+    }
+    files.sort();
+    for f in files {
+        let Ok(text) = fs::read_to_string(&f) else { continue };
+        let words: Vec<&str> = text.split(|c: char| c.is_whitespace() || c == '>' || c == '(').filter(|w| !w.is_empty()).collect();
+        for (i, w) in words.iter().enumerate() {
+            if !(w.starts_with("crates") && w[6..].chars().all(|c| !c.is_alphanumeric())) || i == 0 {
+                continue;
+            }
+            let mut j = i - 1;
+            if matches!(words[j], "Rust" | "workspace") && j > 0 {
+                j -= 1;
+            }
+            let num = words[j].trim_start_matches("**");
+            if let Ok(found) = num.parse::<usize>()
+                && found != n
+            {
+                errs.push(format!("{}: says \"{found} {}\", but xcr-core has {n} crates", f.display(), words[j + 1..=i].join(" ")));
+            }
+        }
+    }
+    errs
+}
+
 fn read(path: &str) -> String {
     let resolved = resolve_source_path(path);
     fs::read_to_string(&resolved)
@@ -2269,6 +2323,17 @@ fn build(check_only: bool) {
     }
     json.push_str("]\n");
     write_file(&mut changed, check_only, &PathBuf::from(format!("{SITE}/assets/search-index.json")), &json);
+
+    // Crate counts must match xcr-core.
+    let crates = core_crates();
+    let count_errs = crate_count_errors(crates.len());
+    if !count_errs.is_empty() {
+        for l in &count_errs {
+            eprintln!("{l}");
+        }
+        die(&format!("{} crate count(s) out of date with xcr-core", count_errs.len()));
+    }
+    println!("dev-site: crate counts match xcr-core's {} crates", crates.len());
 
     // Check every page on disk.
     let mut lint_errs = Vec::new();

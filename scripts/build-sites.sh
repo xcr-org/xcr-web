@@ -67,10 +67,21 @@ for site in "${sites[@]}"; do
   # xcr-credits.org is generated from xcr-core's documents (web/org/tools/build.rs), so its pages
   # get the same HTML check as xcr-credits.dev's (scripts/dev-site.rs): balanced and correctly
   # nested tags, unique ids, the required head elements, no download from a moving branch.
+  # The check needs a Rust compiler (edition 2024). Cloudflare's Workers Builds image has none,
+  # and every org build there failed until this was made conditional; the check gates every push
+  # in .github/workflows/sites.yml, which sets XCR_REQUIRE_HTML_CHECK=1 so it can't be skipped
+  # there.
   if [ "$site" = org ]; then
     mkdir -p "$root/target"
-    rustc --edition 2024 -O "$root/scripts/dev-site.rs" -o "$root/target/dev-site"
-    "$root/target/dev-site" lint "$dst"
+    if command -v rustc >/dev/null 2>&1 \
+        && rustc --edition 2024 -O "$root/scripts/dev-site.rs" -o "$root/target/dev-site"; then
+      "$root/target/dev-site" lint "$dst"
+    elif [ "${XCR_REQUIRE_HTML_CHECK:-}" = 1 ]; then
+      echo "build-sites: can't compile scripts/dev-site.rs for the org HTML check" >&2
+      exit 1
+    else
+      echo "build-sites: notice: no Rust 2024 compiler here, so the org HTML check was skipped (sites.yml runs it on every push)" >&2
+    fi
   fi
 
   # Security headers, sent with every response. The full Content-Security-Policy goes out as a

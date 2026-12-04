@@ -85,7 +85,7 @@ jobs:
         with:
           toolchain: stable
 
-      - name: Check dev-site generated blocks & HTML lints
+      - name: Check dev-site generated blocks, crate counts & HTML lints
         working-directory: xcr-web
         env:
           XCR_CORE_DIR: ../xcr-core
@@ -94,6 +94,23 @@ jobs:
           mkdir -p target
           rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
           ./target/dev-site check
+
+      # xcr-credits.org's whitepaper, how-it-works, upgrades, security and licence pages are
+      # generated from xcr-core's documents (web/org/tools/build.rs). Rebuild them from xcr-core's
+      # main and fail if the committed pages differ, so the project site can't fall behind the
+      # specification it publishes.
+      - name: Check xcr-credits.org pages match xcr-core's documents
+        working-directory: xcr-web
+        env:
+          XCR_CORE_DIR: ../xcr-core
+        run: |
+          rustc --edition 2021 -O web/org/tools/build.rs -o target/org-build
+          ./target/org-build > /dev/null
+          if ! git diff --quiet -- web/org; then
+            git diff --stat -- web/org
+            echo "::error::web/org is out of date with xcr-core's documents. Regenerate: XCR_CORE_DIR=../xcr-core target/org-build (web/org/README.md), then commit."
+            exit 1
+          fi
 
   publish:
     runs-on: ubuntu-latest
@@ -118,6 +135,8 @@ jobs:
           toolchain: stable
 
       - name: Build and check xcr-credits.${{ matrix.site }}
+        env:
+          XCR_REQUIRE_HTML_CHECK: "1"
         run: bash scripts/build-sites.sh ${{ matrix.site }}
 
       # The Cloudflare secrets reach only the two steps below, which run no code from this
