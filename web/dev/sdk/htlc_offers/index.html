@@ -69,6 +69,7 @@
       <li><a href="#main" aria-current="page">htlc_offers</a></li>
       <li><a href="#types">Types</a></li>
       <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -132,6 +133,27 @@
 <h3><code>xcr_sdk::sign_htlc_lock</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_htlc_lock(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, amount: Amount, fee: Amount, hashlock: &amp;Hash32, expiry_unix: u64, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs an <code>HtlcLock</code> request with the sender's <code>Spending Pocket</code> keypair.</p>
+</article>
+<article class="ref-item" id="counter_asset_is_script_htlc">
+<h3><code>xcr_sdk::counter_asset_is_script_htlc</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn counter_asset_is_script_htlc(counter_asset: &amp;str) -&gt; bool</code></pre>
+<p>Whether a swap against <code>counter_asset</code> settles with a script HTLC that needs no contract of ours on the other chain: Bitcoin, Lightning or Litecoin (<code>BTC</code>, <code>BTC-LN</code>, <code>LTC</code>, ...). Every other asset (ETH, ERC-20 tokens, rollups, and any code not recognised) needs the EVM swap contract. The reading matches the gateway's (<code>CounterChain::of_asset</code>).</p>
+</article>
+<article class="ref-item" id="swap_offer_open_on_mainnet">
+<h3><code>xcr_sdk::swap_offer_open_on_mainnet</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn swap_offer_open_on_mainnet(counter_asset: &amp;str) -&gt; bool</code></pre>
+<p>Whether Mainnet lists a swap offer against <code>counter_asset</code>: always for Bitcoin, Lightning and Litecoin; for anything that needs the EVM swap contract only once that contract has been audited (<code>EVM_SWAP_CONTRACT_AUDITED</code>). Practice networks list every offer, so the swap keeps being exercised there.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="EVM_SWAP_CONTRACT_AUDITED">
+<h3><code>xcr_sdk::EVM_SWAP_CONTRACT_AUDITED</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const EVM_SWAP_CONTRACT_AUDITED: bool</code></pre>
+<p>Whether <code>CreditAtomicSwap.sol</code> (the EVM swap contract in the <code>xcr-gateway</code> repository) has had its independent audit. Until it has, the project deploys it nowhere and Mainnet lists no swap offer that needs it (<code>swap_offer_open_on_mainnet</code>). Set to <code>true</code> in the release that follows a clean audit report, together with the deployed addresses (<code>docs/BITCOIN_ETHEREUM_XRP.md</code> §5).</p>
+</article>
+<article class="ref-item" id="EVM_SWAPS_CLOSED_ON_MAINNET">
+<h3><code>xcr_sdk::EVM_SWAPS_CLOSED_ON_MAINNET</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const EVM_SWAPS_CLOSED_ON_MAINNET: &amp;str</code></pre>
+<p>Why Mainnet refuses an offer that <code>swap_offer_open_on_mainnet</code> rejects.</p>
 </article>
 </div>
 </main>

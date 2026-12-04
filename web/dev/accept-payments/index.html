@@ -137,8 +137,16 @@ let svg = request.to_qr_code().expect("fits in a QR code").to_svg(4);</code></pr
 cd xcr-gateway
 cargo install --locked --path crates/xcr-gateway</code></pre></div>
 <p>Then make a wallet and start the gateway:</p>
-<div class="code-block"><span class="code-title">Practice network</span><pre><code>xcr-cli init-wallet --testnet --wallet shop.wallet --password "a long passphrase"
-xcr-gateway --testnet --wallet shop.wallet --password "a long passphrase" --http 127.0.0.1:8080 --webhook http://127.0.0.1:9000/xcr --webhook-secret "a long random secret"</code></pre></div>
+<div class="code-block"><span class="code-title">Practice network</span><pre><code># asks for the wallet's passphrase at a hidden prompt
+xcr-cli init-wallet --testnet --wallet shop.wallet
+
+# keep the passphrase and the webhook secret in files only you can read
+umask 077
+printf '%s\n' 'the wallet passphrase' &gt; shop.pass
+printf '%s\n' 'a long random secret' &gt; webhook.secret
+
+xcr-gateway --testnet --wallet shop.wallet --password-file shop.pass --http 127.0.0.1:8080 --webhook http://127.0.0.1:9000/xcr --webhook-secret-file webhook.secret</code></pre></div>
+<p>Secrets are never taken from the command line, where any user of the computer can read them and shells keep them in their history. The old <code>--password</code> and <code>--webhook-secret</code> options are refused with a message saying what to use instead.</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
 <tbody>
@@ -147,9 +155,10 @@ xcr-gateway --testnet --wallet shop.wallet --password "a long passphrase" --http
 <tr><td><code>--testnet</code>, <code>--devnet</code>, <code>--mainnet</code></td><td>mainnet</td><td>Which network, and so which of the wallet's keys, to use. <code>--testnet</code> also connects to the practice network.</td></tr>
 <tr><td><code>--node &lt;ip:port&gt;</code></td><td></td><td>Use this node instead.</td></tr>
 <tr><td><code>--wallet &lt;file&gt;</code></td><td><code>./credit.wallet</code></td><td>The shop's wallet.</td></tr>
-<tr><td><code>--password &lt;text&gt;</code></td><td></td><td>Unlocks an encrypted wallet.</td></tr>
+<tr><td><code>--password-file &lt;file&gt;</code></td><td></td><td>Unlocks an encrypted wallet with the passphrase in this file (one line; keep it readable by you only).</td></tr>
+<tr><td><code>--password-stdin</code></td><td></td><td>The same, read as one line from standard input.</td></tr>
 <tr><td><code>--webhook &lt;url&gt;</code></td><td></td><td>Where to post <a href="#webhooks">payment notifications</a>. Must start with <code>https://</code> (sent with the system's <code>curl</code>); <code>http://</code> is accepted only for this computer (<code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code>).</td></tr>
-<tr><td><code>--webhook-secret &lt;text&gt;</code></td><td>none</td><td>The key that signs notifications: at least 16 characters, and required with <code>--webhook</code> (the gateway won't start without one). Setting <code>XCR_WEBHOOK_SECRET</code> instead keeps it out of the process list.</td></tr>
+<tr><td><code>--webhook-secret-file &lt;file&gt;</code></td><td>none</td><td>The key that signs notifications, read from this file: at least 16 characters, and required with <code>--webhook</code> (the gateway won't start without one). The <code>XCR_WEBHOOK_SECRET</code> environment variable does the same.</td></tr>
 <tr><td><code>--open</code></td><td></td><td>Opens the gateway's wallet page in a browser. Needs <code>--wallet-http</code>.</td></tr>
 </tbody>
 </table></div>
@@ -210,7 +219,7 @@ let link = invoice.to_uri(); // xcr:@coffee.xcr?price=15.00&amp;currency=EUR&amp
 </ul>
 
 <h3 id="webhooks">Webhooks</h3>
-<p>Start the gateway with <code>--webhook</code> and <code>--webhook-secret</code>, and it posts a notification each time it claims a payment:</p>
+<p>Start the gateway with <code>--webhook</code> and <code>--webhook-secret-file</code>, and it posts a notification each time it claims a payment:</p>
 <div class="code-block"><span class="code-title">HTTP</span><pre><code>POST /xcr HTTP/1.1
 Content-Type: application/json
 X-XCR-Signature: t=1798761600,v1=0f78a48ecfe2aa6d75444ae27693491c97139d54bb5353953957e67e26915ea4

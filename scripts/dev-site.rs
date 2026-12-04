@@ -167,12 +167,12 @@ const CLI_GROUPS: &[(&str, &str, &str)] = &[
 const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
     ("status", "node", "Shows the node's epoch, circulating supply, burned fees, finalized transactions, active nodes and peers.", false),
     ("init-wallet", "wallet", "Creates a wallet file, registers it with the node and prints its 24 recovery words. On the practice network a new wallet starts with up to 20 practice XCR; on mainnet every wallet starts empty.", false),
-    ("encrypt-wallet", "wallet", "Encrypts a wallet file with the password given in <code>--password</code>.", false),
+    ("encrypt-wallet", "wallet", "Encrypts a wallet file with a new passphrase, typed twice at a hidden prompt or given on standard input with <code>--password-stdin</code>.", false),
     ("decrypt-wallet", "wallet", "Removes the password from a wallet file, after checking it.", false),
     ("backup", "wallet", "Prints the wallet's 24 recovery words. Anyone with them controls the wallet.", false),
     ("century-backup", "wallet", "Prints the wallet's language-neutral Reed–Solomon numeric backup plate (44 three-digit groups that self-heal up to 8 unreadable groups or 4 misread groups).", false),
-    ("recover", "wallet", "Rebuilds a wallet file from its 24 recovery words (<code>--words</code>).", false),
-    ("century-recover", "wallet", "Rebuilds a wallet file from a numeric century backup plate or URI (<code>--words</code>).", false),
+    ("recover", "wallet", "Rebuilds a wallet file from its 24 recovery words, typed at a hidden prompt or given on standard input with <code>--password-stdin</code> (the new wallet's passphrase on the first line, the words on the second). Never on the command line.", false),
+    ("century-recover", "wallet", "Rebuilds a wallet file from a numeric century backup plate or URI, typed at a hidden prompt or given on standard input with <code>--password-stdin</code> (passphrase first, then the plate). Never on the command line.", false),
     ("split-backup", "wallet", "Splits the wallet's seed into guardian shares: any <code>--threshold</code> of the <code>--shares</code> can restore it, fewer reveal nothing.", false),
     ("combine-backup", "wallet", "Rebuilds a wallet from enough guardian shares (<code>--shares-list</code>, comma-separated).", false),
     ("check-seed", "wallet", "Says whether the wallet was made by this version or by an earlier build whose seed could be guessed.", false),
@@ -987,6 +987,11 @@ fn parse_cli() -> Cli {
             // only steps over them; like `--testnet`, they choose the network.
             if var.is_empty() && flags.iter().all(|f| f == "--devnet" || f == "--mainnet") {
                 var = "use_testnet".into();
+            }
+            // A flag the CLI refuses on purpose (`"--words" => fail(...)`, a secret that must
+            // not be on the command line) sets nothing and is left off the pages.
+            if var.is_empty() && header.contains("=> fail(") {
+                continue;
             }
             if var.is_empty() {
                 die(&format!("xcr-cli: can't tell what {flags:?} sets"));

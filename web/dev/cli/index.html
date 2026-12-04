@@ -116,7 +116,7 @@
 </article>
 <article class="ref-item" id="cmd-encrypt-wallet">
 <h3><code>encrypt-wallet</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>Encrypts a wallet file with the password given in <code>--password</code>.</p>
+<p>Encrypts a wallet file with a new passphrase, typed twice at a hidden prompt or given on standard input with <code>--password-stdin</code>.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-decrypt-wallet">
@@ -136,13 +136,13 @@
 </article>
 <article class="ref-item" id="cmd-recover">
 <h3><code>recover</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>Rebuilds a wallet file from its 24 recovery words (<code>--words</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--words &lt;24 words&gt;</code></p>
+<p>Rebuilds a wallet file from its 24 recovery words, typed at a hidden prompt or given on standard input with <code>--password-stdin</code> (the new wallet's passphrase on the first line, the words on the second). Never on the command line.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-century-recover">
 <h3><code>century-recover</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>Rebuilds a wallet file from a numeric century backup plate or URI (<code>--words</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--words &lt;24 words&gt;</code></p>
+<p>Rebuilds a wallet file from a numeric century backup plate or URI, typed at a hidden prompt or given on standard input with <code>--password-stdin</code> (passphrase first, then the plate). Never on the command line.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-split-backup">
 <h3><code>split-backup</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -644,22 +644,22 @@
 <article class="ref-item" id="cmd-handle-register">
 <h3><code>handle-register</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Registers an <code>@name.xcr</code> handle for this wallet, so people can pay the name.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--handle &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second). &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-handle-transfer">
 <h3><code>handle-transfer</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Hands an <code>@name.xcr</code> handle to another wallet.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--memo &lt;text&gt;</code> <code>--handle &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--memo &lt;text&gt;</code> <code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second). &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-handle-release">
 <h3><code>handle-release</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Gives up an <code>@name.xcr</code> handle this wallet holds, so that anyone can register it again. It confirms at the next epoch seal.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--handle &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second). &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-handle-resolve">
 <h3><code>handle-resolve</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Looks up who an <code>@name.xcr</code> handle belongs to.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--handle &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second). &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-deed-issue">
 <h3><code>deed-issue</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -1220,8 +1220,7 @@
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--pico</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--words</code></td><td>24 words</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--handle</code></td><td>text</td><td>none</td><td class="num">6</td></tr>
+<tr><td><code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second).</code><br><code>--handle</code></td><td>text</td><td>none</td><td class="num">6</td></tr>
 <tr><td><code>--password-stdin</code></td><td>nothing (a switch)</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
