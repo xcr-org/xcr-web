@@ -105,7 +105,7 @@
 <li>Payments go to one-time stealth addresses.</li>
 <li>Amounts carry Pedersen commitments with 672-byte Bulletproof range proofs, and there are no protocol-level freeze keys.</li>
 <li>An optional shielded pool hides sender, recipient and amount using hash-based zero-knowledge proofs (STARKs).</li>
-<li>When a counterparty needs assurance, the wallet can attach a <strong>Proof of Innocence</strong> (a membership proof against a published set of clean deposits) and an encrypted <strong>ISO 20022</strong> receipt, without revealing balances or history.</li>
+<li>When a counterparty needs assurance, the wallet can attach a <strong>Proof of Innocence</strong> (a zero-knowledge proof that the private notes a payment spends come from a published set of clean deposits, revealing neither which deposits nor their amounts) and an encrypted <strong>ISO 20022</strong> receipt, without revealing balances or history.</li>
 </ul></li>
 <li><strong>Quantum resistance from launch.</strong> Accounts, validator votes, multisig, the network handshake and stealth addresses combine classical and post-quantum cryptography (ML-DSA-65, ML-KEM-768). See <a href="../how-it-works/quantum/">QUANTUM_READINESS.md</a>.</li>
 <li><strong>Long-term sustainability.</strong>
@@ -166,7 +166,7 @@
 <li><strong>The pool</strong> (<code>xcr-stark</code>) uses zero-knowledge STARKs with RPO and SHA-256 commitments. Spends are authorised by the proof itself, so no public key is revealed. Notes are encrypted to recipients with ML-KEM-768. Incoming (<code>xcrivk1_</code>) and full (<code>xcrfvk1_</code>) viewing keys let auditors see activity without being able to spend.</li>
 <li>It has a <strong>turnstile</strong>: the pool can never pay out more than its public balance.</li>
 </ul></li>
-<li><strong>Proofs of Innocence and receipts.</strong> Wallets build Merkle membership proofs (<code>ProofOfInnocence</code>) against clean-deposit sets published at the edge. They can attach an encrypted ISO 20022 receipt that only the sender and recipient can read.</li>
+<li><strong>Proofs of Innocence and receipts.</strong> For a shielded-pool payment, wallets attach a zero-knowledge STARK proof (<code>CleanOriginProof</code>) for each note spent, showing that the note is in a clean-deposit set published at the edge without revealing which one. The recipient verifies it. They can attach an encrypted ISO 20022 receipt that only the sender and recipient can read.</li>
 <li><strong>Light clients.</strong> An <code>EpochStateHeader</code> (188 bytes) plus <math><semantics><mrow><mi>O</mi><mo>(</mo><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">O(\log_2 N)</annotation></semantics></math> Merkle branches let a phone verify a balance with under 200 bytes of state.</li>
 <li><strong>Network transport.</strong> Peers connect with a hybrid handshake (four X25519 exchanges plus ML-KEM-768), and each side proves its hybrid validator key by signing the whole handshake, so a session is only ever set up with a node that has proven who it is. Sessions are encrypted with ChaCha20-Poly1305 under 256-bit keys. Changes to shared state (new accounts, contract operations, private-pool transactions and stealth announcements) are acknowledged by each peer and sent again until they arrive.</li>
 </ol>
@@ -207,7 +207,7 @@
 <ul>
 <li><strong>70% to workers,</strong> paid to that epoch's Share-DAG contributors.</li>
 <li><strong>15% to the Security Endurance Pool,</strong> an on-chain reserve that releases 1/525,600 of its balance each minute (a one-year time constant), smoothing rewards through quiet periods.</li>
-<li><strong>15% burned,</strong> removed from circulating supply. Together with the endurance share, this makes 30% of every fee an immediate cost, which discourages circular spam.</li>
+<li><strong>15% burned,</strong> removed from circulating supply. Together with the endurance share, this makes 30% of every fee an immediate cost, which discourages circular spam. While supply is below a floor (proposed: half of all XCR ever issued), the burn share goes to the Security Endurance Pool instead, so fees can never shrink supply towards zero (<a href="../how-it-works/consensus/">CONSENSUS_PONC.md</a> §5).</li>
 </ul>
 <h3 id="52-archiving-and-governance">5.2 Archiving and governance <a class="heading-anchor" href="#52-archiving-and-governance" aria-label="Link to this section">#</a></h3>
 <ul>
