@@ -188,7 +188,7 @@
 <article class="ref-item" id="encrypt_wallet_seed">
 <h3><code>xcr_sdk::encrypt_wallet_seed</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn encrypt_wallet_seed(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Transitional name for <code>seal_legacy_xcrenc03</code>, still called by a test in <code>xcr-wallet/src/duress_pin.rs</code> that builds an old file. It writes the legacy format: do not use it to save a wallet. To be deleted once that test calls <code>seal_legacy_xcrenc03</code>.</p>
+<p>Transitional name for <code>seal_legacy_xcrenc03</code>. Nothing in this workspace calls it; it stays only until the gateway (<code>live_wallet</code>) and the mobile app's tests, which still call it, move to <code>crate::duress::seal_paired_wallet</code> and <code>seal_legacy_xcrenc03</code>. It writes the legacy format: do not use it to save a wallet.</p>
 </article>
 <article class="ref-item" id="unseal_keystore">
 <h3><code>xcr_sdk::keystore::unseal_keystore</code> <span class="chip">fn</span></h3>

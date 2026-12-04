@@ -87,6 +87,63 @@
 <p class="lead">The pinned keys every app, node and installer accepts a signed release from: the classical signature and a quantum-safe signature (one key, or a <code>k</code>-of-<code>n</code> policy) must both verify.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/release_authority.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="types">Types</h2>
+<article class="ref-item" id="ReleaseArchive">
+<h3><code>xcr_sdk::ReleaseArchive</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ReleaseArchive</code></pre>
+<p>One download of a release.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub target: String</code><br><span class="muted">What it installs on, for example <code>linux-x86_64</code>, <code>windows-x86_64</code> or <code>node-linux-aarch64</code>.</span></li>
+<li><code>pub file_name: String</code><br><span class="muted">The file name as published next to the release, for example <code>credits-v0.5.6-linux-x86_64.tar.gz</code>. Never a path.</span></li>
+<li><code>pub sha256: [u8; 32]</code></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ArchiveCheckError">
+<h3><code>xcr_sdk::ArchiveCheckError</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum ArchiveCheckError</code></pre>
+<p>Why an archive was refused.</p>
+<details class="members"><summary>Variants and methods (5)</summary><ul>
+<li><code>BadSignature</code><br><span class="muted">The signatures don't hold under the authority, or one is missing.</span></li>
+<li><code>WrongChannel</code><br><span class="muted">The manifest is for another channel than the one asked for.</span></li>
+<li><code>WrongTag</code><br><span class="muted">The manifest is for another release than the one asked for.</span></li>
+<li><code>NoSuchTarget</code><br><span class="muted">The manifest lists no archive for this target.</span></li>
+<li><code>DigestMismatch</code><br><span class="muted">The downloaded file is not the archive the manifest names.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ReleaseArchiveManifest">
+<h3><code>xcr_sdk::ReleaseArchiveManifest</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ReleaseArchiveManifest</code></pre>
+<p>The signed list of a release's archives. See the module documentation.</p>
+<details class="members"><summary>Public fields and methods (18)</summary><ul>
+<li><code>pub classical_sig: Option&lt;[u8; 64]&gt;</code><br><span class="muted">Classical signature over <code>Self::classical_signing_digest</code>.</span></li>
+<li><code>pub authority_commitment: Option&lt;[u8; 32]&gt;</code><br><span class="muted">Commitment of the quantum-safe key that made <code>authority_sig</code>.</span></li>
+<li><code>pub authority_sig: Option&lt;Vec&lt;u8&gt;&gt;</code><br><span class="muted">Quantum-safe signature over <code>Self::authority_signing_digest</code>, with its key material.</span></li>
+<li><code>pub fn new(tag: impl Into&lt;String&gt;, channel: impl Into&lt;String&gt;, mut archives: Vec&lt;ReleaseArchive&gt;) -&gt; Option&lt;Self&gt;</code><br><span class="muted">An unsigned manifest. <code>None</code> unless the tag, the channel, every target and every file name are plain names (letters, digits, <code>.</code>, <code>_</code>, <code>-</code>), there is at least one archive and at most <code>MAX_RELEASE_ARCHIVES</code>, and no target or file name appears twice.</span></li>
+<li><code>pub fn tag(&amp;self) -&gt; &amp;str</code></li>
+<li><code>pub fn channel(&amp;self) -&gt; &amp;str</code></li>
+<li><code>pub fn archives(&amp;self) -&gt; &amp;[ReleaseArchive]</code></li>
+<li><code>pub fn archive(&amp;self, target: &amp;str) -&gt; Option&lt;&amp;ReleaseArchive&gt;</code><br><span class="muted">The archive for <code>target</code>, if the manifest lists one.</span></li>
+<li><code>pub fn classical_signing_digest(&amp;self) -&gt; Hash32</code><br><span class="muted">What the classical release key signs.</span></li>
+<li><code>pub fn authority_signing_digest(&amp;self, authority: &amp;ReleaseAuthority) -&gt; Hash32</code><br><span class="muted">What the quantum-safe authority key signs: every field, bound to that key's commitment. Each member of a <code>k</code>-of-<code>n</code> policy signs this with <code>MultisigPolicy::sign_share</code>.</span></li>
+<li><code>pub fn sign_classical(&amp;mut self, master_seed: &amp;[u8; 32])</code><br><span class="muted">Adds the classical signature of the release key held in <code>master_seed</code>, and drops any quantum-safe signature (a <code>k</code>-of-<code>n</code> policy then signs with <code>release-cosign</code>).</span></li>
+<li><code>pub fn sign_single(&amp;mut self, master_seed: &amp;[u8; 32]) -&gt; ReleaseAuthority</code><br><span class="muted">Signs both halves as the single release signer holding <code>master_seed</code>, and returns that signer's authority.</span></li>
+<li><code>pub fn attach_authority_signature(&amp;mut self, authority: &amp;ReleaseAuthority, signature: &amp;Signature) -&gt; bool</code><br><span class="muted">Attaches a finished quantum-safe signature (for a <code>k</code>-of-<code>n</code> policy, the combined one). Returns <code>false</code> and changes nothing unless the manifest then verifies under <code>authority</code>.</span></li>
+<li><code>pub fn verify(&amp;self, authority: &amp;ReleaseAuthority) -&gt; bool</code><br><span class="muted"><code>true</code> only when both signatures are present and valid under <code>authority</code>, and the quantum-safe one names <code>authority</code>'s key. There is no way to accept one signature alone.</span></li>
+<li><code>pub fn check_archive(&amp;self, authority: &amp;ReleaseAuthority, expect: &amp;ArchiveExpectation&lt;'_&gt;, archive_bytes: &amp;[u8]) -&gt; Result&lt;&amp;ReleaseArchive, ArchiveCheckError&gt;</code><br><span class="muted">Everything an installer checks before it unpacks <code>archive_bytes</code>: the manifest is signed by <code>authority</code>, it is for <code>channel</code> and <code>tag</code> when they are given, it lists an archive for <code>target</code>, and <code>archive_bytes</code> hash to that archive's SHA-256.</span></li>
+<li><code>pub fn check_listing(&amp;self, authority: &amp;ReleaseAuthority, expect: &amp;ArchiveExpectation&lt;'_&gt;) -&gt; Result&lt;&amp;ReleaseArchive, ArchiveCheckError&gt;</code><br><span class="muted"><code>Self::check_archive</code> before the download: the signatures, the channel and tag, and that the manifest lists <code>target</code>. Returns the archive to download.</span></li>
+<li><code>pub fn to_manifest_text(&amp;self) -&gt; String</code><br><span class="muted">The canonical text form.</span></li>
+<li><code>pub fn from_manifest_text(text: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Parses the canonical text form, signed or not. Does not check the signatures. Refuses anything <code>Self::to_manifest_text</code> would not have written byte for byte: unknown or repeated lines, other orders, upper-case hex, Windows line endings.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ArchiveExpectation">
+<h3><code>xcr_sdk::ArchiveExpectation</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ArchiveExpectation&lt;'a&gt;</code></pre>
+<p>What an installer expects of the manifest it downloaded.</p>
+<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<li><code>pub target: &amp;'a str</code><br><span class="muted">The archive the installer needs, for example <code>linux-x86_64</code>.</span></li>
+<li><code>pub channel: Option&lt;&amp;'a str&gt;</code><br><span class="muted">The channel the installer asked for, if it asked for one.</span></li>
+<li><code>pub tag: Option&lt;&amp;'a str&gt;</code><br><span class="muted">The release tag the installer asked for, if it asked for one.</span></li>
+</ul></details>
+</article>
 <article class="ref-item" id="ReleaseAuthority">
 <h3><code>xcr_sdk::ReleaseAuthority</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct ReleaseAuthority</code></pre>
@@ -108,6 +165,21 @@
 </ul></details>
 </article>
 <h2 id="constants">Constants</h2>
+<article class="ref-item" id="ARCHIVE_MANIFEST_FORMAT">
+<h3><code>xcr_sdk::ARCHIVE_MANIFEST_FORMAT</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ARCHIVE_MANIFEST_FORMAT: &amp;str</code></pre>
+<p>First line of every archive manifest.</p>
+</article>
+<article class="ref-item" id="MAX_RELEASE_ARCHIVES">
+<h3><code>xcr_sdk::MAX_RELEASE_ARCHIVES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_RELEASE_ARCHIVES: usize</code></pre>
+<p>Most archives one manifest may list.</p>
+</article>
+<article class="ref-item" id="MAX_ARCHIVE_NAME_BYTES">
+<h3><code>xcr_sdk::release_authority::MAX_ARCHIVE_NAME_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_ARCHIVE_NAME_BYTES: usize</code></pre>
+<p>Longest tag, channel, target or file name.</p>
+</article>
 <article class="ref-item" id="OFFICIAL_RELEASE_CLASSICAL_PUBKEY_HEX">
 <h3><code>xcr_sdk::OFFICIAL_RELEASE_CLASSICAL_PUBKEY_HEX</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const OFFICIAL_RELEASE_CLASSICAL_PUBKEY_HEX: &amp;str</code></pre>

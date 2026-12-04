@@ -106,23 +106,23 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">212 commands, 121 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">216 commands, 125 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
 <h3><code>init-wallet</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Creates a wallet file, registers it with the node and prints its 24 recovery words. On the practice network a new wallet starts with up to 20 practice XCR; on mainnet every wallet starts empty.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--password &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-encrypt-wallet">
 <h3><code>encrypt-wallet</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Encrypts a wallet file with the password given in <code>--password</code>.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--password &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-decrypt-wallet">
 <h3><code>decrypt-wallet</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Removes the password from a wallet file, after checking it.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--password &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--out &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-backup">
 <h3><code>backup</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -162,7 +162,7 @@
 <article class="ref-item" id="cmd-move-wallet">
 <h3><code>move-wallet</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Moves everything to a new wallet with new recovery words (<code>--new-wallet</code>). Safe to run again if it stops part-way.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--password &lt;text&gt;</code> <code>--new-wallet &lt;file&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--new-wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-export-pubkey">
 <h3><code>export-pubkey</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -214,20 +214,10 @@
 <p>Sends a zero-fee signed heartbeat check-in that resets your inactivity timer and cancels any pending legacy claim.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code></p>
 </article>
-<article class="ref-item" id="cmd-legacy-begin-claim">
-<h3><code>legacy-begin-claim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Opens the 30-day live-veto grace window once an account's inactivity period has elapsed (<code>--owner</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--owner &lt;text&gt;</code></p>
-</article>
 <article class="ref-item" id="cmd-legacy-cancel-claim">
 <h3><code>legacy-cancel-claim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Vetoes and cancels a pending legacy claim in one step with zero fee, signed by your account key or WOTS+ guardian key (<code>--guardian</code>).</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--guardian</code></p>
-</article>
-<article class="ref-item" id="cmd-legacy-finalize">
-<h3><code>legacy-finalize</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Finalizes a legacy distribution after its grace period has elapsed unchallenged (<code>--owner</code>), splitting public balances and tokens by exact basis points.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--owner &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-legacy-status">
 <h3><code>legacy-status</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -765,6 +755,11 @@
 <p>Makes a drop (<code>xcrdrop1_…</code>) for someone who doesn't have Credits yet.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--ways &lt;number&gt;</code> <code>--window &lt;text&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-drop-reclaim">
+<h3><code>drop-reclaim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>As the creator: takes back an expired drop's unclaimed shares.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--voucher &lt;code&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-drop-claim">
 <h3><code>drop-claim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Claims a drop, or takes back your own unclaimed one.</p>
@@ -789,6 +784,11 @@
 <h3><code>milestone-pledge-show</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Shows a milestone pledge: its stages, what has been paid, how much of the pot has voted to stop, and what a stop would refund.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-milestone-pledge-list">
+<h3><code>milestone-pledge-list</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Lists the milestone pledges this wallet created, receives or backs, as the node holds them.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-milestone-pledge-veto">
 <h3><code>milestone-pledge-veto</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -870,6 +870,11 @@
 <p>Binds or revokes a restricted key that can trade or vote but never withdraw (<code>--role</code>). A trade key must be given its limits: <code>--asset</code>, <code>--min-sell-bits</code>, <code>--max-buy-bits</code> and <code>--max-units-day</code>, so it can never sell your tokens cheaply or buy them dear.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--role &lt;text&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-restricted-key-show">
+<h3><code>restricted-key-show</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows the restricted key this wallet holds for an owner (<code>--owner</code>) as the network has it in force: its role, its limits, what it has used today and the bind its orders and votes must be signed under.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--owner &lt;text&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-restricted-key-trade">
 <h3><code>restricted-key-trade</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>With a trade key: places a buy or sell order for its owner, inside the limits the owner set.</p>
@@ -893,7 +898,7 @@
 <article class="ref-item" id="cmd-presigned-sign">
 <h3><code>presigned-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs a prepared transfer (<code>--unsigned</code>) on the device that holds the key, which can be offline.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--unsigned &lt;code&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--unsigned &lt;code&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-presigned-broadcast">
 <h3><code>presigned-broadcast</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -950,6 +955,11 @@
 <p>Cashes a check for the amount actually owed, up to its maximum.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--check &lt;code&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-check-status">
+<h3><code>check-status</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows whether a plain or metered check was cashed or cancelled.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-check-cancel">
 <h3><code>check-cancel</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Cancels a check you issued before it's cashed.</p>
@@ -1000,10 +1010,15 @@
 <p>Opens a payment channel: locks an amount for many tiny payments to one recipient off chain.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--window &lt;text&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-channel-reclaim">
+<h3><code>channel-reclaim</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>As the payer: takes back what an expired payment channel still holds.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--escrow-id &lt;id&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-channel-tick">
 <h3><code>channel-tick</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs the next payment in a channel offline, as a voucher for the recipient. <code>--pico</code> signs a running total finer than the smallest unit, for very small payments.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--pico &lt;text&gt;</code> <code>--channel-id &lt;id&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--pico &lt;text&gt;</code> <code>--channel-id &lt;id&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-channel-close">
 <h3><code>channel-close</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -1128,12 +1143,16 @@
 <article class="ref-item" id="cmd-release-keygen">
 <h3><code>release-keygen</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Makes a release-signing key in the wallet file. For maintainers.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-release-sign">
 <h3><code>release-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs a desktop update manifest. For maintainers.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--query &lt;text&gt;</code> <code>--policy &lt;code&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code> <code>--artifact &lt;text&gt;</code> <code>--protocol-version &lt;number&gt;</code> <code>--required-by-epoch &lt;number&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-release-archives-sign">
+<h3><code>release-archives-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Signs the archives of a release for a channel (<code>--tag</code>, <code>--channel</code>, <code>--archive &lt;target&gt; &lt;file&gt;</code>, optional multisig <code>--policy</code>). For maintainers.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--out &lt;file&gt;</code> <code>--policy &lt;code&gt;</code> <code>--tag &lt;text&gt;</code> <code>--channel &lt;text&gt;</code> <code>--archive &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-release-authority">
 <h3><code>release-authority</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1182,11 +1201,11 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">142</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">142</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">145</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">145</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">136</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">138</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">7</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">47</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
@@ -1194,15 +1213,15 @@
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
-<tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
+<tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--pico</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--words</code></td><td>24 words</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--handle</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
-<tr><td><code>--password</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--password-stdin</code></td><td>nothing (a switch)</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">6</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">8</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
@@ -1219,13 +1238,14 @@
 <tr><td><code>--id</code></td><td>id</td><td><code>1</code></td><td class="num">2</td></tr>
 <tr><td><code>--txs</code></td><td>number</td><td><code>300</code></td><td class="num">1</td></tr>
 <tr><td><code>--streams</code></td><td>number</td><td><code>24</code></td><td class="num">1</td></tr>
-<tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
+<tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">6</td></tr>
 <tr><td><code>--members</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--preimage</code></td><td>hex</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">28</td></tr>
-<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">28</td></tr>
+<tr><td><code>--escrow-id</code><br><code>--channel-id</code></td><td>id</td><td>none</td><td class="num">30</td></tr>
+<tr><td><code>--vault-id</code><br><code>--asset-id</code><br><code>--group-pledge-id</code><br><code>--order-id</code><br><code>--deed-id</code><br><code>--endorsement-id</code><br><code>--poll-id</code><br><code>--claim-id</code><br><code>--note-id</code><br><code>--send-id</code></td><td>id</td><td>none</td><td class="num">30</td></tr>
+<tr><td><code>--check-id</code></td><td>id</td><td>none</td><td class="num">30</td></tr>
 <tr><td><code>--script</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--session-key</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--sponsor-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
@@ -1258,7 +1278,7 @@
 <tr><td><code>--feed</code></td><td>text</td><td><code>USD/XCR</code></td><td class="num">2</td></tr>
 <tr><td><code>--cents</code></td><td>number</td><td><code>500</code></td><td class="num">1</td></tr>
 <tr><td><code>--role</code></td><td>text</td><td><code>gov</code></td><td class="num">1</td></tr>
-<tr><td><code>--owner</code></td><td>text</td><td>none</td><td class="num">5</td></tr>
+<tr><td><code>--owner</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--guardian</code></td><td>nothing (a switch)</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--inactivity-days</code></td><td>days</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--inactivity-epochs</code></td><td>number</td><td>none</td><td class="num">1</td></tr>
@@ -1287,6 +1307,9 @@
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--target</code></td><td>platform</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--artifact</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--tag</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--channel</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--archive</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">2</td></tr>
 <tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--admin-cookie</code></td><td>file</td><td>none</td><td class="num">4</td></tr>

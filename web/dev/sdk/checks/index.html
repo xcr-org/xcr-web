@@ -69,6 +69,7 @@
       <li><a href="#main" aria-current="page">checks</a></li>
       <li><a href="#types">Types</a></li>
       <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -131,6 +132,32 @@
 <h3><code>xcr_sdk::sign_check_cancel</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_check_cancel(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
 <p>Signs a 1-RTT <code>CancelCheck</code> revocation as <code>drawer</code>.</p>
+</article>
+<article class="ref-item" id="check_cancelled_marker">
+<h3><code>xcr_sdk::check_cancelled_marker</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_cancelled_marker(check_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<p>The second spent id a cancel records beside the cheque's own id, so the chain tells a cancelled cheque from a cashed one (both put the cheque's id among the spent ids). It is not a signing digest and is the same on every network.</p>
+</article>
+<article class="ref-item" id="check_status">
+<h3><code>xcr_sdk::check_status</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_status(is_spent: impl Fn(&amp;Hash32) -&gt; bool, check_id: &amp;Hash32) -&gt; u8</code></pre>
+<p>What happened to the cheque <code>check_id</code>, given which ids are spent on chain.</p>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="CHECK_STATUS_OPEN">
+<h3><code>xcr_sdk::CHECK_STATUS_OPEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CHECK_STATUS_OPEN: u8</code></pre>
+<p>A cheque (plain or metered) neither cashed nor cancelled on chain.</p>
+</article>
+<article class="ref-item" id="CHECK_STATUS_CASHED">
+<h3><code>xcr_sdk::CHECK_STATUS_CASHED</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CHECK_STATUS_CASHED: u8</code></pre>
+<p>The payee cashed the cheque.</p>
+</article>
+<article class="ref-item" id="CHECK_STATUS_CANCELLED">
+<h3><code>xcr_sdk::CHECK_STATUS_CANCELLED</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CHECK_STATUS_CANCELLED: u8</code></pre>
+<p>The drawer cancelled the cheque.</p>
 </article>
 </div>
 </main>

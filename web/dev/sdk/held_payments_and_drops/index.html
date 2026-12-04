@@ -88,6 +88,18 @@
 <p class="lead">Held payments, drops and burn receipts.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/held_payments_and_drops.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="types">Types</h2>
+<article class="ref-item" id="SignedDropClaim">
+<h3><code>xcr_sdk::SignedDropClaim</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct SignedDropClaim</code></pre>
+<p>A signed claim of one share of a drop: the claim key the link's secret derives and the claimant's own Pocket key both sign <code>drop_claim_digest</code>.</p>
+<details class="members"><summary>Public fields and methods (5)</summary><ul>
+<li><code>pub claimant: Address</code></li>
+<li><code>pub claimant_pubkey: PublicKey</code></li>
+<li><code>pub claimant_sig: Vec&lt;u8&gt;</code></li>
+<li><code>pub claim_pubkey: PublicKey</code></li>
+<li><code>pub claim_sig: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
 <article class="ref-item" id="SignedDrop">
 <h3><code>xcr_sdk::SignedDrop</code> <span class="chip">type</span></h3>
 <pre class="sig"><code>pub type SignedDrop = (Address, PublicKey, Hash32, Hash32, String, Vec&lt;u8&gt;)</code></pre>
@@ -133,17 +145,53 @@
 <h3><code>xcr_sdk::decode_drop_uri</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn decode_drop_uri(uri: &amp;str) -&gt; Option&lt;(Hash32, [u8; 32])&gt;</code></pre>
 </article>
-<article class="ref-item" id="drop_secret_hash">
-<h3><code>xcr_sdk::drop_secret_hash</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn drop_secret_hash(drop_secret: &amp;[u8; 32]) -&gt; Hash32</code></pre>
+<article class="ref-item" id="drop_claim_keypair">
+<h3><code>xcr_sdk::drop_claim_keypair</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn drop_claim_keypair(drop_secret: &amp;[u8; 32]) -&gt; Keypair</code></pre>
+<p>The keypair the drop secret derives (hybrid Schnorr + ML-DSA-65, like every account key).</p>
+</article>
+<article class="ref-item" id="drop_claim_key_root">
+<h3><code>xcr_sdk::drop_claim_key_root</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn drop_claim_key_root(claim_pubkey: &amp;PublicKey) -&gt; Hash32</code></pre>
+<p>What <code>CreateDrop</code> commits to: the hash of the claim key's public key.</p>
+</article>
+<article class="ref-item" id="drop_claim_key_root_of_secret">
+<h3><code>xcr_sdk::drop_claim_key_root_of_secret</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn drop_claim_key_root_of_secret(drop_secret: &amp;[u8; 32]) -&gt; Hash32</code></pre>
+<p>The claim key root a drop secret commits to.</p>
 </article>
 <article class="ref-item" id="drop_create_digest">
 <h3><code>xcr_sdk::drop_create_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn drop_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, each_amount: Amount, max_claims: u16, secret_hash: &amp;Hash32, expiry_unix: u64, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn drop_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, each_amount: Amount, max_claims: u16, claim_key_root: &amp;Hash32, expiry_unix: u64, fee: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_drop_create">
 <h3><code>xcr_sdk::sign_drop_create</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_drop_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], each_amount: Amount, max_claims: u16, drop_secret: [u8; 32], expiry_unix: u64, fee: Amount) -&gt; Result&lt;SignedDrop, &amp;'static str&gt;</code></pre>
+</article>
+<article class="ref-item" id="drop_claim_digest">
+<h3><code>xcr_sdk::drop_claim_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn drop_claim_digest(chain: &amp;ChainDomain, drop_id: &amp;Hash32, claimant: &amp;Address) -&gt; Hash32</code></pre>
+<p>What the drop's claim key signs to pay one share to <code>claimant</code> on this chain.</p>
+</article>
+<article class="ref-item" id="sign_drop_claim">
+<h3><code>xcr_sdk::sign_drop_claim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_drop_claim(chain: &amp;ChainDomain, drop_secret: &amp;[u8; 32], drop_id: &amp;Hash32, master_seed: &amp;[u8; 32]) -&gt; SignedDropClaim</code></pre>
+<p>Signs a claim of one share of <code>drop_id</code> for the wallet of <code>master_seed</code>: the link's claim key signs it (so the share can only go to this Pocket) and so does the claimant (so a Pocket the claim opens is opened by its owner).</p>
+</article>
+<article class="ref-item" id="verify_drop_claim">
+<h3><code>xcr_sdk::verify_drop_claim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_drop_claim(chain: &amp;ChainDomain, claim_key_root: &amp;Hash32, drop_id: &amp;Hash32, claimant: &amp;Address, claimant_pubkey: &amp;PublicKey, claimant_sig: &amp;[u8], claim_pubkey: &amp;PublicKey, claim_sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks a drop claim: <code>claim_pubkey</code> must be the key the drop committed to, and it and the claimant's own key must both have signed this drop and this claimant on this chain.</p>
+</article>
+<article class="ref-item" id="drop_reclaim_digest">
+<h3><code>xcr_sdk::drop_reclaim_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn drop_reclaim_digest(chain: &amp;ChainDomain, drop_id: &amp;Hash32, creator: &amp;Address) -&gt; Hash32</code></pre>
+<p>What a drop's creator signs to take back the unclaimed shares after expiry.</p>
+</article>
+<article class="ref-item" id="sign_drop_reclaim">
+<h3><code>xcr_sdk::sign_drop_reclaim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_drop_reclaim(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], drop_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+<p>The creator's signed reclaim of an expired drop: <code>(creator, creator_pubkey, sig)</code>.</p>
 </article>
 <article class="ref-item" id="burn_receipt_digest">
 <h3><code>xcr_sdk::burn_receipt_digest</code> <span class="chip">fn</span></h3>

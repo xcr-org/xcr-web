@@ -68,6 +68,7 @@
     <ul class="toc">
       <li><a href="#main" aria-current="page">group_pledges</a></li>
       <li><a href="#functions">Functions</a></li>
+      <li><a href="#constants">Constants</a></li>
     </ul>
     <a href="../../rpc/">RPC reference</a>
     <a href="../../cli/">CLI reference</a>
@@ -86,13 +87,24 @@
 <p class="lead">Group pledges: all-or-nothing funding towards a goal.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/group_pledges.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="functions">Functions</h2>
+<article class="ref-item" id="group_pledge_deadline_ok">
+<h3><code>xcr_sdk::group_pledges::group_pledge_deadline_ok</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub const fn group_pledge_deadline_ok(now_unix: u64, deadline_unix: u64) -&gt; bool</code></pre>
+<p>A group pledge created at <code>now_unix</code> may have this deadline: in the future, and at most <code>MAX_GROUP_PLEDGE_SPAN_SECS</code> away.</p>
+</article>
+<article class="ref-item" id="group_pledge_total">
+<h3><code>xcr_sdk::group_pledges::group_pledge_total</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn group_pledge_total(pledges: &amp;[(Address, Amount)]) -&gt; Option&lt;Amount&gt;</code></pre>
+<p>Everything pledged so far, or <code>None</code> if the sum does not fit (a pledge that would make it so is refused).</p>
+</article>
 <article class="ref-item" id="group_pledge_create_digest">
 <h3><code>xcr_sdk::group_pledge_create_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn group_pledge_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn group_pledge_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_group_pledge_create">
 <h3><code>xcr_sdk::sign_group_pledge_create</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_group_pledge_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_group_pledge_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<p>Signs the creation of a group pledge; the creator pays <code>fee</code>, at least the network's minimum.</p>
 </article>
 <article class="ref-item" id="group_pledge_join_digest">
 <h3><code>xcr_sdk::group_pledge_join_digest</code> <span class="chip">fn</span></h3>
@@ -101,6 +113,12 @@
 <article class="ref-item" id="sign_group_pledge_join">
 <h3><code>xcr_sdk::sign_group_pledge_join</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn sign_group_pledge_join(chain: &amp;ChainDomain, backer_master_seed: &amp;[u8; 32], group_pledge_id: &amp;Hash32, amount: Amount, fee: Amount, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+</article>
+<h2 id="constants">Constants</h2>
+<article class="ref-item" id="MAX_GROUP_PLEDGE_SPAN_SECS">
+<h3><code>xcr_sdk::group_pledges::MAX_GROUP_PLEDGE_SPAN_SECS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_GROUP_PLEDGE_SPAN_SECS: u64</code></pre>
+<p>The latest deadline a group pledge may have: one year after the seal that creates it. Money pledged to it is locked until then, so an unbounded deadline would lock backers' money for ever.</p>
 </article>
 </div>
 </main>

@@ -89,13 +89,13 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="seal_legacy_note_512">
 <h3><code>xcr_sdk::seal_legacy_note_512</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn seal_legacy_note_512(stealth_kdf: &amp;[u8; 32], destination: &amp;Address, nonce_entropy: &amp;[u8; 32], message: &amp;str) -&gt; [u8; LEGACY_NOTE_SEALED_BYTES]</code></pre>
-<p>Pads <code>message</code> (empty or up to <code>510</code> UTF-8 bytes) to exact <code>512</code> bytes and encrypts it under ChaCha20-Poly1305 keyed by the recipient's ML-KEM-768 + X25519 <code>stealth_kdf</code>.</p>
+<pre class="sig"><code>pub fn seal_legacy_note_512(memo_key: &amp;[u8; 32], destination: &amp;Address, nonce_entropy: &amp;[u8; 32], message: &amp;str) -&gt; [u8; LEGACY_NOTE_SEALED_BYTES]</code></pre>
+<p>Pads <code>message</code> (empty or up to <code>510</code> UTF-8 bytes) to exact <code>512</code> bytes and encrypts it under ChaCha20-Poly1305 keyed by the allocation output's stealth <code>memo_key</code> (from <code>derive_stealth_output_with_memo_key</code>), never by its <code>kdf</code>, which claiming the output publishes.</p>
 </article>
 <article class="ref-item" id="open_legacy_note_512">
 <h3><code>xcr_sdk::open_legacy_note_512</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn open_legacy_note_512(stealth_kdf: &amp;[u8; 32], destination: &amp;Address, sealed_note: &amp;[u8; LEGACY_NOTE_SEALED_BYTES]) -&gt; Option&lt;String&gt;</code></pre>
-<p>Decrypts and authenticates a <code>540</code>-byte <code>sealed_note</code> using <code>stealth_kdf</code>. Returns <code>Some(&quot;&quot;)</code> if the owner left no message, <code>Some(text)</code> if a message was attached, or <code>None</code> if <code>stealth_kdf</code> / <code>tag</code> does not match.</p>
+<pre class="sig"><code>pub fn open_legacy_note_512(memo_key: &amp;[u8; 32], destination: &amp;Address, sealed_note: &amp;[u8; LEGACY_NOTE_SEALED_BYTES]) -&gt; Option&lt;String&gt;</code></pre>
+<p>Decrypts and authenticates a <code>540</code>-byte <code>sealed_note</code> using the output's stealth <code>memo_key</code>. Returns <code>Some(&quot;&quot;)</code> if the owner left no message, <code>Some(text)</code> if a message was attached, or <code>None</code> if <code>memo_key</code> / <code>tag</code> does not match.</p>
 </article>
 <article class="ref-item" id="build_stealth_legacy_allocation">
 <h3><code>xcr_sdk::build_stealth_legacy_allocation</code> <span class="chip">fn</span></h3>
@@ -136,6 +136,11 @@
 <h3><code>xcr_sdk::heartbeat_ping_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn heartbeat_ping_digest(chain: &amp;ChainDomain, owner: &amp;Address, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
+<article class="ref-item" id="legacy_status_query_digest">
+<h3><code>xcr_sdk::legacy_status_query_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn legacy_status_query_digest(chain: &amp;ChainDomain, owner: &amp;Address, epoch: EpochId) -&gt; Hash32</code></pre>
+<p>What an owner signs to read the status of their own Legacy Split plan: the network, an epoch and the owner. A node answers only the owner, and only for an epoch within <code>LEGACY_STATUS_QUERY_EPOCH_SLACK</code> of its own, so a query seen once can't be used to keep watching the plan.</p>
+</article>
 <article class="ref-item" id="legacy_cancel_claim_digest">
 <h3><code>xcr_sdk::legacy_cancel_claim_digest</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn legacy_cancel_claim_digest(chain: &amp;ChainDomain, owner: &amp;Address, is_guardian_wots: bool, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
@@ -175,6 +180,11 @@
 <h3><code>xcr_sdk::DEFAULT_LEGACY_GRACE_EPOCHS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const DEFAULT_LEGACY_GRACE_EPOCHS: u64</code></pre>
 <p>Default live-owner cancel grace window once an inactivity claim begins: <code>30 days</code> (<code>43,200</code> epochs).</p>
+</article>
+<article class="ref-item" id="LEGACY_STATUS_QUERY_EPOCH_SLACK">
+<h3><code>xcr_sdk::legacy_and_vault::LEGACY_STATUS_QUERY_EPOCH_SLACK</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const LEGACY_STATUS_QUERY_EPOCH_SLACK: u64</code></pre>
+<p>How many epochs a signed Legacy status query may differ from the node's own epoch.</p>
 </article>
 </div>
 </main>

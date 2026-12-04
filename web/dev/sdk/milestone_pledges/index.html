@@ -175,12 +175,12 @@
 </article>
 <article class="ref-item" id="milestone_pledge_create_digest">
 <h3><code>xcr_sdk::milestone_pledge_create_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn milestone_pledge_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, tranches: &amp;[Tranche], salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn milestone_pledge_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, tranches: &amp;[Tranche], fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>The id of a milestone pledge: the digest its creator signs. It binds the whole schedule, so a tranche cannot be changed after backers have joined.</p>
 </article>
 <article class="ref-item" id="sign_milestone_pledge_create">
 <h3><code>xcr_sdk::sign_milestone_pledge_create</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_milestone_pledge_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, tranches: &amp;[Tranche], salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_milestone_pledge_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], beneficiary: &amp;Address, title: &amp;str, goal_amount: Amount, deadline_unix: u64, tranches: &amp;[Tranche], fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs the creation of a milestone pledge with the creator's Pocket key. Returns the creator, their key, the pledge's id and the signature.</p>
 </article>
 <article class="ref-item" id="group_pledge_veto_digest">

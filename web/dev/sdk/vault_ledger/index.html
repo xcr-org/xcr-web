@@ -67,6 +67,7 @@
     <a href="../../sdk/" aria-current="true">SDK reference</a>
     <ul class="toc">
       <li><a href="#main" aria-current="page">vault_ledger</a></li>
+      <li><a href="#types">Types</a></li>
       <li><a href="#functions">Functions</a></li>
       <li><a href="#constants">Constants</a></li>
     </ul>
@@ -86,18 +87,49 @@
 <h1><code>xcr_sdk::vault_ledger</code></h1>
 <p class="lead">The on-device Safety Vault ledger shared by Credits Desktop and Credits Mobile.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/vault_ledger.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
+<h2 id="types">Types</h2>
+<article class="ref-item" id="VaultLedgerRead">
+<h3><code>xcr_sdk::VaultLedgerRead</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum VaultLedgerRead</code></pre>
+<p>What <code>open_vault_ledger</code> found.</p>
+<details class="members"><summary>Variants and methods (3)</summary><ul>
+<li><code>Sealed</code><br><span class="muted">A sealed ledger of this wallet: loaded.</span></li>
+<li><code>LegacyPlainText</code><br><span class="muted">A clear-text ledger from an earlier build: loaded. Write <code>seal_vault_ledger</code>'s bytes over the file now.</span></li>
+<li><code>NotThisWallet</code><br><span class="muted">Not this wallet's ledger (the other slot's, or damaged): nothing loaded. Treat the vault as unknown until the node says otherwise, and do not overwrite the file on this unlock unless the user acts on the vault.</span></li>
+</ul></details>
+</article>
 <h2 id="functions">Functions</h2>
+<article class="ref-item" id="seal_vault_ledger">
+<h3><code>xcr_sdk::seal_vault_ledger</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn seal_vault_ledger(seed: &amp;[u8; 32], vault: &amp;VaultState) -&gt; Vec&lt;u8&gt;</code></pre>
+<p>Seals <code>vault</code>'s balance, next id and pending withdrawals for the wallet whose slot seed is <code>seed</code>: always <code>VAULT_LEDGER_SEALED_LEN</code> bytes, fresh nonce every time. At most <code>MAX_PENDING_VAULT_WITHDRAWALS</code> pending withdrawals are kept, as the node allows.</p>
+</article>
+<article class="ref-item" id="open_vault_ledger">
+<h3><code>xcr_sdk::open_vault_ledger</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn open_vault_ledger(seed: &amp;[u8; 32], raw: &amp;[u8], vault: &amp;mut VaultState) -&gt; VaultLedgerRead</code></pre>
+<p>Reads a ledger file's bytes into <code>vault</code>: a sealed ledger of the wallet whose slot seed is <code>seed</code>, or a clear-text ledger an earlier build wrote (which must then be sealed over at once: see <code>VaultLedgerRead</code>).</p>
+</article>
 <article class="ref-item" id="format_vault_ledger">
 <h3><code>xcr_sdk::format_vault_ledger</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn format_vault_ledger(vault: &amp;VaultState) -&gt; String</code></pre>
-<p>Serialises the vault's balance, next id and pending withdrawals.</p>
+<p>Serialises the vault's balance, next id and pending withdrawals as the clear-text ledger of earlier builds. Do not write this to disk: it shows the vault's balance to anyone who can read the folder. Write <code>seal_vault_ledger</code>'s bytes instead.</p>
 </article>
 <article class="ref-item" id="apply_vault_ledger">
 <h3><code>xcr_sdk::apply_vault_ledger</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn apply_vault_ledger(vault: &amp;mut VaultState, text: &amp;str)</code></pre>
-<p>Loads a ledger into <code>vault</code>, replacing its balance, next id and pending withdrawals. Malformed lines are skipped. Pending withdrawals always pay the wallet's own pocket, so the destination isn't stored.</p>
+<p>Loads a clear-text ledger into <code>vault</code>, replacing its balance, next id and pending withdrawals. For migrating old files; <code>open_vault_ledger</code> calls it. Malformed lines are skipped. Pending withdrawals always pay the wallet's own pocket, so the destination isn't stored.</p>
 </article>
 <h2 id="constants">Constants</h2>
+<article class="ref-item" id="VAULT_LEDGER_PLAIN_LEN">
+<h3><code>xcr_sdk::VAULT_LEDGER_PLAIN_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const VAULT_LEDGER_PLAIN_LEN: usize</code></pre>
+<p>The sealed ledger's plain body: always this long, padded with zeros.</p>
+</article>
+<article class="ref-item" id="VAULT_LEDGER_SEALED_LEN">
+<h3><code>xcr_sdk::VAULT_LEDGER_SEALED_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const VAULT_LEDGER_SEALED_LEN: usize</code></pre>
+<p>A sealed ledger file: nonce, sealed body, tag.</p>
+</article>
 <article class="ref-item" id="VAULT_LEDGER_FILE">
 <h3><code>xcr_sdk::VAULT_LEDGER_FILE</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const VAULT_LEDGER_FILE: &amp;str</code></pre>

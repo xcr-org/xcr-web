@@ -209,7 +209,7 @@
 <article class="ref-item" id="liabilities_root">
 <h3><code>xcr_sdk::reserves::liabilities_root</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn liabilities_root(leaves: &amp;[LiabilityLeaf]) -&gt; Option&lt;(Hash32, EdwardsPoint)&gt;</code></pre>
-<p>Root of the Merkle sum tree over <code>leaves</code>: the hash the pockets sign, and the commitment to the total owed. <code>None</code> if a commitment isn't a valid point.</p>
+<p>Root of the Merkle sum tree over <code>leaves</code>: the hash the pockets sign, and the commitment to the total owed. <code>None</code> if a commitment isn't the canonical encoding of a prime-order-subgroup point (XCR-20: a torsion pair <code>C1 + T</code>, <code>C2 - T</code> would otherwise cancel in the sum).</p>
 </article>
 <article class="ref-item" id="verify_reserves">
 <h3><code>xcr_sdk::reserves::verify_reserves</code> <span class="chip">fn</span></h3>

@@ -92,7 +92,7 @@
 <h3><code>xcr_sdk::TabError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum TabError</code></pre>
 <p>Why a group, entry, ledger or settlement was refused.</p>
-<details class="members"><summary>Variants and methods (31)</summary><ul>
+<details class="members"><summary>Variants and methods (32)</summary><ul>
 <li><code>BadCode</code><br><span class="muted">The text isn't a well-formed code of the expected kind.</span></li>
 <li><code>BadName</code><br><span class="muted">A group or member name is empty, too long or has control characters.</span></li>
 <li><code>BadMemo</code><br><span class="muted">The memo is too long or has control characters.</span></li>
@@ -111,6 +111,7 @@
 <li><code>SharesDoNotSum</code><br><span class="muted">Explicit shares that don't add up to the amount.</span></li>
 <li><code>NoDebtor</code><br><span class="muted">Nobody but the payer shares the cost, so nobody owes anything.</span></li>
 <li><code>BadSettlement</code><br><span class="muted">A settlement entry that isn't one payment to one other member.</span></li>
+<li><code>SettlementBundleMismatch</code><br><span class="muted">A settlement entry whose Bundle, as its payer signed it, doesn't have the id the entry names, or doesn't pay the recipient exactly the entry's amount.</span></li>
 <li><code>WrongSigner</code><br><span class="muted">A signature from someone who is neither the payer nor a debtor of the entry.</span></li>
 <li><code>BadSignature</code><br><span class="muted">A signature that doesn't verify for its signer.</span></li>
 <li><code>DuplicateSignature</code><br><span class="muted">Two signatures from the same signer.</span></li>
@@ -164,7 +165,18 @@
 <p>What an entry records.</p>
 <details class="members"><summary>Variants and methods (2)</summary><ul>
 <li><code>Expense</code><br><span class="muted">A shared cost one member paid for.</span></li>
-<li><code>Settlement</code><br><span class="muted">A payment from one member to another that settles what was owed, made on chain in the Bundle with this id.</span></li>
+<li><code>Settlement</code><br><span class="muted">A payment from one member to another that settles what was owed, made on chain in the Bundle with this id, signed with these terms.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="BundleTerms">
+<h3><code>xcr_sdk::BundleTerms</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct BundleTerms</code></pre>
+<p>The terms of the Bundle a settlement was paid in, as its payer signed them: with the payer's address they give the Bundle's id (<code>bundle_digest</code>), so the recipient can see what the Bundle paid them without trusting the entry's word for it.</p>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
+<li><code>pub ops_bytes: Vec&lt;u8&gt;</code><br><span class="muted">The Bundle's steps, encoded as signed (<code>encode_bundle_ops</code>).</span></li>
+<li><code>pub max_xcr_debit: Amount</code></li>
+<li><code>pub fee: Amount</code></li>
+<li><code>pub salt: [u8; 16]</code></li>
 </ul></details>
 </article>
 <article class="ref-item" id="Split">
@@ -180,7 +192,7 @@
 <h3><code>xcr_sdk::Expense</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct Expense</code></pre>
 <p>One entry in a group's tab, before signatures.</p>
-<details class="members"><summary>Public fields and methods (16)</summary><ul>
+<details class="members"><summary>Public fields and methods (17)</summary><ul>
 <li><code>pub group_id: Hash32</code></li>
 <li><code>pub kind: ExpenseKind</code></li>
 <li><code>pub payer: Address</code><br><span class="muted">Who paid.</span></li>
@@ -190,7 +202,8 @@
 <li><code>pub memo: String</code></li>
 <li><code>pub at_unix: u64</code><br><span class="muted">When it happened, as the device that made the entry says. Not checked against any clock.</span></li>
 <li><code>pub fn new(group_id: Hash32, payer: Address, seq: u64, amount: Amount, mut split: Split, memo: &amp;str, at_unix: u64) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Builds a shared-cost entry, putting the split into its canonical (address) order and checking it.</span></li>
-<li><code>pub fn settlement(group_id: Hash32, transfer: &amp;SettlementTransfer, seq: u64, bundle_id: Hash32, at_unix: u64) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Builds the entry that records <code>transfer</code> as paid on chain in the Bundle <code>bundle_id</code>. The one who paid signs it; the one who was paid countersigns once the money has arrived.</span></li>
+<li><code>pub fn settlement(group_id: Hash32, transfer: &amp;SettlementTransfer, seq: u64, bundle_id: Hash32, terms: BundleTerms, at_unix: u64) -&gt; Result&lt;Self, TabError&gt;</code><br><span class="muted">Builds the entry that records <code>transfer</code> as paid on chain in the Bundle <code>bundle_id</code>. The one who paid signs it; the one who was paid countersigns once the money has arrived.</span></li>
+<li><code>pub fn check_settlement_bundle(&amp;self, chain: &amp;ChainDomain) -&gt; Result&lt;Hash32, TabError&gt;</code><br><span class="muted">For a settlement entry, checks that its Bundle terms, signed by the payer on <code>chain</code>, have the id the entry names and pay the recipient exactly the entry's amount (in one step, as <code>settlement_bundles</code> adds payments between two members together). Returns the Bundle's id, which the caller must still find on chain before the recipient confirms the payment.</span></li>
 <li><code>pub fn validate(&amp;self) -&gt; Result&lt;(), TabError&gt;</code><br><span class="muted">Checks the entry by itself: amounts, split and memo. Membership is checked against a group by <code>SignedExpense::verify</code>.</span></li>
 <li><code>pub fn shares(&amp;self) -&gt; Result&lt;Vec&lt;(Address, Amount)&gt;, TabError&gt;</code><br><span class="muted">Every participant's share of the amount, in ascending address order. The shares sum to the amount exactly.</span></li>
 <li><code>pub fn debtors(&amp;self) -&gt; Result&lt;Vec&lt;(Address, Amount)&gt;, TabError&gt;</code><br><span class="muted">The shares of everyone but the payer: what each of them owes the payer for this entry.</span></li>
@@ -301,7 +314,7 @@
 <h3><code>xcr_sdk::SettlementBundle</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct SettlementBundle</code></pre>
 <p>One member's settlement payments as one all-or-nothing Bundle for that member to sign.</p>
-<details class="members"><summary>Public fields and methods (8)</summary><ul>
+<details class="members"><summary>Public fields and methods (9)</summary><ul>
 <li><code>pub payer: Address</code><br><span class="muted">The member who signs and pays.</span></li>
 <li><code>pub part: u32</code><br><span class="muted">0 for the payer's first Bundle; higher only if they pay more than 16 people.</span></li>
 <li><code>pub transfers: Vec&lt;SettlementTransfer&gt;</code><br><span class="muted">The payments, in ascending recipient order: 1 to 16 of them, all from <code>payer</code>.</span></li>
@@ -309,6 +322,7 @@
 <li><code>pub fn total(&amp;self) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">What the payments add up to, without the fee.</span></li>
 <li><code>pub fn max_xcr_debit(&amp;self, fee: Amount) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">The most the Bundle may take from the payer, fee included: the <code>max_xcr_debit</code> to sign.</span></li>
 <li><code>pub fn salt(&amp;self, group_id: &amp;Hash32, state_id: &amp;Hash32) -&gt; [u8; 16]</code><br><span class="muted">The Bundle's salt, from the group, the ledger state being settled (<code>TabLedger::state_id</code>), the payer and the part. The same settlement therefore always signs to the same Bundle id, and the node refuses an id it has already finalised: paying the same state twice by mistake fails instead of paying double.</span></li>
+<li><code>pub fn terms(&amp;self, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;BundleTerms, TabError&gt;</code><br><span class="muted">The terms <code>sign</code> signs with this fee and salt: what a settlement entry carries so the recipient can check the payment (<code>Expense::check_settlement_bundle</code>).</span></li>
 <li><code>pub fn sign(&amp;self, chain: &amp;ChainDomain, seed: &amp;[u8; 32], fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, TabError&gt;</code><br><span class="muted">Signs the Bundle with the payer's wallet. Refused if <code>seed</code> is another member's.</span></li>
 </ul></details>
 </article>

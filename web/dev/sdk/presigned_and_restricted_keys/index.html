@@ -199,11 +199,12 @@
 </article>
 <article class="ref-item" id="sign_restricted_key_use_with_fee">
 <h3><code>xcr_sdk::sign_restricted_key_use_with_fee</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, bind_id: &amp;Hash32, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>Signs one use of a restricted key. <code>bind_id</code> is the id of the key's bind in force (from the node request <code>GetRestrictedKey</code>, or the owner): a use signed under an earlier bind is refused once the key is revoked or bound again.</p>
 </article>
 <article class="ref-item" id="sign_restricted_key_use">
 <h3><code>xcr_sdk::sign_restricted_key_use</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_use(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_use(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, bind_id: &amp;Hash32, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="format_pay_button_json">
 <h3><code>xcr_sdk::format_pay_button_json</code> <span class="chip">fn</span></h3>

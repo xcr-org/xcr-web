@@ -135,7 +135,7 @@
 <li><code>pub const fn channel_id(&amp;self) -&gt; &amp;Hash32</code><br><span class="muted">The channel the voucher names.</span></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads either voucher code: <code>xcrchan1_...</code> or <code>xcrchanp1_...</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn settle_amount_bits(&amp;self, chain: &amp;ChainDomain, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, deposit: Amount, already_settled: Amount, expired: bool) -&gt; Result&lt;Amount, ChannelCloseError&gt;</code><br><span class="muted">The channel's new settled total, in whole bits, if it is closed with this voucher.</span></li>
+<li><code>pub fn settle_amount_bits(&amp;self, chain: &amp;ChainDomain, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, deposit: Amount, already_settled: Amount) -&gt; Result&lt;Amount, ChannelCloseError&gt;</code><br><span class="muted">The channel's new settled total, in whole bits, if it is closed with this voucher.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="ChannelCloseError">
@@ -147,7 +147,7 @@
 <li><code>CapacityOverflow</code><br><span class="muted">What the channel still holds plus what it has paid does not fit in 64 bits.</span></li>
 <li><code>ExceedsDeposit</code><br><span class="muted">A whole-bit voucher for more than the channel ever held.</span></li>
 <li><code>BadSignature</code><br><span class="muted">The signature is not the payer's over this voucher.</span></li>
-<li><code>ZeroBeforeExpiry</code><br><span class="muted">The voucher is worth no whole bit, and the channel has not expired.</span></li>
+<li><code>Zero</code><br><span class="muted">The voucher is worth no whole bit.</span></li>
 <li><code>Stale</code><br><span class="muted">The voucher is worth no more than the channel has already paid.</span></li>
 </ul></details>
 </article>
@@ -172,11 +172,36 @@
 <pre class="sig"><code>pub fn paychan_subbit_tick_digest(chain: &amp;ChainDomain, channel_id: &amp;Hash32, cumulative_pico_xcr: u128) -&gt; Hash32</code></pre>
 <p>Canonical digest signed by each sub-bit (<code>10^-12 XCR</code>) streaming voucher.</p>
 </article>
+<article class="ref-item" id="paychan_reclaim_opens_at">
+<h3><code>xcr_sdk::paychan_reclaim_opens_at</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub const fn paychan_reclaim_opens_at(expiry_unix: u64) -&gt; u64</code></pre>
+<p>The first seal time at which the payer of a channel expiring at <code>expiry_unix</code> may reclaim it.</p>
+</article>
+<article class="ref-item" id="paychan_reclaim_digest">
+<h3><code>xcr_sdk::paychan_reclaim_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn paychan_reclaim_digest(chain: &amp;ChainDomain, channel_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<p>What the payer signs to take back what an expired channel still holds.</p>
+</article>
+<article class="ref-item" id="sign_paychan_reclaim">
+<h3><code>xcr_sdk::sign_paychan_reclaim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_paychan_reclaim(chain: &amp;ChainDomain, payer_seed: &amp;[u8; 32], channel_id: &amp;Hash32) -&gt; Vec&lt;u8&gt;</code></pre>
+<p>The payer's signed reclaim of <code>channel_id</code>.</p>
+</article>
+<article class="ref-item" id="verify_paychan_reclaim">
+<h3><code>xcr_sdk::verify_paychan_reclaim</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_paychan_reclaim(chain: &amp;ChainDomain, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks a reclaim against the payer key the channel stores.</p>
+</article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="PICO_PER_BIT">
 <h3><code>xcr_sdk::PICO_PER_BIT</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const PICO_PER_BIT: u128</code></pre>
 <p>Sub-bit resolution inside <code>PayChan</code> streaming vouchers (<code>1 bit = 1,000,000 pico_xcr</code>, so <code>1 pico_xcr = 10^-12 XCR</code> — 12 decimal places, <code>docs/LONG_TERM_SUSTAINABILITY.md</code> #13).</p>
+</article>
+<article class="ref-item" id="PAYCHAN_RECLAIM_GRACE_SECS">
+<h3><code>xcr_sdk::PAYCHAN_RECLAIM_GRACE_SECS</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const PAYCHAN_RECLAIM_GRACE_SECS: u64</code></pre>
+<p>How long after a channel's expiry the payee alone may still close it with a voucher. Only after this may the payer take the rest back (<code>paychan_reclaim_digest</code>), so a payee who is briefly offline at expiry still collects what the payer signed.</p>
 </article>
 </div>
 </main>
