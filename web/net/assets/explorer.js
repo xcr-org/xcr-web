@@ -2,12 +2,11 @@
 
 // xcr-credits.net explorer: search results and aggregate network totals (zero device listings).
 import { classify, inspect, LOOKUPS_AVAILABLE } from "./data.js";
-import { $, el, icon, fill, showTileWhen, fmtInt, fmtAmount, amountNodes, renderHealth, hashNode, startLive, startCountdown, statusChip, utc, ago, longDate, plainRow, privateValue } from "./ui.js";
+import { $, el, icon, fill, showTileWhen, fmtInt, fmtAmount, amountNodes, renderHealth, hashNode, startLive, statusChip, utc, ago, plainRow, privateValue } from "./ui.js";
 
 const params = new URLSearchParams(location.search);
 const query = classify(params.get("q"));
 const result = $("#result");
-let genesis = new Date("2027-01-01T00:00:00Z");
 let lastSnapshot = null;
 
 if (query.kind !== "empty") $("#q").value = params.get("q").trim();
@@ -168,7 +167,6 @@ if (query.kind !== "empty") {
 
 function render(s) {
   lastSnapshot = s;
-  genesis = s.mainnetGenesis;
   renderHealth(s);
   fill("epoch", fmtInt(s.epoch));
   fill("tx-count", fmtInt(s.finalizedTx));
@@ -176,7 +174,6 @@ function render(s) {
   fill("supply", ...amountNodes(s.supply));
   fill("burned", ...amountNodes(s.burned));
   fill("state-root", s.stateRoot ? hashNode(s.stateRoot) : "Offline");
-  fill("genesis", longDate(s.mainnetGenesis));
   if (query.kind === "epoch") renderQuery(s);
 }
 
@@ -185,4 +182,3 @@ startLive(render, () => {
     show(banner("danger", "wifi-slash", "Couldn't answer this search", "Epoch details come from the network snapshot, which didn't load. This page tries again every minute."));
   }
 });
-startCountdown(() => genesis);

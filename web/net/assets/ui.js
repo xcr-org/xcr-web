@@ -53,7 +53,6 @@ export function ago(sec) {
   return h < 48 ? `${h} hours ago` : `${Math.round(h / 24)} days ago`;
 }
 export const utc = (d) => d.toUTCString().replace("GMT", "UTC");
-export const longDate = (d) => `${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
 
 export function hashNode(hex) {
   const wrap = el("span", { class: "hash" });
@@ -110,24 +109,6 @@ export function renderHealth(s) {
   fill("health-chip", statusChip(h.level, h.word));
   fill("checked", el("time", { datetime: s.generatedAt.toISOString(), title: utc(s.generatedAt) }, ago(s.ageSeconds)));
   return h;
-}
-
-export function startCountdown(getGenesis) {
-  const box = $("[data-countdown]");
-  if (!box) return;
-  const tick = () => {
-    let s = Math.max(0, Math.floor((getGenesis().getTime() - Date.now()) / 1000));
-    if (s === 0) { box.replaceChildren(el("p", {}, "Mainnet is live.")); return; }
-    const d = Math.floor(s / 86400); s %= 86400;
-    const h = Math.floor(s / 3600); s %= 3600;
-    const m = Math.floor(s / 60);
-    fill("cd-days", d);
-    fill("cd-hours", String(h).padStart(2, "0"));
-    fill("cd-minutes", String(m).padStart(2, "0"));
-    fill("cd-seconds", String(s % 60).padStart(2, "0"));
-  };
-  tick();
-  setInterval(tick, 1000);
 }
 
 export function startLive(render, onFirstError) {

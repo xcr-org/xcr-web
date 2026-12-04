@@ -46,8 +46,8 @@ offline.
 The releases page is updated by hand with each release: copy the checksums from the release's
 `.sha256` files.
 
-The countdown on the home and explorer pages shows the earliest launch time the current release
-allows, read from `mainnet_genesis_utc` in the snapshot (`assets/ui.js`, `startCountdown`). It is
-not a launch date: mainnet launches when the network is ready.
+The home and explorer pages show no launch date or countdown: mainnet opens when the network is
+ready. The snapshot's `mainnet_genesis_utc` (the genesis time currently in the code, to be set to the
+real launch moment in the launch release) is not shown.
 
 Icons in `assets/icons.svg` are from [Phosphor](https://github.com/phosphor-icons/core) (MIT).
