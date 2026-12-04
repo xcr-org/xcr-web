@@ -1,0 +1,67 @@
+path: pay/index.html
+title: Payment request
+description: A Credits payment request from a tag, a QR code or a link, read in your browser. Nothing about it is sent anywhere.
+nav:
+---
+    <div class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Payment request</li></ol></nav>
+        <h1>Payment request</h1>
+        <p class="lead">Someone is asking to be paid in Credits (XCR). Check what they ask for below, then pay it in the Credits app, where you confirm it before anything is sent.</p>
+      </div>
+    </div>
+
+    <div class="container pay-page">
+      <section class="section tight" aria-labelledby="request">
+        <h2 id="request" class="visually-hidden">The request</h2>
+        <div class="card pay-card" data-pay>
+          <!-- Shown until pay.js reads the request; it needs JavaScript, because the request is
+               after the # in the link and never reaches this server. -->
+          <p class="mb-0" data-pay-loading>This page reads the payment request in your browser, so it needs JavaScript. Turn JavaScript on for this page to see the request.</p>
+
+          <div class="banner warning" data-pay-error hidden>
+            {{i:warning}}
+            <p><strong data-pay-error-title>This link wasn't opened.</strong> <span data-pay-error-text></span></p>
+          </div>
+
+          <dl class="pay-lines" data-pay-lines hidden>
+            <div><dt>Who you&#39;d pay</dt><dd><code class="hash" data-pay-to></code><span class="muted" data-pay-kind></span></dd></div>
+            <div><dt>Amount</dt><dd data-pay-amount></dd></div>
+            <div data-pay-invoice-row hidden><dt>Reference</dt><dd data-pay-invoice></dd></div>
+            <div data-pay-note-row hidden><dt>Note</dt><dd data-pay-note></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section tight" aria-labelledby="pay-it" data-pay-actions hidden>
+        <h2 id="pay-it">Pay it</h2>
+        <ol class="pay-steps">
+          <li><strong>On a computer:</strong> copy the request, then open <strong>Send</strong> in Credits Desktop and paste it into <strong>To</strong>. The amount and note fill in, and the app shows the payment for you to check and confirm.</li>
+          <li><strong>Credits for iPhone and Android is coming soon.</strong> Once it is out, a tap on a Credits tag or a scan with your phone&#39;s camera opens the request in the app.</li>
+        </ol>
+        <div class="pay-actions">
+          <button class="btn btn-primary" type="button" data-pay-copy>{{i:copy}}<span data-pay-copy-label>Copy payment request</span></button>
+          <a class="btn btn-outline" href="../download/" data-pay-open>{{i:arrow-square-out}}Open in Credits</a>
+        </div>
+        <code class="hash" data-pay-uri hidden></code>
+        <p class="muted pay-small">Open in Credits works where a Credits app that opens payment links is installed. If nothing happens, copy the request instead.</p>
+      </section>
+
+      <section class="section tight" aria-labelledby="private">
+        <div class="banner">
+          {{i:eye-slash}}
+          <p><strong id="private">Nothing was sent anywhere.</strong> The request is the part of the link after <code>#</code>, which your browser never sends to our server, so it isn&#39;t in any log. This page reads it on your device, has no analytics and keeps nothing. Paying happens only in the Credits app, after you confirm.</p>
+        </div>
+      </section>
+
+      <section class="section tight" aria-labelledby="get">
+        <h2 id="get">Don&#39;t have Credits yet?</h2>
+        <p>Credits Desktop runs on Windows and Linux. Credits for Mac, iPhone and Android is coming soon: we&#39;re releasing it once it has been fully tested.</p>
+        <div class="pay-actions">
+          <a class="btn btn-secondary" href="../download/#computer">{{i:download-simple}}Get Credits Desktop</a>
+          <a class="btn btn-ghost" href="../download/#phone">{{i:device-mobile}}About the phone apps</a>
+        </div>
+        <p class="muted pay-small">Only download Credits from <a href="../download/">our download page</a>. Someone asking you to install an app from anywhere else is a warning sign; see <a href="../help/scams/">Safety and scams</a>.</p>
+      </section>
+    </div>
+    <script src="{{root}}pay.js" defer></script>
