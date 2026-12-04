@@ -107,6 +107,11 @@
 <pre class="sig"><code>pub fn build_direct_legacy_allocation(destination: Address, share_bps: u16) -&gt; Option&lt;LegacyAllocation&gt;</code></pre>
 <p>Builds a direct Pocket / Multisig <code>LegacyAllocation</code> when the owner specifies a bare <code>Address</code> rather than a stealth meta-address (no ML-KEM key, so <code>sealed_note</code> is blank zero bytes).</p>
 </article>
+<article class="ref-item" id="heir_escrow_claim_id">
+<h3><code>xcr_sdk::heir_escrow_claim_id</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn heir_escrow_claim_id(owner: &amp;Address, recipient_index: usize, wave: u32) -&gt; Hash32</code></pre>
+<p>The held payments in which a finalized estate keeps what it pays heir <code>recipient_index</code> (an allocation that is not a stealth address), when the plan has an heirs' claim window (<code>docs/LONG_TERM_SUSTAINABILITY.md</code> #19). Wave <code>0</code> holds the heir's share until they claim it; claiming it is their proof of life. Each later payout tops up the first wave the heir has not claimed yet, so an heir finds everything by claiming waves <code>0, 1, 2, …</code> in turn until one does not exist.</p>
+</article>
 <article class="ref-item" id="scan_finalized_legacy_allocation">
 <h3><code>xcr_sdk::scan_finalized_legacy_allocation</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn scan_finalized_legacy_allocation(stealth_kp: &amp;StealthKeypair, alloc: &amp;LegacyAllocation) -&gt; Option&lt;(Address, u16, [u8; 32], String)&gt;</code></pre>

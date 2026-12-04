@@ -981,6 +981,7 @@
 ["xcr_sdk::open_legacy_note_512","sdk/legacy_and_vault/#open_legacy_note_512","SDK item","Decrypts and authenticates a 540-byte sealed_note using the output's stealth memo_key. Returns Some(\"\") if the owner left no message, Som…"],
 ["xcr_sdk::build_stealth_legacy_allocation","sdk/legacy_and_vault/#build_stealth_legacy_allocation","SDK item","Builds a stealth-blinded LegacyAllocation from a recipient's StealthMetaAddress (xcrstealth2_), hiding who the recipient is on-chain whil…"],
 ["xcr_sdk::build_direct_legacy_allocation","sdk/legacy_and_vault/#build_direct_legacy_allocation","SDK item","Builds a direct Pocket / Multisig LegacyAllocation when the owner specifies a bare Address rather than a stealth meta-address (no ML-KEM …"],
+["xcr_sdk::heir_escrow_claim_id","sdk/legacy_and_vault/#heir_escrow_claim_id","SDK item","The held payments in which a finalized estate keeps what it pays heir recipient_index (an allocation that is not a stealth address), when…"],
 ["xcr_sdk::scan_finalized_legacy_allocation","sdk/legacy_and_vault/#scan_finalized_legacy_allocation","SDK item","Recipient-side scanner for a finalized LegacyAllocation: returns (one_time_address, share_bps, kdf, decrypted_personal_note) if alloc bel…"],
 ["xcr_sdk::vault_deposit_digest","sdk/legacy_and_vault/#vault_deposit_digest","SDK item",""],
 ["xcr_sdk::vault_queue_withdrawal_digest","sdk/legacy_and_vault/#vault_queue_withdrawal_digest","SDK item",""],
