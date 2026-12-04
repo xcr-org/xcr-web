@@ -202,7 +202,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <p><code>xcr-net</code> is licensed under Apache-2.0, like every crate in <code>xcr-core</code>; see <a href="../sdk/#licence">Licence</a>.</p>
 <h3 id="node-requests">Requests</h3>
 <!-- gen:rpc-node-requests -->
-<p class="ref-count">117 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
+<p class="ref-count">118 request types in <code>xcr_net::NodeRpcRequest</code>.</p>
 <div class="table-scroll"><table class="ref-table">
 <thead><tr><th scope="col">Tag</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead>
 <tbody>
@@ -254,6 +254,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <tr id="req-GetOrderBook"><td class="num">39</td><td><code>GetOrderBook</code></td><td><code>asset_id: Option&lt;Hash32&gt;</code></td></tr>
 <tr id="req-RegisterOrTransferHandle"><td class="num">40</td><td><code>RegisterOrTransferHandle</code></td><td><code>is_transfer: bool</code> <code>tx_id: Hash32</code> <code>normalized_name: String</code> <code>actor: Address</code> <code>actor_pubkey: PublicKey</code> <code>target_owner: Address</code> <code>stealth_uri: String</code> <code>fee: Amount</code> <code>salt: [u8; 16]</code> <code>sig65: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-ResolveHandle"><td class="num">41</td><td><code>ResolveHandle</code></td><td><code>name: String</code></td></tr>
+<tr id="req-ReleaseHandle"><td class="num">212</td><td><code>ReleaseHandle</code><br><span class="muted">The owner gives <code>@name.xcr</code> back to the open namespace (<code>xcr_contracts::onchain_names::handle_release_digest</code>).</span></td><td><code>tx_id: Hash32</code> <code>normalized_name: String</code> <code>owner: Address</code> <code>owner_pubkey: PublicKey</code> <code>fee: Amount</code> <code>salt: [u8; 16]</code> <code>sig65: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-ParallelLanePay"><td class="num">42</td><td><code>ParallelLanePay</code></td><td><code>tx_id: Hash32</code> <code>sender: Address</code> <code>sender_pubkey: PublicKey</code> <code>recipient: Address</code> <code>lane_id: u32</code> <code>lane_seq: u64</code> <code>amount: Amount</code> <code>fee: Amount</code> <code>sig65: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-GetDeedsAndEndorsements"><td class="num">43</td><td><code>GetDeedsAndEndorsements</code></td><td><code>owner_or_subject: Option&lt;Address&gt;</code> <code>lane_id: u32</code></td></tr>
 <tr id="req-ExecuteBundle"><td class="num">44</td><td><code>ExecuteBundle</code></td><td><code>batch_id: Hash32</code> <code>sender: Address</code> <code>sender_pubkey: PublicKey</code> <code>ops_bytes: Vec&lt;u8&gt;</code> <code>max_xcr_debit: Amount</code> <code>fee: Amount</code> <code>salt: [u8; 16]</code> <code>sig65: Vec&lt;u8&gt;</code></td></tr>
@@ -356,7 +357,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <tr id="resp-AssetPortfolio"><td class="num">18</td><td><code>AssetPortfolio</code></td><td><code>assets: Vec&lt;AssetWireRecord&gt;</code></td></tr>
 <tr id="resp-SupplyAndContractsSummary"><td class="num">19</td><td><code>SupplyAndContractsSummary</code></td><td><code>pockets_total: Amount</code> <code>stealth_utxos_total: Amount</code> <code>locked_contracts_total: Amount</code> <code>circulating_supply: Amount</code> <code>total_burned: Amount</code> <code>delta_conserved: bool</code> <code>open_script_vaults: u32</code> <code>group_pledges: Vec&lt;GroupPledgeWireRecord&gt;</code></td></tr>
 <tr id="resp-OrderBookSnapshot"><td class="num">20</td><td><code>OrderBookSnapshot</code></td><td><code>orders: Vec&lt;OrderWireRecord&gt;</code></td></tr>
-<tr id="resp-HandleResolution"><td class="num">21</td><td><code>HandleResolution</code></td><td><code>found: bool</code> <code>normalized_name: String</code> <code>owner: Address</code> <code>stealth_uri: String</code> <code>registered_epoch: u64</code></td></tr>
+<tr id="resp-HandleResolution"><td class="num">21</td><td><code>HandleResolution</code></td><td><code>found: bool</code> <code>normalized_name: String</code> <code>owner: Address</code> <code>stealth_uri: String</code> <code>owner_since_epoch: u64</code></td></tr>
 <tr id="resp-LaneAndDeedSnapshot"><td class="num">22</td><td><code>LaneAndDeedSnapshot</code></td><td><code>next_lane_seq: u64</code> <code>deeds: Vec&lt;DeedWireRecord&gt;</code> <code>endorsements: Vec&lt;EndorsementWireRecord&gt;</code></td></tr>
 <tr id="resp-PollSnapshot"><td class="num">23</td><td><code>PollSnapshot</code></td><td><code>polls: Vec&lt;PollWireRecord&gt;</code> <code>total_delegates: u32</code></td></tr>
 <tr id="resp-PoolsAndPricesSnapshot"><td class="num">25</td><td><code>PoolsAndPricesSnapshot</code></td><td><code>pools: Vec&lt;LiquidityPoolWireRecord&gt;</code> <code>feeds: Vec&lt;PriceFeedWireRecord&gt;</code></td></tr>

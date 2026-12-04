@@ -92,6 +92,11 @@
 <h3><code>xcr_sdk::SignedHandleRegistration</code> <span class="chip">type</span></h3>
 <pre class="sig"><code>pub type SignedHandleRegistration = (String, Address, PublicKey, Amount, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
+<article class="ref-item" id="SignedHandleRelease">
+<h3><code>xcr_sdk::SignedHandleRelease</code> <span class="chip">type</span></h3>
+<pre class="sig"><code>pub type SignedHandleRelease = (String, Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>A signed release: <code>(normalized_name, owner, owner_pubkey, tx_id, sig65)</code>.</p>
+</article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="normalize_xcr_handle">
 <h3><code>xcr_sdk::normalize_xcr_handle</code> <span class="chip">fn</span></h3>
@@ -128,26 +133,26 @@
 <h3><code>xcr_sdk::verify_handle_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_handle_sig(pubkey: &amp;PublicKey, owner: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
 </article>
-<article class="ref-item" id="handle_renew_digest">
-<h3><code>xcr_sdk::handle_renew_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn handle_renew_digest(chain: &amp;ChainDomain, normalized_name: &amp;str, owner: &amp;Address, renewal_epoch: u64) -&gt; Hash32</code></pre>
-<p>Domain-separated zero-burn proof-of-life renewal digest extending <code>@name.xcr</code> at <code>renewal_epoch</code>.</p>
+<article class="ref-item" id="handle_release_digest">
+<h3><code>xcr_sdk::handle_release_digest</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn handle_release_digest(chain: &amp;ChainDomain, normalized_name: &amp;str, owner: &amp;Address, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<p>What the owner signs to release <code>@name.xcr</code> back to the open namespace. Also the request's id; <code>salt</code> lets an owner who takes the handle again release it again later.</p>
 </article>
-<article class="ref-item" id="sign_handle_renew">
-<h3><code>xcr_sdk::sign_handle_renew</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_handle_renew(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], raw_handle: &amp;str, renewal_epoch: u64) -&gt; Result&lt;(String, Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
-<p>Signs a zero-burn <code>@name.xcr</code> proof-of-life heartbeat renewal.</p>
+<article class="ref-item" id="sign_handle_release">
+<h3><code>xcr_sdk::sign_handle_release</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn sign_handle_release(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], raw_handle: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedHandleRelease, &amp;'static str&gt;</code></pre>
+<p>Signs the release of <code>raw_handle</code> with the account key derived from <code>owner_seed</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="DEFAULT_HANDLE_LEASE_EPOCHS">
 <h3><code>xcr_sdk::DEFAULT_HANDLE_LEASE_EPOCHS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const DEFAULT_HANDLE_LEASE_EPOCHS: u64</code></pre>
-<p>Default <code>@name.xcr</code> proof-of-life lease (<code>5 years</code> = <code>2,628,000</code> 1-minute epochs) before a zero-burn renewal is required (<code>docs/LONG_TERM_SUSTAINABILITY.md</code> #9).</p>
+<p>Epochs without signed activity (<code>5 years</code> = <code>2,628,000</code> 1-minute epochs) after which the handle of a wallet holding no XCR becomes due to be freed. A wallet with funds keeps its handle indefinitely and never renews (<code>docs/LONG_TERM_SUSTAINABILITY.md</code> #9). The rule table holds the value in force (<code>xcr_consensus::HandleExpiryRules</code>).</p>
 </article>
 <article class="ref-item" id="DEFAULT_HANDLE_GRACE_EPOCHS">
 <h3><code>xcr_sdk::DEFAULT_HANDLE_GRACE_EPOCHS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const DEFAULT_HANDLE_GRACE_EPOCHS: u64</code></pre>
-<p>Additional grace window (<code>6 months</code> = <code>262,800</code> epochs) during which only the current owner may renew before an unrenewed handle returns to the open namespace.</p>
+<p>Grace period (<code>30 days</code> = <code>43,200</code> epochs) after <code>DEFAULT_HANDLE_LEASE_EPOCHS</code> before a due handle is actually freed.</p>
 </article>
 </div>
 </main>

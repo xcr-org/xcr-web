@@ -257,6 +257,7 @@ const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
     ("token-list", "assets", "Lists the tokens on the network and this wallet's balance of each.", false),
     ("handle-register", "assets", "Registers an <code>@name.xcr</code> handle for this wallet, so people can pay the name.", false),
     ("handle-transfer", "assets", "Hands an <code>@name.xcr</code> handle to another wallet.", false),
+    ("handle-release", "assets", "Gives up an <code>@name.xcr</code> handle this wallet holds, so that anyone can register it again. It confirms at the next epoch seal.", false),
     ("handle-resolve", "assets", "Looks up who an <code>@name.xcr</code> handle belongs to.", false),
     ("deed-issue", "assets", "Issues a deed: a one-of-a-kind item with a collection, a title and a fingerprint of the text it stands for.", false),
     ("deed-send", "assets", "Sends a deed this wallet holds to a new holder.", false),
