@@ -55,7 +55,7 @@ for my $f (@pages) {
         }
     }
     err($f, "unclosed: @stack") if @stack && $stack[0] ne 'html';
-    $ids_by_file{$f} = \%ids;
+    $ids_by_file{ File::Spec->rel2abs($f) } = \%ids;
     $html =~ /<script>/ and err($f, 'inline script');
     $html =~ /<h1\b/ or err($f, 'no h1');
     my $h1 = () = $html =~ /<h1\b/g;
@@ -72,13 +72,13 @@ for my $f (@pages) {
     local $/;
     my $html = <$fh>;
     close $fh;
-    my $ids = $ids_by_file{$f};
+    my $ids = $ids_by_file{ File::Spec->rel2abs($f) };
     while ($html =~ /aria-(?:labelledby|describedby|controls)="([^"]*)"/g) { for (split ' ', $1) { err($f, "idref $_ missing") unless $ids->{$_}; } }
     while ($html =~ /\shref="([^"]*)"/g) {
         my $h = $1;
         next if $h =~ /^(https?:|mailto:)/;
         my ($path, $frag) = split /#/, $h, 2;
-        my $target = $f;
+        my $target = File::Spec->rel2abs($f);
         if ($path ne '') {
             $target = File::Spec->rel2abs($path, dirname($f));
             $target .= '/index.html' if $path =~ m{/$} || $path eq '.';
@@ -87,7 +87,8 @@ for my $f (@pages) {
             unless (-e $target) { err($f, "broken link $h"); next; }
         }
         if (defined $frag && $frag ne '' && $target =~ /\.html$/) {
-            my $tids = $ids_by_file{ (grep { File::Spec->canonpath($_) eq File::Spec->canonpath($target) } keys %ids_by_file)[0] // '' };
+            # Both sides are absolute paths, so a link from another page finds the target's ids.
+            my $tids = $ids_by_file{ File::Spec->canonpath($target) };
             err($f, "broken fragment $h") unless $tids && $tids->{$frag};
         }
     }
