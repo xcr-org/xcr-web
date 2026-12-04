@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">217 commands, 126 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">220 commands, 130 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -238,8 +238,13 @@
 </article>
 <article class="ref-item" id="cmd-pay">
 <h3><code>pay</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Sends a private payment to a payment request (<code>xcr:</code> link), <code>@handle</code> or private receiving address (<code>--to</code>).</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--memo &lt;text&gt;</code></p>
+<p>Pays a payment request (<code>xcr:</code> link), <code>@handle</code> or address (<code>--to</code>). Where the shielded pool takes deposits (the practice and development networks today), a payment to a private address is a private pool spend, and a payment to a public or stealth address is refused unless you add <code>--public</code>. On Mainnet the pool stays closed until its audit, so payments are public and the wallet says why.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--memo &lt;text&gt;</code> <code>--public</code></p>
+</article>
+<article class="ref-item" id="cmd-pool-target">
+<h3><code>pool-target</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Sets the private balance the wallet keeps topped up from its Pocket while the pool takes deposits (<code>--amount</code>, in XCR; 0 turns automatic shielding off). The default is the Pocket's daily limit.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-pay-free">
 <h3><code>pay-free</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -508,6 +513,11 @@
 <h3><code>pool-balance</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Shows the wallet's balance in the quantum-safe private pool.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--viewing-key &lt;text&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-pool-status">
+<h3><code>pool-status</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows where a private payment stands (<code>--to</code>, its transaction id) and what it paid this wallet.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--to &lt;recipient&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-pool-audit">
 <h3><code>pool-audit</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
@@ -1183,6 +1193,11 @@
 <p>Signs a multi-platform post-quantum <code>XCR_NODE_RELEASE_V1</code> manifest with <code>32 KiB</code> binary Merkle roots for P2P swarm self-updates. For maintainers.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--out &lt;file&gt;</code> <code>--query &lt;text&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code> <code>--grace-days &lt;days&gt;</code> <code>--manifest &lt;file&gt;</code> <code>--target &lt;platform&gt;</code> <code>--protocol-version &lt;number&gt;</code> <code>--required-by-epoch &lt;number&gt;</code></p>
 </article>
+<article class="ref-item" id="cmd-node-release-signal">
+<h3><code>node-release-signal</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>As a miner: signals that you rebuilt a node release from its source (<code>--manifest</code>, <code>--source-tree-root</code>, <code>--toolchain-digest</code>) and got the same binaries, signed with your node's share key (<code>--data-dir</code>). After the Phase 2 handover a release installs only when 85% of compute has signalled for it. Pass the signal to your node with <code>node-release-seed --manifest</code>.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--out &lt;file&gt;</code> <code>--data-dir &lt;text&gt;</code> <code>--source-tree-root &lt;text&gt;</code> <code>--toolchain-digest &lt;text&gt;</code> <code>--manifest &lt;file&gt;</code></p>
+</article>
 <article class="ref-item" id="cmd-node-release-seed">
 <h3><code>node-release-seed</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Verifies a local <code>xcr-node</code> binary against a signed <code>XCR_NODE_RELEASE_V1</code> manifest (<code>--manifest</code>, <code>--bundle</code>) and seeds its <code>32 KiB</code> Merkle-proved chunks into one or more nodes so the P2P swarm distributes the update without a central server.</p>
@@ -1206,15 +1221,15 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">146</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">146</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">147</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">147</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">140</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">142</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">7</td></tr>
-<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">47</td></tr>
+<tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">48</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
-<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">39</td></tr>
+<tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">40</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">22</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
@@ -1225,7 +1240,7 @@
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">9</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">10</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
@@ -1244,6 +1259,9 @@
 <tr><td><code>--streams</code></td><td>number</td><td><code>24</code></td><td class="num">1</td></tr>
 <tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">6</td></tr>
 <tr><td><code>--replaces</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--data-dir</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--source-tree-root</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--toolchain-digest</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--members</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>
@@ -1278,6 +1296,7 @@
 <tr><td><code>--value</code></td><td>number</td><td><code>500</code></td><td class="num">4</td></tr>
 <tr><td><code>--choice</code></td><td>text</td><td><code>yes</code></td><td class="num">2</td></tr>
 <tr><td><code>--strict</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--public</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--allowlist</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--proof</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--feed</code></td><td>text</td><td><code>USD/XCR</code></td><td class="num">2</td></tr>
@@ -1309,7 +1328,7 @@
 <tr><td><code>--max-fee-bits-day</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--headers-file</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
+<tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--target</code></td><td>platform</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--artifact</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--tag</code></td><td>tag</td><td>none</td><td class="num">1</td></tr>

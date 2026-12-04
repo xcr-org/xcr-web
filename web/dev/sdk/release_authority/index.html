@@ -148,7 +148,7 @@
 <h3><code>xcr_sdk::ReleaseAuthority</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct ReleaseAuthority</code></pre>
 <p>The pair of keys a release must be signed with.</p>
-<details class="members"><summary>Public fields and methods (13)</summary><ul>
+<details class="members"><summary>Public fields and methods (15)</summary><ul>
 <li><code>pub fn new(classical_pubkey: [u8; 32], quantum_safe_key: PublicKey) -&gt; Option&lt;Self&gt;</code><br><span class="muted"><code>None</code> unless <code>classical_pubkey</code> is a valid curve point and <code>quantum_safe_key</code> is a hybrid key or a multisig of hybrid keys.</span></li>
 <li><code>pub fn official() -&gt; Self</code><br><span class="muted">The authority compiled into this build.</span></li>
 <li><code>pub fn single_signer(master_seed: &amp;[u8; 32]) -&gt; Self</code><br><span class="muted">The authority of a single signer holding <code>master_seed</code>.</span></li>
@@ -158,6 +158,8 @@
 <li><code>pub const fn quantum_safe_key(&amp;self) -&gt; &amp;PublicKey</code></li>
 <li><code>pub const fn commitment(&amp;self) -&gt; &amp;[u8; 32]</code><br><span class="muted">The 32-byte commitment of the quantum-safe key, which signed digests bind to.</span></li>
 <li><code>pub fn is_threshold(&amp;self) -&gt; bool</code><br><span class="muted"><code>true</code> when the quantum-safe key is a <code>k</code>-of-<code>n</code> policy.</span></li>
+<li><code>pub fn is_pinned(&amp;self) -&gt; bool</code><br><span class="muted"><code>true</code> once a real quantum-safe key is pinned: the all-zero commitment is the placeholder that stands in until the key ceremony (<code>docs/KEY_CEREMONY.md</code>).</span></li>
+<li><code>pub fn is_mainnet_ready(&amp;self) -&gt; bool</code><br><span class="muted"><code>true</code> when Mainnet may trust this authority: pinned, and a <code>k</code>-of-<code>n</code> policy. A Mainnet updater or installer never accepts a release from a single key or the placeholder.</span></li>
 <li><code>pub fn classical_pubkey_hex(&amp;self) -&gt; String</code></li>
 <li><code>pub fn authority_key_hex(&amp;self) -&gt; String</code><br><span class="muted">The quantum-safe key as pinned in <code>OFFICIAL_RELEASE_AUTHORITY_KEY_HEX</code>.</span></li>
 <li><code>pub fn verify_classical(&amp;self, message: &amp;[u8], sig64: &amp;[u8; 64]) -&gt; bool</code><br><span class="muted">Checks the classical signature over <code>message</code>.</span></li>

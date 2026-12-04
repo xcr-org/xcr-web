@@ -101,15 +101,21 @@
 <h3><code>xcr_sdk::KeystoreError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum KeystoreError</code></pre>
 <p>Errors returned when unlocking or decoding a wallet keystore file.</p>
-<details class="members"><summary>Variants and methods (5)</summary><ul>
+<details class="members"><summary>Variants and methods (6)</summary><ul>
 <li><code>MalformedHeader</code></li>
 <li><code>PasswordRequired</code></li>
 <li><code>InvalidPassword</code></li>
 <li><code>EmptyPassword</code></li>
 <li><code>LegacyDecoyNeedsPin</code><br><span class="muted">An older two-slot file whose other slot holds a decoy. It can only move to the current format when both slots are sealed again, which needs the duress PIN too: set the duress PIN again (<code>crate::duress::set_decoy</code>) or remove it (<code>crate::duress::clear_decoy</code>).</span></li>
+<li><code>NewerFormat</code><br><span class="muted">A wallet file written by a newer version of Credits (its magic, such as <code>XCRENC07</code>). This build cannot read it, and must not write over it: the user upgrades instead.</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
+<article class="ref-item" id="newer_wallet_format">
+<h3><code>xcr_sdk::newer_wallet_format</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn newer_wallet_format(raw: &amp;[u8]) -&gt; Option&lt;[u8; 8]&gt;</code></pre>
+<p>The magic of a wallet file written by a newer version of Credits than this one: <code>XCRSEED</code> above 1 or <code>XCRENC</code> above 06 (<code>xcr_secrets::key_file::PLAIN_WALLET</code> and <code>xcr_secrets::key_file::SEALED_WALLET</code>). <code>None</code> for every file this build reads, and for anything that is not a wallet file.</p>
+</article>
 <article class="ref-item" id="is_encrypted_wallet_bytes">
 <h3><code>xcr_sdk::is_encrypted_wallet_bytes</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn is_encrypted_wallet_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
