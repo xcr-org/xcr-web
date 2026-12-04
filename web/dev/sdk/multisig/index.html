@@ -114,12 +114,12 @@
 </article>
 <article class="ref-item" id="multisig_sign_cold_transfer">
 <h3><code>xcr_sdk::multisig_sign_cold_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn multisig_sign_cold_transfer(policy: &amp;MultisigPolicy, member_master_seed: &amp;[u8; 32], unsigned: &amp;UnsignedColdTransfer) -&gt; Result&lt;MultisigShare, &amp;'static str&gt;</code></pre>
-<p>Signs <code>unsigned</code> as one member of <code>policy</code>, using that member's wallet master seed.</p>
+<pre class="sig"><code>pub fn multisig_sign_cold_transfer(chain: &amp;ChainDomain, policy: &amp;MultisigPolicy, member_master_seed: &amp;[u8; 32], unsigned: &amp;UnsignedColdTransfer) -&gt; Result&lt;MultisigShare, &amp;'static str&gt;</code></pre>
+<p>Signs <code>unsigned</code>, for the network <code>chain</code>, as one member of <code>policy</code>, using that member's wallet master seed.</p>
 </article>
 <article class="ref-item" id="multisig_combine_cold_transfer">
 <h3><code>xcr_sdk::multisig_combine_cold_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn multisig_combine_cold_transfer(policy: &amp;MultisigPolicy, unsigned: &amp;UnsignedColdTransfer, shares: &amp;[MultisigShare]) -&gt; Result&lt;SignedColdTransfer, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn multisig_combine_cold_transfer(chain: &amp;ChainDomain, policy: &amp;MultisigPolicy, unsigned: &amp;UnsignedColdTransfer, shares: &amp;[MultisigShare]) -&gt; Result&lt;SignedColdTransfer, &amp;'static str&gt;</code></pre>
 <p>Combines at least <code>threshold</code> members' shares into the <code>xcrsigned2_</code> reply for <code>unsigned</code>. Shares for other transfers, from non-members, invalid or duplicated, are ignored.</p>
 </article>
 <h2 id="constants">Constants</h2>

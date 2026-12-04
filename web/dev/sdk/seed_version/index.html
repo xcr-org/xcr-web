@@ -100,7 +100,7 @@
 <article class="ref-item" id="keystore_leaks_seed">
 <h3><code>xcr_sdk::keystore_leaks_seed</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn keystore_leaks_seed(wallet_file: &amp;[u8], seed: &amp;[u8; 32]) -&gt; bool</code></pre>
-<p><code>true</code> if <code>wallet_file</code> is an <code>XCRENC01</code> keystore whose clear-text salt is the first 16 bytes of <code>seed</code>. Only earlier builds wrote such files, and anyone holding one can check guesses at the seed offline, without the password.</p>
+<p><code>true</code> if <code>wallet_file</code> is a legacy one-slot keystore (<code>XCRENC01</code> / <code>XCRENC03</code>) whose clear-text salt is the first 16 bytes of <code>seed</code>. Only earlier builds wrote such files, and anyone holding one can check guesses at the seed offline, without the password.</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="SEED_MARK_TAG">

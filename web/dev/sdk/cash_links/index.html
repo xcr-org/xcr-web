@@ -92,12 +92,13 @@
 <h3><code>xcr_sdk::CashLinkError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum CashLinkError</code></pre>
 <p>Why a cash link, its PIN or its parameters were refused.</p>
-<details class="members"><summary>Variants and methods (14)</summary><ul>
+<details class="members"><summary>Variants and methods (15)</summary><ul>
 <li><code>NotACashLink</code><br><span class="muted">The text is neither <code>xcrcash1_…</code> nor an <code>https://…/claim#k=…</code> URL.</span></li>
 <li><code>SecretInQuery</code><br><span class="muted">The URL carries the code in its query (<code>?k=</code>), which is sent to the server. Such a link has already shown its secret to the host and must not be trusted or claimed as safe.</span></li>
 <li><code>Malformed</code><br><span class="muted">The code is not base64url, or not the right length.</span></li>
 <li><code>BadChecksum</code><br><span class="muted">The code was cut short or altered in transit.</span></li>
 <li><code>UnsupportedVersion</code><br><span class="muted">The link was made by a newer wallet.</span></li>
+<li><code>RetiredVersion</code><br><span class="muted">The link was made by an older wallet whose derivation is no longer used.</span></li>
 <li><code>BadKdfRounds</code><br><span class="muted">The number of derivation rounds is 0 or above <code>CASH_LINK_MAX_KDF_ROUNDS</code>.</span></li>
 <li><code>PinRequired</code><br><span class="muted">The link needs a PIN and none was given.</span></li>
 <li><code>PinNotExpected</code><br><span class="muted">The link has no PIN and one was given.</span></li>
@@ -208,7 +209,12 @@
 <article class="ref-item" id="CASH_LINK_VERSION">
 <h3><code>xcr_sdk::CASH_LINK_VERSION</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const CASH_LINK_VERSION: u8</code></pre>
-<p>Version of the link code and of the seed derivation it names. A link with any other version is refused rather than guessed at.</p>
+<p>Version of the link code and of the seed derivation it names. A link with any other version is refused rather than guessed at. Version 1 (a chain of the old home-made keystore KDF) is retired: its links are refused with <code>CashLinkError::RetiredVersion</code> and go back to their senders at expiry.</p>
+</article>
+<article class="ref-item" id="CASH_LINK_KDF_MEMORY_KIB">
+<h3><code>xcr_sdk::CASH_LINK_KDF_MEMORY_KIB</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const CASH_LINK_KDF_MEMORY_KIB: u32</code></pre>
+<p>Memory of each cash-link Argon2id run, in KiB (64 MiB), fixed by <code>CASH_LINK_VERSION</code>.</p>
 </article>
 <article class="ref-item" id="CASH_LINK_DEFAULT_HOST">
 <h3><code>xcr_sdk::CASH_LINK_DEFAULT_HOST</code> <span class="chip">const</span></h3>
@@ -228,7 +234,7 @@
 <article class="ref-item" id="CASH_LINK_DEFAULT_KDF_ROUNDS">
 <h3><code>xcr_sdk::CASH_LINK_DEFAULT_KDF_ROUNDS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const CASH_LINK_DEFAULT_KDF_ROUNDS: u8</code></pre>
-<p>Default number of chained passes of the 16 MiB keystore function per derivation.</p>
+<p>Default number of Argon2id passes (<code>t</code>) per derivation: about 0.4 s on a desktop core.</p>
 </article>
 <article class="ref-item" id="CASH_LINK_MAX_KDF_ROUNDS">
 <h3><code>xcr_sdk::CASH_LINK_MAX_KDF_ROUNDS</code> <span class="chip">const</span></h3>

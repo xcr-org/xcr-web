@@ -126,68 +126,38 @@
 <article class="ref-item" id="is_paired_wallet_bytes">
 <h3><code>xcr_sdk::is_paired_wallet_bytes</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn is_paired_wallet_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
-<p><code>true</code> if <code>raw</code> is a two-slot wallet file (<code>XCRENC04</code> hardened <code>16 MiB</code> or legacy <code>XCRENC02</code>).</p>
-</article>
-<article class="ref-item" id="seal_paired_wallet">
-<h3><code>xcr_sdk::seal_paired_wallet</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn seal_paired_wallet(seed: &amp;[u8; 32], passphrase: &amp;str) -&gt; Result&lt;[u8; PAIRED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Seals <code>seed</code> as a new hardened <code>XCRENC04</code> (<code>16 MiB</code> KDF) two-slot wallet file: the wallet in a random slot, random bytes in the other.</p>
-</article>
-<article class="ref-item" id="open_paired_wallet">
-<h3><code>xcr_sdk::open_paired_wallet</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn open_paired_wallet(raw: &amp;[u8], passphrase: &amp;str) -&gt; Result&lt;OpenedWallet, KeystoreError&gt;</code></pre>
-<p>Opens a two-slot wallet file (<code>XCRENC04</code> or legacy <code>XCRENC02</code>). Tries both slots every time. If both somehow open, the wallet wins over the decoy.</p>
-</article>
-<article class="ref-item" id="open_any_wallet">
-<h3><code>xcr_sdk::open_any_wallet</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn open_any_wallet(raw: &amp;[u8], passphrase: Option&lt;&amp;str&gt;) -&gt; Result&lt;OpenedWallet, KeystoreError&gt;</code></pre>
-<p>Opens any wallet file the apps know: plain (<code>XCRSEED1</code>), one-slot (<code>XCRENC01</code> / <code>XCRENC03</code>) or two-slot (<code>XCRENC02</code> / <code>XCRENC04</code>).</p>
-</article>
-<article class="ref-item" id="open_and_pair">
-<h3><code>xcr_sdk::open_and_pair</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn open_and_pair(raw: &amp;[u8], passphrase: &amp;str) -&gt; Result&lt;(OpenedWallet, Option&lt;[u8; PAIRED_WALLET_LEN]&gt;), KeystoreError&gt;</code></pre>
-<p>Opens <code>raw</code> and returns it as a hardened <code>16 MiB</code> <code>XCRENC04</code> two-slot file, upgrading any one-slot <code>XCRENC01</code> / <code>XCRENC03</code> file (or standalone <code>SlotRole::Alone</code> legacy <code>XCRENC02</code> file) on the way without ever downgrading <code>16 MiB</code> key-derivation hardness!</p>
-</article>
-<article class="ref-item" id="reseal_slot">
-<h3><code>xcr_sdk::reseal_slot</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn reseal_slot(raw: &amp;[u8], slot: usize, seed: &amp;[u8; 32], new_passphrase: &amp;str, role: SlotRole) -&gt; Result&lt;[u8; PAIRED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Re-seals the slot <code>opened</code> came from under <code>new_passphrase</code>, keeping its role and leaving the other slot (and file format magic) intact so any paired decoy in the other slot keeps opening.</p>
-</article>
-<article class="ref-item" id="set_decoy">
-<h3><code>xcr_sdk::set_decoy</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn set_decoy(raw: &amp;[u8], password: &amp;str, decoy_seed: &amp;[u8; 32], pin: &amp;str) -&gt; Result&lt;[u8; PAIRED_WALLET_LEN], DuressError&gt;</code></pre>
-<p>Puts <code>decoy_seed</code>, sealed under <code>pin</code>, in the other slot of a hardened <code>XCRENC04</code> two-slot file, replacing whatever was there. <code>password</code> must open the wallet's own slot; both slots are sealed with <code>16 MiB</code> memory-hard KDF (<code>XCRENC04</code>).</p>
-</article>
-<article class="ref-item" id="clear_decoy">
-<h3><code>xcr_sdk::clear_decoy</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn clear_decoy(raw: &amp;[u8], password: &amp;str) -&gt; Result&lt;[u8; PAIRED_WALLET_LEN], DuressError&gt;</code></pre>
-<p>Removes the decoy: random bytes in its slot, and the wallet re-sealed as hardened <code>XCRENC04</code> <code>SlotRole::Alone</code>.</p>
-</article>
-<article class="ref-item" id="is_wallet_file_bytes">
-<h3><code>xcr_sdk::is_wallet_file_bytes</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn is_wallet_file_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
-<p><code>true</code> if <code>raw</code> is any wallet file the apps read: plain, one-slot or two-slot.</p>
+<p><code>true</code> if <code>raw</code> is a two-slot wallet file: current <code>XCRENC06</code> or legacy <code>XCRENC04</code> / <code>XCRENC02</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>
-<article class="ref-item" id="PAIRED_WALLET_MAGIC">
-<h3><code>xcr_sdk::PAIRED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const PAIRED_WALLET_MAGIC: [u8; 8]</code></pre>
-<p>Legacy v2 header of a two-slot wallet file (<code>64 KiB</code> KDF, backward-compatible).</p>
-</article>
-<article class="ref-item" id="PAIRED_HARDENED_WALLET_MAGIC">
-<h3><code>xcr_sdk::PAIRED_HARDENED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const PAIRED_HARDENED_WALLET_MAGIC: [u8; 8]</code></pre>
-<p>Hardened v4 header of a two-slot wallet file (<code>16 MiB</code> memory-hard KDF per slot).</p>
-</article>
-<article class="ref-item" id="SLOT_LEN">
-<h3><code>xcr_sdk::duress::SLOT_LEN</code> <span class="chip">const</span></h3>
-<pre class="sig"><code>pub const SLOT_LEN: usize</code></pre>
-<p>One sealed slot: salt, nonce, sealed seed and check.</p>
+<article class="ref-item" id="PAIRED_ARGON2_WALLET_MAGIC">
+<h3><code>xcr_sdk::PAIRED_ARGON2_WALLET_MAGIC</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const PAIRED_ARGON2_WALLET_MAGIC: [u8; 8]</code></pre>
+<p>Header of the current two-slot wallet file (Argon2id per slot, cost in the header).</p>
 </article>
 <article class="ref-item" id="PAIRED_WALLET_LEN">
 <h3><code>xcr_sdk::PAIRED_WALLET_LEN</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const PAIRED_WALLET_LEN: usize</code></pre>
-<p>A whole two-slot wallet file.</p>
+<p>A whole current two-slot <code>XCRENC06</code> wallet file.</p>
+</article>
+<article class="ref-item" id="PAIRED_WALLET_MAGIC">
+<h3><code>xcr_sdk::PAIRED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const PAIRED_WALLET_MAGIC: [u8; 8]</code></pre>
+<p>Legacy v2 header of a two-slot wallet file (<code>64 KiB</code> home-made KDF). Read-only.</p>
+</article>
+<article class="ref-item" id="PAIRED_HARDENED_WALLET_MAGIC">
+<h3><code>xcr_sdk::PAIRED_HARDENED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const PAIRED_HARDENED_WALLET_MAGIC: [u8; 8]</code></pre>
+<p>Legacy v4 header of a two-slot wallet file (<code>16 MiB</code> home-made KDF). Read-only.</p>
+</article>
+<article class="ref-item" id="LEGACY_SLOT_LEN">
+<h3><code>xcr_sdk::duress::LEGACY_SLOT_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const LEGACY_SLOT_LEN: usize</code></pre>
+<p>One legacy <code>XCRENC02</code> / <code>XCRENC04</code> slot: salt, nonce, sealed seed and check.</p>
+</article>
+<article class="ref-item" id="LEGACY_PAIRED_WALLET_LEN">
+<h3><code>xcr_sdk::LEGACY_PAIRED_WALLET_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const LEGACY_PAIRED_WALLET_LEN: usize</code></pre>
+<p>A whole legacy two-slot wallet file.</p>
 </article>
 <article class="ref-item" id="MIN_DURESS_PIN_LEN">
 <h3><code>xcr_sdk::MIN_DURESS_PIN_LEN</code> <span class="chip">const</span></h3>

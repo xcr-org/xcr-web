@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">209 commands, 120 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">209 commands, 121 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -1118,7 +1118,7 @@
 <article class="ref-item" id="cmd-release-sign">
 <h3><code>release-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs a desktop update manifest. For maintainers.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--query &lt;text&gt;</code> <code>--policy &lt;code&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code> <code>--protocol-version &lt;number&gt;</code> <code>--required-by-epoch &lt;number&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--bundle &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--query &lt;text&gt;</code> <code>--policy &lt;code&gt;</code> <code>--param &lt;text&gt;</code> <code>--value &lt;number&gt;</code> <code>--artifact &lt;text&gt;</code> <code>--protocol-version &lt;number&gt;</code> <code>--required-by-epoch &lt;number&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-release-authority">
 <h3><code>release-authority</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1271,6 +1271,7 @@
 <tr><td><code>--executor-key</code></td><td>code</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--manifest</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--target</code></td><td>platform</td><td>none</td><td class="num">2</td></tr>
+<tr><td><code>--artifact</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">2</td></tr>
 <tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--admin-cookie</code></td><td>file</td><td>none</td><td class="num">4</td></tr>

@@ -153,7 +153,7 @@
 <details class="members"><summary>Variants and methods (6)</summary><ul>
 <li><code>Private</code><br><span class="muted">A private payment: the transfer exactly as signed, and the output it paid. The recipient recomputes the transaction id, checks the output opens with its own scanning key, and asks a node whether that transaction is final.</span></li>
 <li><code>Public</code><br><span class="muted">A transfer to a public pocket (an exchange's deposit pocket). The exchange matches it against the deposit it saw.</span></li>
-<li><code>pub fn tx_id(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn tx_id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code><br><span class="muted">The payment's transaction id on the network <code>chain</code>.</span></li>
 <li><code>pub fn amount(&amp;self) -&gt; Amount</code></li>
 <li><code>pub fn payer(&amp;self) -&gt; Address</code></li>
 <li><code>pub fn is_private(&amp;self) -&gt; bool</code></li>
@@ -170,9 +170,9 @@
 <li><code>pub iso20022: Option&lt;Iso20022Memo&gt;</code></li>
 <li><code>pub travel_rule: Option&lt;TravelRuleData&gt;</code></li>
 <li><code>pub return_address: Option&lt;ReturnAddress&gt;</code></li>
-<li><code>pub fn id(&amp;self) -&gt; Hash32</code><br><span class="muted">One receipt per payment: its id is the payment's transaction id.</span></li>
+<li><code>pub fn id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code><br><span class="muted">One receipt per payment: its id is the payment's transaction id on the network <code>chain</code>.</span></li>
 <li><code>pub fn check(&amp;self) -&gt; Result&lt;(), ReceiptError&gt;</code></li>
-<li><code>pub fn check_paid_to(&amp;self, recipient: &amp;StealthKeypair) -&gt; Result&lt;Hash32, ReceiptError&gt;</code><br><span class="muted">For a private payment, checks it was made to <code>recipient</code> and returns its transaction id, for the caller to confirm with a node. Public transfers are matched by the exchange.</span></li>
+<li><code>pub fn check_paid_to(&amp;self, chain: &amp;ChainDomain, recipient: &amp;StealthKeypair) -&gt; Result&lt;Hash32, ReceiptError&gt;</code><br><span class="muted">For a private payment, checks it was made to <code>recipient</code> and returns its transaction id on the network <code>chain</code>, for the caller to confirm with a node. Public transfers are matched by the exchange.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Result&lt;Self, ReceiptError&gt;</code></li>
 <li><code>pub fn seal(&amp;self, to: &amp;StealthMetaAddress, entropy: [u8; 32]) -&gt; Result&lt;String, ReceiptError&gt;</code><br><span class="muted">Seals the receipt so only the holder of <code>to</code>'s scanning key can read it.</span></li>

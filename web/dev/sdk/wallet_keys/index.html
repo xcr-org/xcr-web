@@ -92,11 +92,12 @@
 <h3><code>xcr_sdk::UnlockedSeed</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct UnlockedSeed</code></pre>
 <p>An unlocked wallet in an app: its master seed and the seed for the network in use (<code>network_seed</code>). <code>Self::as_bytes</code> is the network's seed, so code that signs, receives or shows an address uses the right keys without knowing about networks; the master seed is only for the recovery words and the wallet file (<code>Self::master</code>). Both are wiped on drop.</p>
-<details class="members"><summary>Public fields and methods (5)</summary><ul>
+<details class="members"><summary>Public fields and methods (6)</summary><ul>
 <li><code>pub fn new(master: crate::ZeroizingSeed, network: NetworkProfile) -&gt; Self</code></li>
 <li><code>pub fn as_bytes(&amp;self) -&gt; &amp;[u8; 32]</code><br><span class="muted">The seed for the network in use: what every key comes from.</span></li>
 <li><code>pub fn master(&amp;self) -&gt; &amp;[u8; 32]</code><br><span class="muted">The master seed, the same on every network: recovery words and wallet files only.</span></li>
 <li><code>pub fn network(&amp;self) -&gt; NetworkProfile</code></li>
+<li><code>pub fn chain_domain(&amp;self) -&gt; ChainDomain</code><br><span class="muted">What this wallet's signatures commit to: the network in use and its genesis.</span></li>
 <li><code>pub fn set_network(&amp;mut self, network: NetworkProfile)</code><br><span class="muted">Switches to <code>network</code>'s keys.</span></li>
 </ul></details>
 </article>
@@ -133,8 +134,8 @@
 </article>
 <article class="ref-item" id="sign_fast_transfer">
 <h3><code>xcr_sdk::sign_fast_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_fast_transfer(kp: &amp;mut Keypair, kind: &amp;TransactionKind) -&gt; (Hash32, Vec&lt;u8&gt;)</code></pre>
-<p>Computes a transaction's id and signs it. A hybrid account publishes its key bundle with its first spend (nonce 0, <code>docs/QUANTUM_READINESS.md</code> D4); later spends carry only the two signatures and are checked against the bundle in chain state.</p>
+<pre class="sig"><code>pub fn sign_fast_transfer(chain: &amp;ChainDomain, kp: &amp;mut Keypair, kind: &amp;TransactionKind) -&gt; (Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>Computes a transaction's id on the network <code>chain</code> and signs it. A hybrid account publishes its key bundle with its first spend (nonce 0, <code>docs/QUANTUM_READINESS.md</code> D4); later spends carry only the two signatures and are checked against the bundle in chain state.</p>
 </article>
 <article class="ref-item" id="stealth_keypair">
 <h3><code>xcr_sdk::stealth_keypair</code> <span class="chip">fn</span></h3>

@@ -117,12 +117,12 @@
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const RAW_LEN: usize</code></li>
 <li><code>pub fn to_transaction_kind(&amp;self) -&gt; TransactionKind</code></li>
-<li><code>pub fn signing_digest(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn signing_digest(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code><br><span class="muted">The digest the cold device signs: this transfer on the network <code>chain</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code></li>
-<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;SignedColdTransfer, ColdSignError&gt;</code><br><span class="muted">Signs this transfer on the air-gapped device with the wallet's hybrid pocket key (zero network I/O). The signature carries the key bundle, so the watch-only device checks both halves with no chain state and a node accepts it whether or not this is the account's first spend. There is no fallback to any other kind of signature.</span></li>
-<li><code>pub fn attach_verified_signature(&amp;self, signed: &amp;SignedColdTransfer, account_key: &amp;PublicKey) -&gt; Result&lt;Transaction, ColdSignError&gt;</code><br><span class="muted">Turns this transfer and the air-gapped device's reply into the transaction to broadcast.</span></li>
+<li><code>pub fn sign_offline(&amp;self, chain: &amp;ChainDomain, master_seed: &amp;[u8; 32]) -&gt; Result&lt;SignedColdTransfer, ColdSignError&gt;</code><br><span class="muted">Signs this transfer on the air-gapped device with the wallet's hybrid pocket key (zero network I/O). The signature carries the key bundle, so the watch-only device checks both halves with no chain state and a node accepts it whether or not this is the account's first spend. There is no fallback to any other kind of signature.</span></li>
+<li><code>pub fn attach_verified_signature(&amp;self, chain: &amp;ChainDomain, signed: &amp;SignedColdTransfer, account_key: &amp;PublicKey) -&gt; Result&lt;Transaction, ColdSignError&gt;</code><br><span class="muted">Turns this transfer and the air-gapped device's reply into the transaction to broadcast.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="SignedColdTransfer">
@@ -159,7 +159,7 @@
 <pre class="sig"><code>pub struct ColdReplyCollector</code></pre>
 <p>The watch-only device's side of the air gap: collects the QR parts of the reply to one prepared transfer and turns them into the signed transaction.</p>
 <details class="members"><summary>Public fields and methods (4)</summary><ul>
-<li><code>pub fn new(unsigned: UnsignedColdTransfer, account_key: PublicKey) -&gt; Result&lt;Self, ColdSignError&gt;</code><br><span class="muted">Starts collecting the reply to <code>unsigned</code>, which spends from the account <code>account_key</code>. Refuses an account key that is not hybrid or hybrid multisig, or isn't this transfer's <code>from</code>.</span></li>
+<li><code>pub fn new(chain: ChainDomain, unsigned: UnsignedColdTransfer, account_key: PublicKey) -&gt; Result&lt;Self, ColdSignError&gt;</code><br><span class="muted">Starts collecting the reply to <code>unsigned</code>, signed for the network <code>chain</code>, which spends from the account <code>account_key</code>. Refuses an account key that is not hybrid or hybrid multisig, or isn't this transfer's <code>from</code>.</span></li>
 <li><code>pub fn progress(&amp;self) -&gt; (usize, usize)</code><br><span class="muted">Parts collected so far and how many the reply has (<code>(0, 0)</code> before the first).</span></li>
 <li><code>pub fn reset(&amp;mut self)</code><br><span class="muted">Forgets the parts collected so far.</span></li>
 <li><code>pub fn add(&amp;mut self, scanned: &amp;str) -&gt; Result&lt;ColdReplyProgress, ColdSignError&gt;</code><br><span class="muted">Adds one scanned QR code, or pasted text holding several parts or the whole reply. On any error the parts collected so far are dropped, so scanning can simply start again.</span></li>

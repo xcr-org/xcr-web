@@ -101,18 +101,19 @@
 <h3><code>xcr_sdk::KeystoreError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum KeystoreError</code></pre>
 <p>Errors returned when unlocking or decoding a wallet keystore file.</p>
-<details class="members"><summary>Variants and methods (4)</summary><ul>
+<details class="members"><summary>Variants and methods (5)</summary><ul>
 <li><code>MalformedHeader</code></li>
 <li><code>PasswordRequired</code></li>
 <li><code>InvalidPassword</code></li>
 <li><code>EmptyPassword</code></li>
+<li><code>LegacyDecoyNeedsPin</code><br><span class="muted">An older two-slot file whose other slot holds a decoy. It can only move to the current format when both slots are sealed again, which needs the duress PIN too: set the duress PIN again (<code>crate::duress::set_decoy</code>) or remove it (<code>crate::duress::clear_decoy</code>).</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="is_encrypted_wallet_bytes">
 <h3><code>xcr_sdk::is_encrypted_wallet_bytes</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn is_encrypted_wallet_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
-<p>Returns <code>true</code> if <code>raw</code> is a passphrase-encrypted wallet file: legacy <code>XCRENC01</code>, two-slot <code>XCRENC02</code> (<code>crate::duress</code>), or hardened <code>16 MiB</code> <code>XCRENC03</code>.</p>
+<p>Returns <code>true</code> if <code>raw</code> is a passphrase-encrypted wallet file of any version: one-slot <code>XCRENC05</code> / <code>XCRENC03</code> / <code>XCRENC01</code> or two-slot <code>XCRENC06</code> / <code>XCRENC04</code> / <code>XCRENC02</code>.</p>
 </article>
 <article class="ref-item" id="is_one_slot_wallet_bytes">
 <h3><code>xcr_sdk::is_one_slot_wallet_bytes</code> <span class="chip">fn</span></h3>
@@ -122,7 +123,47 @@
 <article class="ref-item" id="is_hardened_wallet_bytes">
 <h3><code>xcr_sdk::keystore::is_hardened_wallet_bytes</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn is_hardened_wallet_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
-<p>Returns <code>true</code> if <code>raw</code> is a hardened v3 (<code>16 MiB</code> KDF) <code>XCRENC03</code> keystore.</p>
+<p>Returns <code>true</code> if <code>raw</code> is a legacy v3 (<code>16 MiB</code> home-made KDF) <code>XCRENC03</code> keystore.</p>
+</article>
+<article class="ref-item" id="is_argon2_one_slot_wallet_bytes">
+<h3><code>xcr_sdk::keystore::is_argon2_one_slot_wallet_bytes</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn is_argon2_one_slot_wallet_bytes(raw: &amp;[u8]) -&gt; bool</code></pre>
+<p>Returns <code>true</code> if <code>raw</code> is a one-slot Argon2id <code>XCRENC05</code> keystore.</p>
+</article>
+<article class="ref-item" id="keystore_needs_upgrade">
+<h3><code>xcr_sdk::keystore_needs_upgrade</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn keystore_needs_upgrade(raw: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>true</code> when <code>raw</code> should be written again in the current format: any encrypted file that is not a two-slot <code>XCRENC06</code> file sealed with at least <code>KEYSTORE_KDF</code>'s memory and passes. A plain (<code>XCRSEED1</code>) file is not &quot;encrypted&quot; and returns <code>false</code>; encrypting it is the user's choice.</p>
+</article>
+<article class="ref-item" id="keystore_header">
+<h3><code>xcr_sdk::keystore::keystore_header</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn keystore_header(magic: &amp;[u8; 8], params: Argon2Params) -&gt; [u8; KEYSTORE_HEADER_LEN]</code></pre>
+<p>The 20-byte header of an Argon2id keystore with <code>magic</code> and cost <code>params</code>.</p>
+</article>
+<article class="ref-item" id="parse_keystore_header">
+<h3><code>xcr_sdk::keystore::parse_keystore_header</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn parse_keystore_header(raw: &amp;[u8]) -&gt; Option&lt;([u8; KEYSTORE_HEADER_LEN], Argon2Params)&gt;</code></pre>
+<p>Reads an Argon2id keystore header: its bytes and cost. <code>None</code> if <code>raw</code> is too short or the cost is outside RFC 9106's limits or above <code>KEYSTORE_KDF_MAX_KIB</code> / <code>KEYSTORE_KDF_MAX_PASSES</code> / <code>KEYSTORE_KDF_MAX_LANES</code>.</p>
+</article>
+<article class="ref-item" id="derive_keystore_key">
+<h3><code>xcr_sdk::keystore::derive_keystore_key</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn derive_keystore_key(passphrase: &amp;str, salt: &amp;[u8; 16], params: Argon2Params) -&gt; Result&lt;[u8; 32], KeystoreError&gt;</code></pre>
+<p>The slot key: Argon2id of <code>passphrase</code> under <code>salt</code> at <code>params</code>, bound to the keystore purpose.</p>
+</article>
+<article class="ref-item" id="seal_keystore_slot">
+<h3><code>xcr_sdk::keystore::seal_keystore_slot</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn seal_keystore_slot(header: &amp;[u8; KEYSTORE_HEADER_LEN], seed: &amp;[u8; 32], role: u8, passphrase: &amp;str) -&gt; Result&lt;[u8; KEYSTORE_SLOT_LEN], KeystoreError&gt;</code></pre>
+<p>Seals <code>seed</code> and its <code>role</code> byte under <code>passphrase</code> as one Argon2id slot of the file whose header is <code>header</code>. A fresh random salt every time, so the key is never reused and the nonce can be zero.</p>
+</article>
+<article class="ref-item" id="open_keystore_slot">
+<h3><code>xcr_sdk::keystore::open_keystore_slot</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn open_keystore_slot(header: &amp;[u8; KEYSTORE_HEADER_LEN], slot: &amp;[u8], passphrase: &amp;str) -&gt; Result&lt;Option&lt;(ZeroizingSeed, u8)&gt;, KeystoreError&gt;</code></pre>
+<p>Tries <code>passphrase</code> on one Argon2id slot. Returns the seed and role byte, or <code>None</code> if the passphrase is wrong (or the slot is random bytes). Always runs the full key derivation.</p>
+</article>
+<article class="ref-item" id="seal_keystore">
+<h3><code>xcr_sdk::seal_keystore</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn seal_keystore(seed: &amp;[u8; 32], passphrase: &amp;str) -&gt; Result&lt;[u8; ONE_SLOT_WALLET_LEN], KeystoreError&gt;</code></pre>
+<p>Seals <code>seed</code> into a one-slot Argon2id <code>XCRENC05</code> file at <code>KEYSTORE_KDF</code>.</p>
 </article>
 <article class="ref-item" id="derive_passphrase_kek">
 <h3><code>xcr_sdk::derive_passphrase_kek</code> <span class="chip">fn</span></h3>
@@ -132,32 +173,32 @@
 <article class="ref-item" id="derive_passphrase_kek_v3">
 <h3><code>xcr_sdk::keystore::derive_passphrase_kek_v3</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn derive_passphrase_kek_v3(passphrase: &amp;str, salt: &amp;[u8; 16]) -&gt; [u8; 32]</code></pre>
-<p>Hardened v3 KDF (<code>XCRENC03</code>): derives a 256-bit Key Encryption Key (<code>KEK</code>) from <code>passphrase</code> and <code>salt</code> across a <code>16 MiB</code> (<code>2,097,152 x u64</code>) memory-hard scratchpad (<code>4,096</code> data-dependent random-access mixing steps across the full buffer + <code>4,096</code> iterated domain-separated SHA-256 rounds).</p>
+<p>Legacy v3 KDF (<code>XCRENC03</code> / <code>XCRENC04</code>), kept only to open files earlier builds wrote: derives a 256-bit Key Encryption Key (<code>KEK</code>) from <code>passphrase</code> and <code>salt</code> across a <code>16 MiB</code> (<code>2,097,152 x u64</code>) memory-hard scratchpad (<code>4,096</code> data-dependent random-access mixing steps across the full buffer + <code>4,096</code> iterated domain-separated SHA-256 rounds).</p>
 </article>
-<article class="ref-item" id="encrypt_wallet_seed_v1">
-<h3><code>xcr_sdk::keystore::encrypt_wallet_seed_v1</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn encrypt_wallet_seed_v1(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Seals <code>seed</code> into a legacy 80-byte <code>XCRENC01</code> envelope (kept for backward-compatibility tests).</p>
+<article class="ref-item" id="seal_legacy_xcrenc01">
+<h3><code>xcr_sdk::seal_legacy_xcrenc01</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn seal_legacy_xcrenc01(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
+<p>Writes a legacy 80-byte <code>XCRENC01</code> file. Nothing in Credits writes this format any more; this exists so tests can build the files earlier builds left on disk and check they still open and are upgraded.</p>
 </article>
-<article class="ref-item" id="seal_keystore">
-<h3><code>xcr_sdk::keystore::seal_keystore</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn seal_keystore(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Seals <code>seed</code> into a hardened 80-byte <code>XCRENC03</code> (<code>16 MiB</code> memory-hard KDF) authenticated ciphertext envelope.</p>
+<article class="ref-item" id="seal_legacy_xcrenc03">
+<h3><code>xcr_sdk::seal_legacy_xcrenc03</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn seal_legacy_xcrenc03(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
+<p>Writes a legacy 80-byte <code>XCRENC03</code> file. Nothing in Credits writes this format any more; this exists so tests can build the files earlier builds left on disk and check they still open and are upgraded. New wallet files: <code>crate::duress::seal_paired_wallet</code>.</p>
 </article>
 <article class="ref-item" id="encrypt_wallet_seed">
 <h3><code>xcr_sdk::encrypt_wallet_seed</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn encrypt_wallet_seed(seed: &amp;[u8; 32], passphrase: &amp;str, salt: [u8; 16], nonce: u64) -&gt; Result&lt;[u8; ENCRYPTED_WALLET_LEN], KeystoreError&gt;</code></pre>
-<p>Seals <code>seed</code> into a hardened 80-byte <code>XCRENC03</code> authenticated ciphertext envelope.</p>
+<p>Transitional name for <code>seal_legacy_xcrenc03</code>, still called by a test in <code>xcr-wallet/src/duress_pin.rs</code> that builds an old file. It writes the legacy format: do not use it to save a wallet. To be deleted once that test calls <code>seal_legacy_xcrenc03</code>.</p>
 </article>
 <article class="ref-item" id="unseal_keystore">
 <h3><code>xcr_sdk::keystore::unseal_keystore</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn unseal_keystore(raw: &amp;[u8], passphrase: Option&lt;&amp;str&gt;) -&gt; Result&lt;ZeroizingSeed, KeystoreError&gt;</code></pre>
-<p>Unseals a hardened <code>XCRENC03</code>, two-slot <code>XCRENC02</code>, legacy <code>XCRENC01</code>, or plaintext <code>XCRSEED1</code> wallet file.</p>
+<p>Unseals any wallet file: see <code>open_wallet_bytes</code>.</p>
 </article>
 <article class="ref-item" id="open_wallet_bytes">
 <h3><code>xcr_sdk::open_wallet_bytes</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn open_wallet_bytes(raw: &amp;[u8], passphrase: Option&lt;&amp;str&gt;) -&gt; Result&lt;ZeroizingSeed, KeystoreError&gt;</code></pre>
-<p>Opens an <code>XCRENC03</code>, <code>XCRENC01</code>, or two-slot <code>XCRENC02</code> encrypted wallet (using <code>passphrase</code>), or a legacy plaintext <code>XCRSEED1</code> wallet. For a two-slot file, returns whichever wallet the passphrase opens.</p>
+<p>Opens any wallet file with <code>passphrase</code>: two-slot <code>XCRENC06</code> / <code>XCRENC04</code> / <code>XCRENC02</code>, one-slot <code>XCRENC05</code> / <code>XCRENC03</code> / <code>XCRENC01</code>, or plaintext <code>XCRSEED1</code>. For a two-slot file, returns whichever wallet the passphrase opens. It never writes: see <code>keystore_needs_upgrade</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="PLAIN_WALLET_MAGIC">
@@ -168,31 +209,72 @@
 <article class="ref-item" id="ENCRYPTED_WALLET_MAGIC">
 <h3><code>xcr_sdk::ENCRYPTED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const ENCRYPTED_WALLET_MAGIC: [u8; 8]</code></pre>
-<p>Legacy v1 passphrase-encrypted wallet file header (<code>80</code> bytes: <code>XCRENC01</code> + <code>16B</code> salt + <code>8B</code> nonce + <code>32B</code> ct + <code>16B</code> MAC).</p>
+<p>Legacy v1 one-slot header (<code>80</code> bytes, <code>64 KiB</code> home-made KDF). Read-only.</p>
 </article>
 <article class="ref-item" id="HARDENED_WALLET_MAGIC">
 <h3><code>xcr_sdk::keystore::HARDENED_WALLET_MAGIC</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const HARDENED_WALLET_MAGIC: [u8; 8]</code></pre>
-<p>Hardened v3 memory-hard (<code>16 MiB</code>) passphrase-encrypted wallet file header (<code>80</code> bytes: <code>XCRENC03</code> + <code>16B</code> salt + <code>8B</code> nonce + <code>32B</code> ct + <code>16B</code> MAC).</p>
+<p>Legacy v3 one-slot header (<code>80</code> bytes, <code>16 MiB</code> home-made KDF). Read-only.</p>
 </article>
 <article class="ref-item" id="ENCRYPTED_WALLET_LEN">
 <h3><code>xcr_sdk::ENCRYPTED_WALLET_LEN</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const ENCRYPTED_WALLET_LEN: usize</code></pre>
+<p>Length of a legacy one-slot <code>XCRENC01</code> / <code>XCRENC03</code> file.</p>
+</article>
+<article class="ref-item" id="ONE_SLOT_WALLET_MAGIC">
+<h3><code>xcr_sdk::ONE_SLOT_WALLET_MAGIC</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ONE_SLOT_WALLET_MAGIC: [u8; 8]</code></pre>
+<p>One-slot Argon2id keystore header (<code>XCRENC05</code>, <code>ONE_SLOT_WALLET_LEN</code> bytes).</p>
+</article>
+<article class="ref-item" id="KEYSTORE_HEADER_LEN">
+<h3><code>xcr_sdk::keystore::KEYSTORE_HEADER_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_HEADER_LEN: usize</code></pre>
+<p>Header of an Argon2id keystore: magic, then <code>m_kib</code>, <code>t</code> and <code>p</code> as little-endian <code>u32</code>.</p>
+</article>
+<article class="ref-item" id="KEYSTORE_SLOT_LEN">
+<h3><code>xcr_sdk::keystore::KEYSTORE_SLOT_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_SLOT_LEN: usize</code></pre>
+<p>One Argon2id-sealed slot: salt, sealed <code>seed || role</code>, tag.</p>
+</article>
+<article class="ref-item" id="ONE_SLOT_WALLET_LEN">
+<h3><code>xcr_sdk::ONE_SLOT_WALLET_LEN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const ONE_SLOT_WALLET_LEN: usize</code></pre>
+<p>A whole one-slot <code>XCRENC05</code> file.</p>
+</article>
+<article class="ref-item" id="KEYSTORE_KDF">
+<h3><code>xcr_sdk::KEYSTORE_KDF</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_KDF: Argon2Params</code></pre>
+<p>The Argon2id cost every new keystore is sealed with: 64 MiB, 3 passes, 1 lane (see the module docs for why).</p>
+</article>
+<article class="ref-item" id="KEYSTORE_KDF_MAX_KIB">
+<h3><code>xcr_sdk::keystore::KEYSTORE_KDF_MAX_KIB</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_KDF_MAX_KIB: u32</code></pre>
+<p>Most memory a keystore header may ask for (1 GiB). Above this the file is refused unopened.</p>
+</article>
+<article class="ref-item" id="KEYSTORE_KDF_MAX_PASSES">
+<h3><code>xcr_sdk::keystore::KEYSTORE_KDF_MAX_PASSES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_KDF_MAX_PASSES: u32</code></pre>
+<p>Most passes a keystore header may ask for.</p>
+</article>
+<article class="ref-item" id="KEYSTORE_KDF_MAX_LANES">
+<h3><code>xcr_sdk::keystore::KEYSTORE_KDF_MAX_LANES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEYSTORE_KDF_MAX_LANES: u32</code></pre>
+<p>Most lanes a keystore header may ask for.</p>
 </article>
 <article class="ref-item" id="HARDENED_KDF_WORDS">
 <h3><code>xcr_sdk::keystore::HARDENED_KDF_WORDS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const HARDENED_KDF_WORDS: usize</code></pre>
-<p>Number of <code>u64</code> words in the hardened <code>XCRENC03</code> memory-hard buffer (<code>2,097,152 * 8 = 16 MiB</code>).</p>
+<p>Number of <code>u64</code> words in the legacy <code>XCRENC03</code> buffer (<code>2,097,152 * 8 = 16 MiB</code>).</p>
 </article>
 <article class="ref-item" id="HARDENED_KDF_MIX_STEPS">
 <h3><code>xcr_sdk::keystore::HARDENED_KDF_MIX_STEPS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const HARDENED_KDF_MIX_STEPS: u64</code></pre>
-<p>Data-dependent random-access mixing steps across the <code>16 MiB</code> scratchpad.</p>
+<p>Legacy <code>XCRENC03</code> mixing steps.</p>
 </article>
 <article class="ref-item" id="HARDENED_KDF_HASH_ROUNDS">
 <h3><code>xcr_sdk::keystore::HARDENED_KDF_HASH_ROUNDS</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const HARDENED_KDF_HASH_ROUNDS: u32</code></pre>
-<p>Iterated domain-separated SHA-256 stretching steps after folding the <code>16 MiB</code> scratchpad.</p>
+<p>Legacy <code>XCRENC03</code> SHA-256 stretching steps.</p>
 </article>
 </div>
 </main>
