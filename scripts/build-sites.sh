@@ -9,8 +9,8 @@
 # Each site in web/<tld>/ is copied to target/sites/<tld>/ with web/shared/ copied in as
 # shared/, because every page loads its stylesheet, fonts and logo from /shared/ on its own
 # domain. Source-only files (READMEs, the .org generator's src/ and tools/, the header/footer
-# snippet) are left out, and a _headers file adds the security headers Cloudflare Pages serves
-# with every page. The output is static: upload a folder to any static host, or let
+# snippet) are left out, and a _headers file adds the security headers Cloudflare serves with
+# every response. The output is static: upload a folder to any static host, or let
 # .github/workflows/sites.yml publish it.
 set -euo pipefail
 
@@ -32,15 +32,38 @@ for site in "${sites[@]}"; do
   cp -R "$root/web/shared" "$dst/shared"
   rm -f "$dst/shared/partials.html"
 
-  # Pages set their own Content-Security-Policy in a <meta> tag. These headers add what a
-  # <meta> tag can't: no framing by other sites, no MIME sniffing, no referrer, and HTTPS only.
-  cat > "$dst/_headers" <<'EOF'
+  # Security headers, sent with every response. The full Content-Security-Policy goes out as a
+  # header, so it applies before the page is parsed and covers what a <meta> tag can't
+  # (frame-ancestors). The pages keep their own <meta> policy too, for hosts that serve the
+  # files without this _headers file; a browser enforces both, so neither may be looser than the
+  # page needs. Each site gets exactly what it loads:
+  #   - everything (scripts, styles, fonts, images) comes from the site itself; there are no
+  #     inline scripts, inline styles or event-handler attributes, so no 'unsafe-inline';
+  #   - only xcr-credits.net fetches from elsewhere: the network snapshot, one file
+  #     (SNAPSHOT_URL in web/net/assets/data.js), and only it has a form (the explorer search).
+  connect="'self'"
+  form="'none'"
+  if [ "$site" = net ]; then
+    snapshot_url="$(sed -nE 's/^const SNAPSHOT_URL = "([^"]+)";$/\1/p' "$src/assets/data.js")"
+    case "$snapshot_url" in
+      https://raw.githubusercontent.com/xcr-org/xcr-gateway/*[!A-Za-z0-9._/-]*)
+        echo "web/net/assets/data.js: SNAPSHOT_URL has characters a policy can't carry: '$snapshot_url'" >&2; exit 1 ;;
+      https://raw.githubusercontent.com/xcr-org/xcr-gateway/*) ;;
+      *) echo "web/net/assets/data.js: SNAPSHOT_URL is missing or not the xcr-gateway snapshot: '$snapshot_url'" >&2; exit 1 ;;
+    esac
+    connect="'self' $snapshot_url"
+    form="'self'"
+  fi
+  csp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src $connect; object-src 'none'; base-uri 'none'; form-action $form; frame-ancestors 'none'; frame-src 'none'"
+  cat > "$dst/_headers" <<EOF
 /*
-  Content-Security-Policy: frame-ancestors 'none'
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
+  Content-Security-Policy: $csp
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 EOF
 
   # Every internal link must resolve inside the built site, the way a browser resolves it on the
