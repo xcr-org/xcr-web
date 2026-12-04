@@ -107,6 +107,10 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check the app-link inputs and their generator
+        if: matrix.site == 'com'
+        run: perl web/com/tools/well-known.pl check
+
       - name: Build and check xcr-credits.${{ matrix.site }}
         run: bash scripts/build-sites.sh ${{ matrix.site }}
 

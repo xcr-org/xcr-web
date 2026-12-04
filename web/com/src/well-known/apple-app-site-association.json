@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["{{APPLE_TEAM_ID}}.org.credits.mobile"],
+        "components": [
+          { "/": "/pay", "comment": "A Credits payment request after the #, from a tag or QR code" },
+          { "/": "/pay/", "comment": "The same page with a trailing slash" }
+        ]
+      }
+    ]
+  }
+}

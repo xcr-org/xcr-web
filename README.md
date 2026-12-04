@@ -53,6 +53,12 @@ perl web/com/tools/build.pl
 perl web/com/tools/check.pl "$PWD/web/com"
 ```
 
+Check the inputs of the phone apps' link files (`web/com/src/well-known.conf`) and run the generator's self-tests:
+
+```bash
+perl web/com/tools/well-known.pl check
+```
+
 `web/net/` is hand-written HTML with no build step.
 
 [`docs/WEBSITES.md`](docs/WEBSITES.md) describes each site's job and how the sites are published (Cloudflare Workers Builds, `web/wrangler/*.jsonc`). [`docs/DESIGN.md`](docs/DESIGN.md) is the visual guide.

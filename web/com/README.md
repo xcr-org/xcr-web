@@ -15,6 +15,8 @@ features/                  Overview, then one page per app home:
 help/                      Help centre and contact, then:
   getting-started/ backup/ fees/ scams/ troubleshooting/
 safety/                    Safety Vault, review sheets, cancellable sends, spotting scams
+pay/                       A payment request from a tag, QR code or link (read from the #, in the
+                           browser only, by pay.js)
 licences/                  Font and icon licences
 ```
 
@@ -69,7 +71,34 @@ the lower 1704 rows of the cancellable review rendered 1500 points tall, where t
 shows). Render them again whenever the app's look changes; all 28 were last checked against
 `xcr-ui` main on 2026-12-04.
 
+## App links (`/pay/` and `.well-known/`)
+
+Credits tags and QR codes carry `https://xcr-credits.com/pay#<xcr: payment request, URL-encoded>`.
+With a Credits phone app installed, the phone opens the app; otherwise the browser opens `/pay/`,
+where `pay.js` reads the request after `#` (never sent to the server) as strictly as the app does,
+shows it with `textContent` only, and offers to copy it into Credits Desktop's Send or open it in
+the app. Cash links are never shown.
+
+The phones only open the app once the site vouches for it, through two files that
+`tools/well-known.pl` generates into the built site from `src/well-known.conf` and the templates in
+`src/well-known/`:
+
+| File | Input in `src/well-known.conf` |
+| :--- | :--- |
+| `.well-known/apple-app-site-association` | `APPLE_TEAM_ID`: the Apple Developer Team ID |
+| `.well-known/assetlinks.json` | `ANDROID_CERT_SHA256`: the release signing certificate's SHA-256 fingerprint |
+
+While an input is empty, its file is not published (`scripts/build-sites.sh` prints a notice). A
+malformed or placeholder-looking value, or a copy of either file under `web/com/.well-known/`, stops
+the build. Check the inputs and run the generator's self-tests with:
+
+```sh
+perl web/com/tools/well-known.pl check
+```
+
 ## Placeholders to fill
+
+- **App links:** `APPLE_TEAM_ID` and `ANDROID_CERT_SHA256` in `src/well-known.conf` (see above).
 
 - **Download:** Google Play and App Store links (the phone cards say "not available yet").
 - **Desktop downloads:** the page links to `releases/latest/download/` on `xcr-org/xcr-desktop`, so

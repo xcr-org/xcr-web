@@ -112,6 +112,21 @@ Preferred-Languages: en
 Canonical: https://xcr-credits.$site/.well-known/security.txt
 EOF
 
+  # xcr-credits.com's app-link files (.well-known/apple-app-site-association, assetlinks.json),
+  # generated from web/com/src/well-known.conf. Each is left out, with a notice, until its input
+  # (the Apple Team ID, the Android release key's fingerprint) is set; a malformed or
+  # placeholder-looking input, or a hand-copied file, stops the build.
+  if [ "$site" = com ]; then
+    perl "$root/web/com/tools/well-known.pl" build "$dst"
+    if [ -f "$dst/.well-known/apple-app-site-association" ]; then
+      # Apple reads this file only as JSON, and it has no extension to say so.
+      cat >> "$dst/_headers" <<EOF
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+EOF
+    fi
+  fi
+
   # Every internal link must resolve inside the built site, the way a browser resolves it on the
   # live domain: relative to the page's URL, with ".." stopping at the site root (so the
   # "../shared/" the pages use in the repository becomes /shared/).
