@@ -30,7 +30,7 @@ jobs:
     name: Commit authors
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
       - name: No commit is authored by an AI agent identity
@@ -110,6 +110,12 @@ jobs:
       - name: Check the app-link inputs and their generator
         if: matrix.site == 'com'
         run: perl web/com/tools/well-known.pl check
+
+      # The HTML check of xcr-credits.org compiles scripts/dev-site.rs.
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch, 2026-12-04
+        with:
+          toolchain: stable
 
       - name: Build and check xcr-credits.${{ matrix.site }}
         run: bash scripts/build-sites.sh ${{ matrix.site }}

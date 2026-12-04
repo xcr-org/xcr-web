@@ -37,6 +37,7 @@ rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
 ./target/dev-site build        # regenerate the CLI, RPC, HTTP and SDK reference blocks
 ./target/dev-site check        # fail if anything generated is out of date; run the HTML checks
 ./target/dev-site serve 8000   # preview at http://127.0.0.1:8000/dev/
+./target/dev-site lint DIR     # the same HTML checks over every page under DIR (build-sites.sh runs it on the built org site)
 ```
 
 Rebuild `web/org/`, both its hand-written pages (`web/org/src/`) and the pages generated from `xcr-core` documents (see [`web/org/README.md`](web/org/README.md)):

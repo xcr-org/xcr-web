@@ -608,7 +608,9 @@ fn first_paragraph(doc: &[String]) -> String {
     parts.join(" ")
 }
 
-/// Strips HTML tags (for the search index and meta text).
+/// Strips HTML tags (for the search index, meta text and the sidebar's contents). The result is
+/// plain text: entities are turned back into the characters they stand for, so whatever writes it
+/// into a page must escape it again (`esc`).
 fn strip_tags(s: &str) -> String {
     let mut out = String::new();
     let mut in_tag = false;
@@ -1998,7 +2000,7 @@ fn gen_sidebar(prefix: &str, current: &str, toc: &[(String, String)]) -> String 
                 if !toc.is_empty() {
                     h.push_str("    <ul class=\"toc\">\n");
                     for (id, text) in toc {
-                        let _ = writeln!(h, "      <li><a href=\"#{id}\">{text}</a></li>");
+                        let _ = writeln!(h, "      <li><a href=\"#{id}\">{}</a></li>", esc(text));
                     }
                     h.push_str("    </ul>\n");
                 }
@@ -2229,7 +2231,7 @@ fn build(check_only: bool) {
         let mut toc_html = String::from("    <ul class=\"toc\">\n");
         let _ = writeln!(toc_html, "      <li><a href=\"#main\" aria-current=\"page\">{}</a></li>", esc(&m.name));
         for (id, t) in &toc {
-            let _ = writeln!(toc_html, "      <li><a href=\"#{id}\">{t}</a></li>");
+            let _ = writeln!(toc_html, "      <li><a href=\"#{id}\">{}</a></li>", esc(t));
         }
         toc_html.push_str("    </ul>\n");
         sb = sb.replace(
@@ -2311,6 +2313,36 @@ const VOID: &[&str] = &["area", "base", "br", "col", "embed", "hr", "img", "inpu
 const PHRASING_ONLY: &[&str] = &["p", "span", "code", "strong", "em", "small", "label", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "button", "pre"];
 const BLOCK: &[&str] = &["div", "p", "ul", "ol", "li", "table", "section", "article", "aside", "header", "footer", "nav", "main", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "details", "blockquote", "form", "hr", "dl"];
 
+/// `dev-site lint <dir>...`: the same HTML check over every page under each directory, for the
+/// sites this program does not generate (scripts/build-sites.sh runs it on web/org).
+fn lint_dirs(roots: &[String]) {
+    if roots.is_empty() {
+        die("usage: dev-site lint <dir>...");
+    }
+    let mut errs = Vec::new();
+    let mut pages = 0;
+    let mut dirs: Vec<PathBuf> = roots.iter().map(PathBuf::from).collect();
+    while let Some(d) = dirs.pop() {
+        let entries = fs::read_dir(&d).unwrap_or_else(|e| die(&format!("can't read {}: {e}", d.display())));
+        for ent in entries.flatten() {
+            let p = ent.path();
+            if p.is_dir() {
+                dirs.push(p);
+            } else if p.extension().is_some_and(|x| x == "html") && p.file_name().is_some_and(|n| n != "partials.html") {
+                pages += 1;
+                errs.extend(lint_html(&p.display().to_string(), &fs::read_to_string(&p).unwrap_or_default()));
+            }
+        }
+    }
+    if !errs.is_empty() {
+        for l in &errs {
+            eprintln!("{l}");
+        }
+        die(&format!("{} HTML problem(s)", errs.len()));
+    }
+    println!("dev-site lint: {pages} pages pass the HTML check");
+}
+
 fn lint_html(name: &str, page: &str) -> Vec<String> {
     let mut errs = Vec::new();
     let mut e = |m: String| errs.push(format!("{name}: {m}"));
@@ -2324,7 +2356,12 @@ fn lint_html(name: &str, page: &str) -> Vec<String> {
             e(format!("downloads from {moving}, which is not a fixed release; name a release tag"));
         }
     }
-    for need in ["<html lang=\"en\">", "<meta charset=\"utf-8\">", "<title>", "<meta name=\"viewport\""] {
+    // English, of any region (xcr-credits.org is en-GB).
+    let lang_ok = page.contains("<html lang=\"en\">") || page.contains("<html lang=\"en-");
+    if !lang_ok {
+        e("missing <html lang=\"en\"> (or en-<region>)".into());
+    }
+    for need in ["<meta charset=\"utf-8\">", "<title>", "<meta name=\"viewport\""] {
         if !page.contains(need) {
             e(format!("missing {need}"));
         }
@@ -2528,6 +2565,7 @@ fn main() {
         "build" => build(false),
         "check" => build(true),
         "serve" => serve(args.get(1).and_then(|p| p.parse().ok()).unwrap_or(8000)),
+        "lint" => lint_dirs(&args[1..]),
         "dump-cli" => {
             let cli = parse_cli();
             for c in &cli.cmds {

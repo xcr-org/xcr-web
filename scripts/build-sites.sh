@@ -64,6 +64,15 @@ for site in "${sites[@]}"; do
   cp -R "$root/web/shared" "$dst/shared"
   rm -f "$dst/shared/partials.html"
 
+  # xcr-credits.org is generated from xcr-core's documents (web/org/tools/build.rs), so its pages
+  # get the same HTML check as xcr-credits.dev's (scripts/dev-site.rs): balanced and correctly
+  # nested tags, unique ids, the required head elements, no download from a moving branch.
+  if [ "$site" = org ]; then
+    mkdir -p "$root/target"
+    rustc --edition 2024 -O "$root/scripts/dev-site.rs" -o "$root/target/dev-site"
+    "$root/target/dev-site" lint "$dst"
+  fi
+
   # Security headers, sent with every response. The full Content-Security-Policy goes out as a
   # header, so it applies before the page is parsed and covers what a <meta> tag can't
   # (frame-ancestors). The pages keep their own <meta> policy too, for hosts that serve the
