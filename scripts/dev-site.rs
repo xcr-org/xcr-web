@@ -1948,7 +1948,7 @@ fn gen_header(prefix: &str, current: &str) -> String {
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" title="Switch light or dark theme">{}</button>
       <details class="mobile-nav">
         <summary class="icon-btn" aria-label="Menu" title="Menu">{}</summary>
-        <nav class="mobile-nav-panel" aria-label="Main">{mnav}</nav>
+        <nav class="mobile-nav-panel" aria-label="Main">{mnav}<a class="menu-cta" href="{home}#hello">Start building</a></nav>
       </details>
       <a class="btn btn-primary btn-sm" href="{home}#hello">Start building</a>
     </div>

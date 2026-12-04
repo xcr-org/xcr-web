@@ -21,7 +21,6 @@ main:focus { outline: none; }
 @media (max-width: 519px) {
   .header-cta { display: none; }
 }
-.brand .site-name { margin-left: 2px; }
 
 /* The small-screen menu: a disclosure, so it works without JavaScript. */
 .nav-menu { position: relative; }

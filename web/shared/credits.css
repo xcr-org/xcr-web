@@ -301,6 +301,16 @@ code, kbd, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
 .site-nav a[aria-current="page"], .site-nav a[aria-current="true"] { color: var(--text); background: var(--surface-sunken); font-weight: 600; }
 @media (min-width: 900px) { .site-nav { display: flex; } }
 .header-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+/* Phones: every site keeps its name beside the mark, so a visitor always knows where they are,
+   and the site's primary action moves into the menu. */
+@media (max-width: 479px) {
+  .site-header .container { gap: var(--space-3); }
+  .site-header .brand { gap: var(--space-2); font-size: 1rem; }
+  .site-header .brand img, .site-header .brand svg { width: 36px; height: 36px; }
+  .brand .site-name { display: inline; margin-left: 0; padding-left: var(--space-2); }
+  .header-actions { gap: 0; }
+  .header-actions > .btn { display: none; }
+}
 @media (min-width: 900px) { .header-actions { margin-left: 0; } }
 
 .site-switcher {

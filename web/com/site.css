@@ -5,9 +5,6 @@
 
 /* ---------- Header: phone menu, compact brand ---------- */
 .site-nav a[aria-current="true"] { color: var(--text); background: var(--surface-sunken); }
-@media (max-width: 479px) {
-  .brand .site-name { display: none; }
-}
 .menu { position: relative; }
 .menu > summary {
   list-style: none;
@@ -48,7 +45,6 @@
 .menu-panel a:hover, .menu-panel a[aria-current] { background: var(--surface-sunken); }
 .menu-panel a svg { width: 20px; height: 20px; color: var(--text-muted); }
 @media (min-width: 900px) { .menu { display: none; } }
-@media (max-width: 379px) { .header-actions .btn-get { display: none; } }
 .icon-btn { width: 44px; height: 44px; }
 
 /* The footer's headings are h2 for a clean outline; they look like the shared footer titles. */

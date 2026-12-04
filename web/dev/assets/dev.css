@@ -7,7 +7,6 @@
 /* ---------- Header additions ---------- */
 .site-header .container { gap: var(--space-3); }
 @media (min-width: 900px) { .site-header .container { gap: var(--space-6); } }
-@media (max-width: 419px) { .brand .site-name { display: none; } }
 .header-actions .btn { white-space: nowrap; }
 .icon-btn[data-theme-toggle] svg { width: 20px; height: 20px; }
 
@@ -322,3 +321,7 @@ pre { box-shadow: var(--shadow-card); }
 
 /* Header controls in the same order as the other three sites: theme, primary action, menu. */
 .header-actions .mobile-nav { order: 3; }
+
+/* The primary action at the foot of the phone menu, since the header hides it on phones. */
+.mobile-nav-panel .menu-cta { margin-top: var(--space-2); text-align: center; background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.mobile-nav-panel .menu-cta:hover { background: var(--primary-hover); color: var(--on-primary); }
