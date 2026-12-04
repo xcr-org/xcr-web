@@ -1157,7 +1157,7 @@
 <article class="ref-item" id="cmd-release-archives-sign">
 <h3><code>release-archives-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Signs the archive manifest (<code>XCR_ARCHIVES_V1</code>) of a node and CLI release: each archive's name and SHA-256, the tag and the channel (<code>--tag</code>, <code>--channel</code>, one <code>--archive &lt;target&gt; &lt;file&gt;</code> per archive). The install scripts check it before they unpack anything. With <code>--policy</code> it adds only the classical signature, for <code>release-cosign</code>. For maintainers.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--out &lt;file&gt;</code> <code>--policy &lt;code&gt;</code> <code>--tag &lt;tag&gt;</code> <code>--channel &lt;channel&gt;</code> <code>--archive &lt;target> <file&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--out &lt;file&gt;</code> <code>--policy &lt;code&gt;</code> <code>--tag &lt;tag&gt;</code> <code>--channel &lt;channel&gt;</code> <code>--archive &lt;target&gt; &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-release-authority">
 <h3><code>release-authority</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1314,7 +1314,7 @@
 <tr><td><code>--artifact</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--tag</code></td><td>tag</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--channel</code></td><td>channel</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--archive</code></td><td>target> <file</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--archive</code></td><td>target and file</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--protocol-version</code></td><td>number</td><td><code>0</code></td><td class="num">2</td></tr>
 <tr><td><code>--required-by-epoch</code></td><td>number</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--admin-cookie</code></td><td>file</td><td>none</td><td class="num">4</td></tr>

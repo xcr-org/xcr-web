@@ -1146,7 +1146,7 @@ fn gen_cli(cli: &Cli, search: &mut Vec<SearchEntry>) -> (String, String) {
                 html.push_str("<p class=\"ref-opts\"><span class=\"label\">Options</span> ");
                 let parts: Vec<String> = flags
                     .iter()
-                    .map(|(f, v)| if v.is_empty() { format!("<code>{f}</code>") } else { format!("<code>{f} &lt;{v}&gt;</code>") })
+                    .map(|(f, v)| if v.is_empty() { format!("<code>{f}</code>") } else { format!("<code>{f} &lt;{}&gt;</code>", esc(v)) })
                     .collect();
                 html.push_str(&parts.join(" "));
                 html.push_str("</p>\n");
@@ -1170,7 +1170,7 @@ fn gen_cli(cli: &Cli, search: &mut Vec<SearchEntry>) -> (String, String) {
             v => cli.defaults.get(v).map(|d| format!("<code>{}</code>", esc(d))).unwrap_or_else(|| "none".into()),
         };
         let flags: Vec<String> = o.flags.iter().map(|f| format!("<code>{f}</code>")).collect();
-        let _ = writeln!(t, "<tr><td>{}</td><td>{takes}</td><td>{default}</td><td class=\"num\">{users}</td></tr>", flags.join("<br>"));
+        let _ = writeln!(t, "<tr><td>{}</td><td>{}</td><td>{default}</td><td class=\"num\">{users}</td></tr>", flags.join("<br>"), esc(&takes.replace("> <", " and ")));
     }
     t.push_str("</tbody>\n</table></div>\n");
     (html, t)
