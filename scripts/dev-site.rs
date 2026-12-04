@@ -509,13 +509,24 @@ const JSONRPC_DOCS: &[(&str, &str)] = &[
     ("xcr_sendRawTransaction", "Submits a signed transaction given as hex, for example from <code>xcr-cli raw-lane-hex</code>."),
 ];
 
+/// Query parameters an endpoint reads outside its own match arm (in a helper it calls), so the
+/// arm scrape cannot see them. Each name must still be read, as `query_param(query, "name"` or
+/// `"name"`, in the file named here, so a hint cannot outlive the code.
+const HTTP_PARAM_HINTS: &[(&str, &str, &str, &[&str])] = &[
+    // A shop's signed checkout intent (`CheckoutIntent::from_query`), and the operator's own
+    // amount on the wallet listener (`parse_amount_or_chips`).
+    ("GET", "/api/invoice-uri", "crates/xcr-gateway/src/webhook.rs", &["invoice", "amount_bits", "expires", "sig"]),
+    ("GET", "/api/invoice-uri", "crates/xcr-gateway/src/live_wallet/request.rs", &["amount"]),
+    ("GET", "/api/checkout-status", "crates/xcr-gateway/src/webhook.rs", &["invoice", "amount_bits", "expires", "sig"]),
+];
+
 /// Gateway HTTP endpoints (live wallet mode). Endpoints for integrations get a description;
 /// the rest serve the gateway's own wallet page.
 const HTTP_DOCS: &[(&str, &str, &str)] = &[
     ("GET", "/embed/xcr-checkout.js", "The pay button script. Put it on a page with a <code>.xcr-pay-button</code> element."),
-    ("GET", "/api/invoice-uri", "A payment request to this wallet: <code>{\"uri\",\"invoice\"}</code>. <code>cover=1</code> offers to pay the customer's network fee."),
+    ("GET", "/api/invoice-uri", "A payment request to this wallet: <code>{\"uri\",\"invoice\"}</code>. An invoice on the public address needs the shop's signed checkout intent (<code>invoice</code>, <code>amount_bits</code>, <code>expires</code>, <code>sig</code>; <a href=\"../accept-payments/#pay-buttons\">pay buttons</a>): <code>403</code> if it is missing, altered or expired, <code>409</code> if the invoice is already open at another price. The wallet address takes <code>amount</code> instead. <code>cover=1</code> offers to pay the customer's network fee."),
     ("GET", "/api/qr.svg", "A QR code (SVG) for <code>data</code>, or for this wallet's receiving code if it's left out."),
-    ("GET", "/api/checkout-status", "Whether a payment for the reference <code>inv</code> has arrived (its memo is the reference, or starts with it and <code>: </code>): <code>{\"paid\":true,\"amount\",\"memo\"}</code> or <code>{\"paid\":false}</code>."),
+    ("GET", "/api/checkout-status", "Whether a payment for the reference <code>inv</code> has arrived (its memo is the reference, or starts with it and <code>: </code>): <code>{\"paid\":true,\"amount\",\"memo\"}</code> or <code>{\"paid\":false}</code>. It is paid only once what arrived reaches the invoice's signed price; the page passes the same checkout intent, so an invoice is still known after the gateway restarts."),
     ("GET", "/api/pay-button", "A pay button (<code>xcr-pay-button-v1</code> JSON) that pays <code>amount</code> to <code>to</code> with <code>label</code> as the note, plus a 1.00 XCR tip choice."),
     ("GET", "/.well-known/xcr-pay.json", "This wallet's receiving address, so wallets can pay <code>user@your-host</code>."),
     ("POST", "/rpc", "JSON-RPC 2.0, on the wallet address (<code>--wallet-http</code>) only. See the methods above."),
@@ -1369,7 +1380,26 @@ fn gen_http(search: &mut Vec<SearchEntry>) -> String {
             }
             s = e;
         }
+        for (hm, hp, file, names) in HTTP_PARAM_HINTS {
+            if *hm != q[0] || *hp != q[1] {
+                continue;
+            }
+            let helper = read(file);
+            for name in *names {
+                if !helper.contains(&format!("\"{name}\"")) {
+                    die(&format!("HTTP_PARAM_HINTS: {hm} {hp}: {file} no longer reads `{name}`"));
+                }
+                if !params.iter().any(|k| k == name) {
+                    params.push((*name).to_owned());
+                }
+            }
+        }
         routes.push((q[0].clone(), q[1].clone(), params));
+    }
+    for (m, p, _, _) in HTTP_PARAM_HINTS {
+        if !routes.iter().any(|r| r.0 == *m && r.1 == *p) {
+            die(&format!("HTTP_PARAM_HINTS: {m} {p} is no longer served by the gateway"));
+        }
     }
     for (m, p, _) in HTTP_DOCS {
         if !routes.iter().any(|r| r.0 == *m && r.1 == *p) {

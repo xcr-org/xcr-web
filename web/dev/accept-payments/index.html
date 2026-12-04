@@ -167,9 +167,18 @@ xcr-gateway --testnet --wallet shop.wallet --password-file shop.pass --http 127.
 <p>Customers' browsers and wallets need only these: <code>GET /embed/xcr-checkout.js</code>, <code>GET /api/invoice-uri</code>, <code>GET /api/qr.svg</code>, <code>GET /api/checkout-status</code>, <code>GET /api/pay-button</code>, <code>GET /.well-known/xcr-pay.json</code> and, if you cover fees, <code>POST /api/cover-fee</code>. The <a href="../rpc/#gateway-http">RPC reference</a> lists every endpoint.</p>
 
 <h2 id="pay-buttons">Pay buttons</h2>
-<p>Put two lines on a page. The script draws a button; pressing it opens a QR code and link for the amount, with a fresh invoice reference, and watches for the payment.</p>
+<p>The price of an order comes from your server, never from the page, so a customer can't change what they pay by editing the button. Your server signs a <em>checkout intent</em> (the invoice reference, the price in bits and an expiry) with the gateway's webhook secret, and the button carries it.</p>
+<p><strong>1. Sign the intent on your server.</strong> The signature is the hex HMAC-SHA256 of <code>xcr-checkout-intent.v1.{amount_bits}.{expires}.{invoice}</code>, with the webhook secret as the key. An invoice reference is 4 to 128 characters, and 1 XCR is 1,000,000 bits.</p>
+<div class="code-block"><span class="code-title">Python</span><pre><code>import hmac, hashlib, time
+expires = int(time.time()) + 900
+msg = f"xcr-checkout-intent.v1.{amount_bits}.{expires}.{invoice}".encode()
+sig = hmac.new(secret.encode(), msg, hashlib.sha256).hexdigest()</code></pre></div>
+<p>In Rust, <code>xcr_gateway::webhook::CheckoutIntent::sign(secret, invoice, amount_bits, expires)</code>.</p>
+<p><strong>2. Put it on the pay button.</strong> The script draws a button; pressing it opens a QR code and link for that invoice and price, and watches for the payment.</p>
 <div class="code-block"><span class="code-title">HTML</span><pre><code>&lt;script src="https://pay.your-shop.example/embed/xcr-checkout.js"&gt;&lt;/script&gt;
-&lt;div class="xcr-pay-button" data-amount="4.95" data-memo="Flat white"&gt;&lt;/div&gt;</code></pre></div>
+&lt;div class="xcr-pay-button" data-invoice="ORDER-1042" data-amount-bits="4950000"
+     data-expires="1767225600" data-sig="…64 hex…" data-memo="Flat white"&gt;&lt;/div&gt;</code></pre></div>
+<p>The button passes the intent to <code>GET /api/invoice-uri</code> and <code>GET /api/checkout-status</code> as <code>invoice</code>, <code>amount_bits</code>, <code>expires</code> and <code>sig</code>. On the public address, <code>/api/invoice-uri</code> answers <code>403</code> for an intent that is missing, altered, signed with another secret or expired, and <code>409</code> for an invoice that is already open at another price: an invoice's price never changes. A payment request that names no invoice needs no intent. <code>/api/checkout-status</code> says <code>"paid":true</code> only once what was paid towards the invoice reaches the intent's price. Your own till (the <code>--wallet-http</code> address) opens invoices with <code>amount=</code> directly.</p>
 <p>When the payment arrives, the element fires an <code>xcr:paid</code> event whose <code>detail</code> is the <a href="#checkout-status">checkout status</a>:</p>
 <div class="code-block"><span class="code-title">JavaScript</span><pre><code>document.addEventListener("xcr:paid", (event) =&gt; {
   // event.detail = { paid: true, amount: "∀ 4.949990 XCR", memo: "WEB-123456: Flat white" }
@@ -180,7 +189,6 @@ xcr-gateway --testnet --wallet shop.wallet --password-file shop.pass --http 127.
 <li>On an <code>https://</code> page, serve the gateway over HTTPS too, or browsers block it.</li>
 <li>The event is for the page. Before you ship anything, confirm the order on your server with <a href="#confirm">checkout status or a webhook</a>.</li>
 </ul>
-<p><code>pay_button_embed_html</code> in the SDK's <a href="../sdk/checkout/"><code>checkout</code></a> module writes these two lines for you.</p>
 
 <h3 id="pay-button-json">Pay buttons for wallets</h3>
 <p>A wallet can also open a pay button directly: <code>GET /api/pay-button?to=@coffee.xcr&amp;amount=4.95&amp;label=Flat%20white</code> returns its choices as JSON, and Credits Desktop and Credits Mobile show them under <strong>Open a pay button</strong>. Each choice is an ordinary <code>xcr:</code> link, so paying one goes through the usual review.</p>
