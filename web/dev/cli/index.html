@@ -1105,7 +1105,7 @@
 </article>
 <article class="ref-item" id="cmd-unlock-genesis-headers">
 <h3><code>unlock-genesis-headers</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>Unlocks mainnet epoch 0 on a node you run with a Bitcoin header chain (<code>--headers</code> or <code>--headers-file</code>): 7 to 576 consecutive 80-byte headers from the release's pinned checkpoint to the sixth confirmation of the first block of 2027. The node checks every header's proof of work and difficulty itself, so no server is trusted.</p>
+<p>Unlocks mainnet epoch 0 on a node you run with a Bitcoin header chain (<code>--headers</code> or <code>--headers-file</code>): 7 to 576 consecutive 80-byte headers from the release's pinned checkpoint to the sixth confirmation of the first block mined at or after the release's genesis time (<code>MAINNET_GENESIS_UNIX</code>). The node checks every header's proof of work and difficulty itself, so no server is trusted.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--headers &lt;text&gt;</code> <code>--headers-file &lt;text&gt;</code> <code>--admin-cookie &lt;file&gt;</code></p>
 </article>
 <h2 id="maint">Maintainers and testing</h2>
