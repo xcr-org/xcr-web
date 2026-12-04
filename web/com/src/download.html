@@ -33,8 +33,10 @@ nav: download
             <p>One file, no installer: save it and open it. It updates itself and checks every update&#39;s signatures and checksum first.</p>
             <p class="needs">{{i:desktop}}Windows 10 or 11, 64-bit (x86-64)</p>
             <div class="install">
-              <p class="install-label">Or install with Start menu shortcuts and the <code>xcr-cli</code> command line tool, in PowerShell:</p>
-              <pre class="cmd"><code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></pre>
+              <p class="install-label">Or install with Start menu shortcuts and the <code>xcr-cli</code> command line tool, in PowerShell: download the installer, check it with the <a href="https://cli.github.com">GitHub CLI</a>, read it, then run it.</p>
+              <pre class="cmd"><code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 -OutFile install-desktop.ps1
+gh attestation verify install-desktop.ps1 --repo xcr-org/xcr-desktop
+powershell -ExecutionPolicy Bypass -File .\install-desktop.ps1 -RequireAttestation</code></pre>
             </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-windows-x86_64.exe">{{i:download-simple}}Download for Windows</a>
@@ -65,8 +67,10 @@ nav: download
             <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against the release&#39;s checksums first, and adds the <code>xcr-cli</code> command line tool.</p>
             <p class="needs">{{i:desktop}}Linux x86-64, X11 or Wayland</p>
             <div class="install">
-              <p class="install-label">Or install from a terminal:</p>
-              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></pre>
+              <p class="install-label">Or install from a terminal: download the installer, check it with the <a href="https://cli.github.com">GitHub CLI</a>, read it, then run it.</p>
+              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh
+gh attestation verify install-desktop.sh --repo xcr-org/xcr-desktop
+XCR_REQUIRE_ATTESTATION=1 bash install-desktop.sh</code></pre>
             </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Linux" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-linux-x86_64">{{i:download-simple}}Download for Linux</a>

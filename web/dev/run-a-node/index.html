@@ -164,7 +164,9 @@ journalctl -u xcr-node -f</code></pre></div>
 <ul>
 <li><strong>Practice-network nodes, by script:</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can run the redeploy script on the server as the user that owns the node, naming the release to move to (both in the script's address and in <code>XCR_RELEASE</code>). It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
 </ul>
-<div class="code-block"><pre><code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/redeploy-testnet-node.sh | XCR_RELEASE=v0.5.2-testnet sh</code></pre></div>
+<div class="code-block"><pre><code>curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/redeploy-testnet-node.sh
+less redeploy-testnet-node.sh
+XCR_RELEASE=v0.5.2-testnet sh redeploy-testnet-node.sh</code></pre></div>
 <ul>
 <li><strong>Anyone else:</strong> stop the node, install the new release the same way you installed this one, and start it again with the same data directory. Upgrading never needs a fresh sync.</li>
 <li><strong>Upgrade early.</strong> A node that misses a required upgrade stops following the network at the activation epoch and stops earning; installing the current release and restarting lets it catch up.</li>

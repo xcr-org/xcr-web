@@ -94,8 +94,10 @@
 <div class="banner"><svg data-icon="info" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><div><p>The practice network (<code>xcr-testnet-beta-2027</code>) is live today. Mainnet (<code>xcr-mainnet-2027</code>) opens on 1 January 2027 at 00:00 UTC, or earlier if the network is ready. Every command below takes <code>--testnet</code>; leave it out and <code>xcr-cli</code> talks to a node on your own computer at <code>127.0.0.1:9400</code>.</p></div></div>
 
 <h2 id="install">Install the tools</h2>
-<p>The installer downloads <code>xcr-cli</code> and <code>xcr-node</code> from GitHub Releases, checks the archive against the SHA-256 checksum published with the same release, and installs them in <code>~/.local/bin</code>. The checksum catches a damaged download. It is not a signature: anyone who could change the release could change both files, so read the script or build from source if you need more assurance. The command names one release twice: in the address of the installer script, so you run the script as it was published with that release and not whatever is on the main branch today, and in <code>XCR_VERSION</code>, the release it downloads. To install a newer release from the <a href="https://xcr-credits.net/releases/">network site</a> or <a href="https://github.com/xcr-org/xcr-core/releases">GitHub Releases</a>, change both; at the time of writing the latest is <code>v0.5.2-testnet</code>.</p>
-<div class="code-block"><span class="code-title">Linux (x86-64)</span><pre><code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.sh | XCR_VERSION=v0.5.2-testnet sh
+<p>The installer downloads <code>xcr-cli</code> and <code>xcr-node</code> from GitHub Releases, checks the archive against the SHA-256 checksum published with the same release, and installs them in <code>~/.local/bin</code>. The checksum catches a damaged download. It is not a signature: anyone who could change the release could change both files, so read the script or build from source if you need more assurance. The commands name one release twice: in the address of the installer script, so you run the script as it was published with that release and not whatever is on the main branch today, and in <code>XCR_VERSION</code>, the release it downloads. They save the script to a file rather than piping it into a shell, so you can read it before you run it. To install a newer release from the <a href="https://xcr-credits.net/releases/">network site</a> or <a href="https://github.com/xcr-org/xcr-core/releases">GitHub Releases</a>, change both; at the time of writing the latest is <code>v0.5.2-testnet</code>.</p>
+<div class="code-block"><span class="code-title">Linux (x86-64)</span><pre><code>curl --proto '=https' --tlsv1.2 -fsSLO https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.sh
+less install.sh
+XCR_VERSION=v0.5.2-testnet sh install.sh
 export PATH="$HOME/.local/bin:$PATH"
 xcr-cli --version</code></pre></div>
 <p>You can read the script before you run it: it is <a href="https://github.com/xcr-org/xcr-core/blob/v0.5.2-testnet/scripts/install.sh">under 90 lines of shell</a>. <code>xcr-gateway</code> is not in these releases; <a href="../accept-payments/#gateway">build it from source</a> when you need it. Releases are for Linux and Windows; prebuilt macOS binaries are coming soon, so on a Mac <a href="#install-from-source">build from source</a> for now.</p>
@@ -103,8 +105,9 @@ xcr-cli --version</code></pre></div>
 
 <h3 id="install-from-source">Windows, or building from source</h3>
 <p>On Windows (x86-64), the PowerShell installer does the same job and installs to <code>%USERPROFILE%\.credits\bin</code>:</p>
-<div class="code-block"><span class="code-title">Windows PowerShell</span><pre><code>$env:XCR_VERSION = "v0.5.2-testnet"
-irm https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.ps1 | iex
+<div class="code-block"><span class="code-title">Windows PowerShell</span><pre><code>Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.ps1 -OutFile install.ps1
+notepad install.ps1
+$env:XCR_VERSION = "v0.5.2-testnet"; powershell -ExecutionPolicy Bypass -File .\install.ps1
 xcr-cli --version</code></pre></div>
 <p>Or build the tools from source on any system. You need <a href="https://www.rust-lang.org/tools/install">current stable Rust</a> and Git.</p>
 <div class="code-block"><span class="code-title">Any system</span><pre><code>git clone https://github.com/xcr-org/xcr-core.git
