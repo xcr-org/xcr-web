@@ -105,7 +105,7 @@
 <tbody>
 <tr><td>CPU work (<code>CpuVm</code>, §2.1)</td><td>Accepted</td><td>Accepted</td></tr>
 <tr><td>Proving (<code>RecursiveZkState</code>, §2.2)</td><td>Not accepted (<code>recursive_zk_fold_enabled: false</code>)</td><td>Accepted</td></tr>
-<tr><td>Relaying (<code>EdgeRelay</code>, §2.3)</td><td>Not accepted</td><td>Not accepted</td></tr>
+<tr><td>Forwarding traffic (<code>EdgeRelay</code>, §2.3)</td><td>Not accepted</td><td>Not accepted</td></tr>
 <tr><td>Earn-only CPU work (<code>EarnOnlyCpu</code>, §2.4)</td><td>Not accepted (<code>earn_only_cpu_enabled: false</code>)</td><td>Accepted</td></tr>
 </tbody>
 </table>
@@ -124,9 +124,9 @@
 <li><strong>Only when needed:</strong> the proof, an 8-round SHA-256 state fold (<code>execute_zk_fold_from_context</code>, <code>MIN_ZK_ZERO_BITS = 6</code>), runs only when the epoch has verified transactions (<code>verified_tx_count &gt; 0</code>). Its weight (<code>canonical_zk_share_weight</code>) grows with the number of verified transactions, counted up to 10,000, and checking it costs eight SHA-256 compressions on any CPU.</li>
 <li><strong>Where it is accepted:</strong> the practice network. Mainnet's genesis rules refuse this class (§2).</li>
 </ul>
-<h3 id="23-relaying-edgerelay">2.3 Relaying (<code>EdgeRelay</code>) <a class="heading-anchor" href="#23-relaying-edgerelay" aria-label="Link to this section">#</a></h3>
+<h3 id="23-forwarding-traffic-edgerelay">2.3 Forwarding traffic (<code>EdgeRelay</code>) <a class="heading-anchor" href="#23-forwarding-traffic-edgerelay" aria-label="Link to this section">#</a></h3>
 <ul>
-<li><strong>Status:</strong> reserved. The share format has an <code>EdgeRelay</code> class for nodes that relay authenticated packets, but no network accepts it: a relay share carries no work that a node can verify, so every node refuses it (<code>ShareError::EdgeRelayDisabled</code>, <code>crates/xcr-ponc/src/epoch_dag.rs</code>). Relaying earns nothing today.</li>
+<li><strong>Status:</strong> reserved. The share format has an <code>EdgeRelay</code> class that pays a node for forwarding other nodes' authenticated packets, but no network accepts it: such a share carries no work that another node can verify, so every node refuses it (<code>ShareError::EdgeRelayDisabled</code>, <code>crates/xcr-ponc/src/epoch_dag.rs</code>). Nodes forward traffic, but are not paid for it today; they earn through CPU work (§2.1).</li>
 </ul>
 <h3 id="24-earn-only-cpu-work-earnonlycpu">2.4 Earn-only CPU work (<code>EarnOnlyCpu</code>) <a class="heading-anchor" href="#24-earn-only-cpu-work-earnonlycpu" aria-label="Link to this section">#</a></h3>
 <ul>
