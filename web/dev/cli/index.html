@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">220 commands, 130 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">223 commands, 131 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -163,6 +163,21 @@
 <h3><code>move-wallet</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Moves everything to a new wallet with new recovery words (<code>--new-wallet</code>). Safe to run again if it stops part-way.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--new-wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-key-change">
+<h3><code>key-change</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Builds a request to change the account's key to the key of another wallet (<code>--new-wallet</code>), keeping the address. Key rotation is built but not switched on: every network refuses it until a signalled upgrade turns it on.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--address &lt;text&gt;</code> <code>--new-wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-escape-key-register">
+<h3><code>escape-key-register</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Registers the wallet's hash-only escape key once, for changing the key if hybrid signatures were ever broken (<code>--escape-only</code> accepts only key changes it signs). Refused until key rotation is switched on.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--escape-only</code></p>
+</article>
+<article class="ref-item" id="cmd-key-record">
+<h3><code>key-record</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Shows the account's key record: which key may act for it, its generation and its escape key, if any.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--wallet &lt;file&gt;</code> <code>--address &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-export-pubkey">
 <h3><code>export-pubkey</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1221,11 +1236,11 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">147</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">147</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">150</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">150</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">142</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">145</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">7</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">48</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
@@ -1238,8 +1253,8 @@
 <tr><td><code>--words is not accepted: recovery words on the command line can be read by every user of this computer. Run the command without it and type them at the prompt, or pipe them in with --password-stdin (the wallet's passphrase on the first line, the words on the second).</code><br><code>--handle</code></td><td>text</td><td>none</td><td class="num">6</td></tr>
 <tr><td><code>--password-stdin</code></td><td>nothing (a switch)</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
-<tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
+<tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">10</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
@@ -1297,6 +1312,7 @@
 <tr><td><code>--choice</code></td><td>text</td><td><code>yes</code></td><td class="num">2</td></tr>
 <tr><td><code>--strict</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--public</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
+<tr><td><code>--escape-only</code></td><td>nothing (a switch)</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--allowlist</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--proof</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--feed</code></td><td>text</td><td><code>USD/XCR</code></td><td class="num">2</td></tr>

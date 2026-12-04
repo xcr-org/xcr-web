@@ -151,6 +151,20 @@
 <li><code>AlreadyRegistered</code><br><span class="muted">The account already has an escape root. It is set once.</span></li>
 </ul></details>
 </article>
+<article class="ref-item" id="EscapeRegistration">
+<h3><code>xcr_sdk::key_rotation::EscapeRegistration</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct EscapeRegistration</code></pre>
+<p>A signed escape key registration: what <code>RegisterEscapeKey</code> carries.</p>
+<details class="members"><summary>Public fields and methods (7)</summary><ul>
+<li><code>pub tx_id: Hash32</code></li>
+<li><code>pub account: Address</code></li>
+<li><code>pub pubkey: PublicKey</code></li>
+<li><code>pub escape_root: Hash32</code></li>
+<li><code>pub fee: Amount</code></li>
+<li><code>pub escape_signed_only: bool</code></li>
+<li><code>pub sig: Vec&lt;u8&gt;</code></li>
+</ul></details>
+</article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="key_record_commitment">
 <h3><code>xcr_sdk::key_rotation::key_record_commitment</code> <span class="chip">fn</span></h3>
@@ -216,6 +230,16 @@
 <h3><code>xcr_sdk::key_rotation::check_escape_root_registration</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn check_escape_root_registration(chain: &amp;ChainDomain, account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, escape_signed_only: bool, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
 <p>The key record to store when <code>account</code> registers <code>escape_root</code>.</p>
+</article>
+<article class="ref-item" id="plan_key_change">
+<h3><code>xcr_sdk::key_rotation::plan_key_change</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn plan_key_change(chain: &amp;ChainDomain, account: &amp;Address, record: Option&lt;&amp;KeyRecord&gt;, current_seed: &amp;[u8; 32], new_seed: &amp;[u8; 32], epoch: EpochId) -&gt; Result&lt;KeyRotationCert, String&gt;</code></pre>
+<p>Signs the change of <code>account</code>'s key from the key of the wallet seed <code>current_seed</code> to the key of <code>new_seed</code>, for the seal of <code>epoch</code>. <code>record</code> is the account's key record as the network holds it (<code>GetKeyRecord</code>), <code>None</code> if its key never changed.</p>
+</article>
+<article class="ref-item" id="plan_escape_registration">
+<h3><code>xcr_sdk::key_rotation::plan_escape_registration</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn plan_escape_registration(chain: &amp;ChainDomain, seed: &amp;[u8; 32], record: Option&lt;&amp;KeyRecord&gt;, fee: Amount, escape_signed_only: bool) -&gt; Result&lt;EscapeRegistration, String&gt;</code></pre>
+<p>Signs registering the escape key derived from the wallet seed <code>seed</code> for the wallet's own account, paying <code>fee</code>. With <code>escape_signed_only</code> the account takes key changes signed by the escape key only, from then on. <code>record</code> is the account's key record (<code>GetKeyRecord</code>).</p>
 </article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="KEY_RECORD_COMMITMENT_TAG">
