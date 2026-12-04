@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">217 commands, 125 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">217 commands, 126 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -1166,7 +1166,7 @@
 <article class="ref-item" id="cmd-release-policy">
 <h3><code>release-policy</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Makes the <code>xcrmsig1_…</code> policy of a <code>k</code>-of-<code>n</code> release authority (<code>--threshold</code>, <code>--members</code>) and prints the quantum-safe key to pin for it. For maintainers.</p>
-<p class="ref-opts"><span class="label">Options</span> <code>--threshold &lt;number&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--members &lt;text&gt;</code></p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--memo &lt;text&gt;</code> <code>--out &lt;file&gt;</code> <code>--threshold &lt;number&gt;</code> <code>--pubkey &lt;hex&gt;</code> <code>--replaces &lt;text&gt;</code> <code>--members &lt;text&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-release-cosign">
 <h3><code>release-cosign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
@@ -1210,12 +1210,12 @@
 <tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">146</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">139</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">140</td></tr>
 <tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">7</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">47</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
 <tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">39</td></tr>
-<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
+<tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">22</td></tr>
 <tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">4</td></tr>
@@ -1226,7 +1226,7 @@
 <tr><td><code>--challenge</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--address</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--new-wallet</code></td><td>file</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">8</td></tr>
+<tr><td><code>--out</code></td><td>file</td><td>none</td><td class="num">9</td></tr>
 <tr><td><code>--year</code></td><td>year</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--query</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--threshold</code></td><td>number</td><td><code>2</code></td><td class="num">4</td></tr>
@@ -1244,6 +1244,7 @@
 <tr><td><code>--txs</code></td><td>number</td><td><code>300</code></td><td class="num">1</td></tr>
 <tr><td><code>--streams</code></td><td>number</td><td><code>24</code></td><td class="num">1</td></tr>
 <tr><td><code>--policy</code></td><td>code</td><td>none</td><td class="num">6</td></tr>
+<tr><td><code>--replaces</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--members</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--signatures</code></td><td>text</td><td>none</td><td class="num">2</td></tr>
 <tr><td><code>--hashlock</code><br><code>--beacon</code></td><td>hex</td><td>none</td><td class="num">4</td></tr>

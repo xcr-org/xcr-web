@@ -164,6 +164,55 @@
 <li><code>pub fn verify_quantum_safe(&amp;self, message: &amp;[u8], signature: &amp;[u8]) -&gt; bool</code><br><span class="muted">Checks an encoded quantum-safe signature over <code>message</code>. The signature must carry its own key material (a hybrid key bundle, or the policy and member bundles), and that material must hash to this authority's commitment.</span></li>
 </ul></details>
 </article>
+<article class="ref-item" id="ReleasePolicyRotation">
+<h3><code>xcr_sdk::ReleasePolicyRotation</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ReleasePolicyRotation</code></pre>
+<p>A replacement release policy, signed by the policy it replaces.</p>
+<details class="members"><summary>Public fields and methods (13)</summary><ul>
+<li><code>pub previous: ReleaseAuthority</code><br><span class="muted">The authority handing over: the one that must sign.</span></li>
+<li><code>pub next_classical_pubkey: [u8; 32]</code><br><span class="muted">The classical key releases are signed with from now on.</span></li>
+<li><code>pub next_policy: MultisigPolicy</code><br><span class="muted">The <code>k</code>-of-<code>n</code> policy releases are signed with from now on.</span></li>
+<li><code>pub reason: String</code><br><span class="muted">Why, in one line (for example &quot;replaces the signer in Lisbon, who died in May&quot;).</span></li>
+<li><code>pub authority_sig: Vec&lt;u8&gt;</code><br><span class="muted">The previous authority's quantum-safe signature over <code>Self::signing_digest</code>: its policy's combined signature, or the single founder key's hybrid signature.</span></li>
+<li><code>pub fn draft(previous: ReleaseAuthority, next_classical_pubkey: [u8; 32], next_policy: MultisigPolicy, reason: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">An unsigned rotation from <code>previous</code> to (<code>next_classical_pubkey</code>, <code>next_policy</code>). <code>None</code> unless the next authority is allowed: a <code>k</code>-of-<code>n</code> policy with <code>MIN_RELEASE_POLICY_THRESHOLD &lt;= k &lt;= MAX_RELEASE_POLICY_THRESHOLD</code>, a valid classical key, and not the same as <code>previous</code>.</span></li>
+<li><code>pub fn next_authority(&amp;self) -&gt; Option&lt;ReleaseAuthority&gt;</code><br><span class="muted">The authority releases are signed with after this rotation.</span></li>
+<li><code>pub fn signing_digest(&amp;self) -&gt; Hash32</code><br><span class="muted">What the previous authority signs: both authorities in full and the reason.</span></li>
+<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted"><code>true</code> when the rotation is signed by <code>previous</code> and names an allowed authority.</span></li>
+<li><code>pub fn attach_authority_signature(&amp;mut self, signature: &amp;Signature) -&gt; bool</code><br><span class="muted">Attaches the previous policy's combined signature (<code>MultisigPolicy::combine</code> of <code>k</code> members' shares over <code>Self::signing_digest</code>). Returns <code>false</code> and changes nothing unless the rotation then verifies.</span></li>
+<li><code>pub fn sign_as_single_signer(&amp;mut self, master_seed: &amp;[u8; 32]) -&gt; bool</code><br><span class="muted">Signs as the single founder key held in <code>master_seed</code> (<code>previous</code> must be that key's authority). Returns <code>false</code> and changes nothing otherwise.</span></li>
+<li><code>pub fn to_text(&amp;self) -&gt; String</code><br><span class="muted">The text form passed between signers and nodes.</span></li>
+<li><code>pub fn from_text(text: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Parses the text form, signed or not. Each field appears once; unknown fields are refused, so a rotation never carries anything its signers did not sign.</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="RotationRefused">
+<h3><code>xcr_sdk::release_authority::RotationRefused</code> <span class="chip">enum</span></h3>
+<pre class="sig"><code>pub enum RotationRefused</code></pre>
+<p>Why a rotation was not added to a chain.</p>
+<details class="members"><summary>Variants and methods (7)</summary><ul>
+<li><code>Invalid</code><br><span class="muted">The rotation is not signed by the authority it hands over from, or names a policy that isn't allowed.</span></li>
+<li><code>DoesNotExtend</code><br><span class="muted">It hands over from an authority that is not the chain's current one.</span></li>
+<li><code>Conflict</code><br><span class="muted">The current authority already signed a different rotation.</span></li>
+<li><code>Reused</code><br><span class="muted">It names an authority that was already in the chain.</span></li>
+<li><code>FounderKeySunset</code><br><span class="muted">It is signed by a single founder key after that key's sunset.</span></li>
+<li><code>ChainFull</code><br><span class="muted">The chain holds <code>MAX_RELEASE_POLICY_CHAIN</code> rotations.</span></li>
+<li><code>KeysRetired</code><br><span class="muted">After the handover to the network no key signs anything (§11 item 7).</span></li>
+</ul></details>
+</article>
+<article class="ref-item" id="ReleaseAuthorityChain">
+<h3><code>xcr_sdk::ReleaseAuthorityChain</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct ReleaseAuthorityChain</code></pre>
+<p>The release authorities in order, from the one this build pinned to the one that signs now.</p>
+<details class="members"><summary>Public fields and methods (8)</summary><ul>
+<li><code>pub fn new(root: ReleaseAuthority) -&gt; Self</code><br><span class="muted">A chain holding only the pinned authority.</span></li>
+<li><code>pub const fn root(&amp;self) -&gt; &amp;ReleaseAuthority</code><br><span class="muted">The authority this build pinned.</span></li>
+<li><code>pub fn head(&amp;self) -&gt; &amp;ReleaseAuthority</code><br><span class="muted">The authority that signs releases now.</span></li>
+<li><code>pub fn rotations(&amp;self) -&gt; &amp;[ReleasePolicyRotation]</code><br><span class="muted">The rotations from the root to the head, in order.</span></li>
+<li><code>pub fn extend(&amp;mut self, rotation: ReleasePolicyRotation, current_epoch: u64) -&gt; Result&lt;bool, RotationRefused&gt;</code><br><span class="muted">Adds <code>rotation</code> if it hands over from the current authority and is signed by it, at <code>current_epoch</code>. <code>Ok(true)</code> when added, <code>Ok(false)</code> when the chain already holds it.</span></li>
+<li><code>pub fn rebuild(root: ReleaseAuthority, stored: Vec&lt;ReleasePolicyRotation&gt;) -&gt; Self</code><br><span class="muted">Rebuilds a chain from <code>root</code> out of rotations this node stored earlier, each checked again. Rotations that come before <code>root</code> (a newer build pins a later authority) are skipped, and the chain stops at the first one that does not extend it. The founder-key sunset was checked when each rotation was first accepted, so it is not checked again.</span></li>
+<li><code>pub fn to_text(&amp;self) -&gt; String</code><br><span class="muted">The text of every rotation, separated by <code>---</code> lines, as stored on disk.</span></li>
+<li><code>pub fn parse_stored(text: &amp;str) -&gt; Vec&lt;ReleasePolicyRotation&gt;</code><br><span class="muted">Splits text written by <code>Self::to_text</code> into rotations, dropping any that don't parse.</span></li>
+</ul></details>
+</article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="ARCHIVE_MANIFEST_FORMAT">
 <h3><code>xcr_sdk::ARCHIVE_MANIFEST_FORMAT</code> <span class="chip">const</span></h3>
@@ -194,6 +243,31 @@
 <h3><code>xcr_sdk::MAX_RELEASE_POLICY_THRESHOLD</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const MAX_RELEASE_POLICY_THRESHOLD: usize</code></pre>
 <p>Most signatures a <code>k</code>-of-<code>n</code> release policy may require. A node release manifest travels between nodes in one packet together with a chunk of the binary, and six member signatures are what fits.</p>
+</article>
+<article class="ref-item" id="RELEASE_POLICY_ROTATION_FORMAT">
+<h3><code>xcr_sdk::RELEASE_POLICY_ROTATION_FORMAT</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const RELEASE_POLICY_ROTATION_FORMAT: &amp;str</code></pre>
+<p>First line of a rotation's text form.</p>
+</article>
+<article class="ref-item" id="MIN_RELEASE_POLICY_THRESHOLD">
+<h3><code>xcr_sdk::release_authority::MIN_RELEASE_POLICY_THRESHOLD</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MIN_RELEASE_POLICY_THRESHOLD: u8</code></pre>
+<p>Fewest signatures a replacement policy may require: one person alone may never publish.</p>
+</article>
+<article class="ref-item" id="MAX_RELEASE_POLICY_ROTATION_BYTES">
+<h3><code>xcr_sdk::release_authority::MAX_RELEASE_POLICY_ROTATION_BYTES</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_RELEASE_POLICY_ROTATION_BYTES: usize</code></pre>
+<p>Longest rotation text accepted. A rotation travels between nodes in the same message as a release manifest, so it has the same limit.</p>
+</article>
+<article class="ref-item" id="MAX_RELEASE_POLICY_CHAIN">
+<h3><code>xcr_sdk::release_authority::MAX_RELEASE_POLICY_CHAIN</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_RELEASE_POLICY_CHAIN: usize</code></pre>
+<p>Most rotations a chain holds. A rotation is rare (a lost signer or a stolen key), and each release build pins the authority current when it was built, so a chain from the pinned authority stays short.</p>
+</article>
+<article class="ref-item" id="MAX_RELEASE_POLICY_ROTATION_REASON">
+<h3><code>xcr_sdk::release_authority::MAX_RELEASE_POLICY_ROTATION_REASON</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const MAX_RELEASE_POLICY_ROTATION_REASON: usize</code></pre>
+<p>Longest reason a rotation may give.</p>
 </article>
 </div>
 </main>
