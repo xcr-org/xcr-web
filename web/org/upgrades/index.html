@@ -219,6 +219,7 @@
 <li><strong>The emission schedule.</strong> 100 XCR per epoch at launch; the part above a 5 XCR tail halves every 525,600 epochs (about a year); after that the tail adds 2.628 M XCR a year (<a href="../whitepaper/">WHITEPAPER.md</a> §5.3). No upgrade may raise, lower, redirect or add to it.</li>
 <li><strong>No premine.</strong> Every coin is earned through Proof of Network Compute. No upgrade may allocate coins to anyone: not the project, a foundation, developers or early holders.</li>
 <li><strong>No freeze, blacklist, seizure or clawback.</strong> No upgrade may add a way to freeze an account, block an address, take coins or reverse a settled payment.</li>
+<li><strong>The forwarding-pay formula, once active.</strong> How the share of rewards paid for forwarding traffic is set, including its self-adjusting target, floor and ceiling and the rule that it never exceeds one half (<a href="../how-it-works/consensus/">CONSENSUS_PONC.md</a> §2.3). The formula is not active yet; when the release that activates it ships, it joins this list permanently.</li>
 </ol>
 <p><strong>How this is enforced, honestly.</strong> No protocol can stop people from running different software. What this section means is: no Credits release will ever define a deployment that changes these rules, the rule schedule has no place for one, and a chain that changes them is not Credits. Holders and nodes running Credits software keep the original rules. The software already refuses polls about them (<code>check_poll_parameter</code> in <code>xcr-contracts</code>).</p>
 <hr>

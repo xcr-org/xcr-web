@@ -143,7 +143,7 @@
 </ul></li>
 <li><strong>Key and memory protection for self-custody.</strong>
 <ul>
-<li>Wallet files use the two-slot <code>XCRENC03</code> / <code>XCRENC01</code> keystore (a 64 KiB data-dependent scratchpad, iterated SHA-256 and an independent random salt, with a second slot for a duress decoy wallet).</li>
+<li>Wallet files use the two-slot <code>XCRENC06</code> keystore: each slot's key is Argon2id (RFC 9106, implemented in <code>xcr-crypto</code> and checked against the RFC vectors) of its passphrase under its own random salt, at the cost named in the header (64 MiB, 3 passes, 1 lane for new files), and the slot is sealed with ChaCha20-Poly1305 with the header as associated data. The second slot holds random bytes or a duress decoy wallet. Older <code>XCRENC01</code>-<code>XCRENC04</code> files (a home-made scratchpad KDF that is not memory-hard in practice) still open and are written again as <code>XCRENC06</code> when unlocked; one with a decoy moves when its duress PIN is set again. The format is in <code>crates/xcr-sdk/src/keystore.rs</code> and <code>duress.rs</code>.</li>
 <li>Decrypted master seeds, per-network keys, guardian <code>pq_seed</code>s, desktop <code>DerivedIdentity</code> / trade-bot proxy seeds, mnemonic export stack buffers, and atomic-swap preimages (<code>StoredSwapSecret</code>) are wrapped in <code>ZeroizingSeed</code> / explicit <code>black_box</code> <code>Drop</code> zeroizers and redacted in <code>Debug</code> impls; swap secret journals and <code>admin.cookie</code> files are owner-only (<code>0600</code>) on Unix. Windows is covered in §2.</li>
 </ul></li>
 </ul>
