@@ -106,7 +106,7 @@
 </ul>
 <p>This reference follows the <code>main</code> branch. A release can lack the newest commands; <code>xcr-cli --version</code> tells you which build you have.</p>
 <!-- gen:cli-commands -->
-<p class="ref-count">209 commands, 121 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
+<p class="ref-count">212 commands, 121 options. Generated from <code>crates/xcr-cli/src/main.rs</code>.</p>
 <h2 id="wallet">Wallet and backups</h2>
 <p>Create, protect, back up and move a wallet file.</p>
 <article class="ref-item" id="cmd-init-wallet">
@@ -172,6 +172,11 @@
 <article class="ref-item" id="cmd-pocket-id">
 <h3><code>pocket-id</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
 <p>Prints the wallet's public key and address, for setting up restricted keys and held payments.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-export-view-key">
+<h3><code>export-view-key</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
+<p>Prints the wallet's view key (<code>xcrview1_</code>) for its own watch-only device. It finds the wallet's private payments and can't spend or claim, but it shows which payments are the wallet's.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-vault-deposit">
@@ -897,17 +902,27 @@
 </article>
 <article class="ref-item" id="cmd-cold-prepare">
 <h3><code>cold-prepare</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
-<p>On an online, watch-only device: prepares an unsigned transfer as a QR code, using only the cold wallet's public key.</p>
+<p>On an online, watch-only device: prepares an unsigned transfer (<code>xcrunsigned2_</code>, three QR codes) using only the cold wallet's public key. The request carries the recipient's private address, so the offline device can check who it pays.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--bundle &lt;file&gt;</code> <code>--amount &lt;XCR&gt;</code> <code>--chips &lt;number&gt;</code> <code>--to &lt;recipient&gt;</code> <code>--memo &lt;text&gt;</code> <code>--pubkey &lt;hex&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-cold-sign">
 <h3><code>cold-sign</code></h3><p class="ref-meta"><span class="chip">Works offline</span></p>
-<p>On the offline device: signs a prepared cold transfer.</p>
+<p>On the offline device: checks and signs any prepared request, a transfer or a claim. For an <code>xcrunsigned2_</code> transfer it works out the payment again and refuses it if the recipient or amount differs; its review names the recipient, amount, fee and total.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--wallet &lt;file&gt;</code> <code>--unsigned &lt;code&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-cold-broadcast">
 <h3><code>cold-broadcast</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
 <p>Back online: sends the signed cold transfer.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--bundle &lt;file&gt;</code> <code>--signed &lt;code&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-cold-claim-prepare">
+<h3><code>cold-claim-prepare</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>On the watch-only device: finds the cold wallet's private payments with <code>--viewing-key</code> and <code>--pubkey</code>, and saves a claim request (<code>xcrclaimreq1_</code>) to <code>--bundle</code> as QR codes for <code>cold-sign</code>.</p>
+<p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--bundle &lt;file&gt;</code> <code>--viewing-key &lt;text&gt;</code> <code>--pubkey &lt;hex&gt;</code></p>
+</article>
+<article class="ref-item" id="cmd-cold-claim-broadcast">
+<h3><code>cold-claim-broadcast</code></h3><p class="ref-meta"><span class="chip">Talks to a node</span></p>
+<p>Back online: sends the signed claims (<code>--signed</code>, <code>xcrclaimsig1_</code>) for the saved <code>--bundle</code>.</p>
 <p class="ref-opts"><span class="label">Options</span> <code>--testnet</code> <code>--bundle &lt;file&gt;</code> <code>--signed &lt;code&gt;</code></p>
 </article>
 <article class="ref-item" id="cmd-multisig-create">
@@ -1167,17 +1182,17 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Takes</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
 <tbody>
-<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">140</td></tr>
-<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">140</td></tr>
+<tr><td><code>--testnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">142</td></tr>
+<tr><td><code>--devnet</code><br><code>--mainnet</code></td><td>nothing (a switch)</td><td>mainnet; <code>--testnet</code> or <code>--devnet</code> picks another network, and its keys. On a public network, nodes come from the wallet's own list, saved beside it (the built-in nodes only introduce it)</td><td class="num">142</td></tr>
 <tr><td><code>--node</code></td><td>text</td><td>none</td><td class="num">0</td></tr>
 <tr><td><code>--nodes</code></td><td>ip:port,…</td><td>the <code>--node</code> address, or the practice network's seed nodes with <code>--testnet</code></td><td class="num">3</td></tr>
-<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">135</td></tr>
-<tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">5</td></tr>
+<tr><td><code>--wallet</code></td><td>file</td><td><code>./credit.wallet</code></td><td class="num">136</td></tr>
+<tr><td><code>--bundle</code></td><td>file</td><td><code>./cold_tx.bundle</code></td><td class="num">7</td></tr>
 <tr><td><code>--amount</code></td><td>XCR</td><td>the value of <code>--chips</code></td><td class="num">47</td></tr>
 <tr><td><code>--chips</code></td><td>number</td><td><code>100</code></td><td class="num">37</td></tr>
 <tr><td><code>--to</code></td><td>recipient</td><td><code>merchant-default</code></td><td class="num">39</td></tr>
 <tr><td><code>--memo</code></td><td>text</td><td>none</td><td class="num">21</td></tr>
-<tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
+<tr><td><code>--viewing-key</code></td><td>text</td><td>none</td><td class="num">4</td></tr>
 <tr><td><code>--invoice</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--voucher</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--pico</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
@@ -1194,9 +1209,9 @@
 <tr><td><code>--shares</code></td><td>number</td><td><code>3</code></td><td class="num">2</td></tr>
 <tr><td><code>--shares-list</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
 <tr><td><code>--cards</code></td><td>text</td><td>none</td><td class="num">1</td></tr>
-<tr><td><code>--pubkey</code></td><td>hex</td><td>none</td><td class="num">7</td></tr>
+<tr><td><code>--pubkey</code></td><td>hex</td><td>none</td><td class="num">8</td></tr>
 <tr><td><code>--unsigned</code></td><td>code</td><td>none</td><td class="num">5</td></tr>
-<tr><td><code>--signed</code></td><td>code</td><td>none</td><td class="num">2</td></tr>
+<tr><td><code>--signed</code></td><td>code</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--batch</code></td><td>text</td><td>none</td><td class="num">3</td></tr>
 <tr><td><code>--ways</code></td><td>number</td><td><code>2</code></td><td class="num">2</td></tr>
 <tr><td><code>--label</code></td><td>text</td><td><code>Subscription</code></td><td class="num">5</td></tr>

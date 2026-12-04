@@ -117,6 +117,11 @@
 <pre class="sig"><code>pub fn multisig_sign_cold_transfer(chain: &amp;ChainDomain, policy: &amp;MultisigPolicy, member_master_seed: &amp;[u8; 32], unsigned: &amp;UnsignedColdTransfer) -&gt; Result&lt;MultisigShare, &amp;'static str&gt;</code></pre>
 <p>Signs <code>unsigned</code>, for the network <code>chain</code>, as one member of <code>policy</code>, using that member's wallet master seed.</p>
 </article>
+<article class="ref-item" id="multisig_sign_cold_request">
+<h3><code>xcr_sdk::multisig_sign_cold_request</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn multisig_sign_cold_request(chain: &amp;ChainDomain, policy: &amp;MultisigPolicy, member_master_seed: &amp;[u8; 32], request: &amp;ColdSignRequest, contacts: Option&lt;&amp;LocalHandleBook&gt;) -&gt; Result&lt;(ColdReview, MultisigShare), &amp;'static str&gt;</code></pre>
+<p>Checks a cold request the way a single-key cold wallet does (<code>ColdSignRequest::review</code>: an <code>xcrunsigned2_</code> request must pay the recipient it names) and signs its transfer as one member of <code>policy</code>. Returns the review for the member's screen with the share.</p>
+</article>
 <article class="ref-item" id="multisig_combine_cold_transfer">
 <h3><code>xcr_sdk::multisig_combine_cold_transfer</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn multisig_combine_cold_transfer(chain: &amp;ChainDomain, policy: &amp;MultisigPolicy, unsigned: &amp;UnsignedColdTransfer, shares: &amp;[MultisigShare]) -&gt; Result&lt;SignedColdTransfer, &amp;'static str&gt;</code></pre>

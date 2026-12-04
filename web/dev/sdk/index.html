@@ -127,7 +127,7 @@ fn main() {
 <tr><td><a href="checkout/"><code>checkout</code></a></td><td>What a shop hands a wallet: covered-fee requests, pay buttons and invoices priced in a local currency, plus a small HTTP client.</td><td class="num">19</td></tr>
 <tr><td><a href="checks/"><code>checks</code></a></td><td>Checks (<code>xcrcheck1_</code>): the payee takes up to a signed maximum.</td><td class="num">5</td></tr>
 <tr><td><a href="co_pilot/"><code>co_pilot</code></a></td><td>New-recipient shield and co-pilot: large first-time payments go out cancellable, and a trusted person is told.</td><td class="num">27</td></tr>
-<tr><td><a href="cold_sign/"><code>cold_sign</code></a></td><td>Unsigned and signed cold transfers (<code>xcrunsigned1_</code>, <code>xcrsigned2_</code>) for a key kept on an offline device. The signed reply is quantum-safe only and is shown as several QR codes.</td><td class="num">6</td></tr>
+<tr><td><a href="cold_sign/"><code>cold_sign</code></a></td><td>Cold signing for a key kept on an offline device: transfer requests (<code>xcrunsigned2_</code>, checked against the real recipient on the offline device; <code>xcrunsigned1_</code> still signs, unchecked), signed replies (<code>xcrsigned2_</code>, quantum-safe only, shown as several QR codes), and claims of private payments (<code>xcrview1_</code>, <code>xcrclaimreq1_</code>, <code>xcrclaimsig1_</code>). The seed signs in software, so the device is only as safe as it is kept offline. Public <code>xcr1_</code> Pocket recipients and multisig claims are not supported yet, and the note is not covered by the signature.</td><td class="num">27</td></tr>
 <tr><td><a href="credscript/"><code>credscript</code></a></td><td>Scripts that lock XCR under simple, bounded conditions, such as an inheritance with a waiting period.</td><td class="num">11</td></tr>
 <tr><td><a href="deeds_and_endorsements/"><code>deeds_and_endorsements</code></a></td><td>Deeds (one-of-a-kind items) and endorsements (signed claims about someone).</td><td class="num">23</td></tr>
 <tr><td><a href="desktop_update/"><code>desktop_update</code></a></td><td>The signed update manifest Credits Desktop checks before installing an update.</td><td class="num">8</td></tr>
@@ -153,7 +153,7 @@ fn main() {
 <tr><td><a href="metered_checks/"><code>metered_checks</code></a></td><td>Metered cheques (<code>xcrmeter1_</code>): a ceiling for a pump, charger or hotel that the payee can cash only up to the running total the payer's device signed.</td><td class="num">12</td></tr>
 <tr><td><a href="milestone_pledges/"><code>milestone_pledges</code></a></td><td>Milestone pledges: a pot released in stages, which backers holding more than half of it can stop and have refunded.</td><td class="num">26</td></tr>
 <tr><td><a href="mnemonic/"><code>mnemonic</code></a></td><td>The 24 recovery words.</td><td class="num">6</td></tr>
-<tr><td><a href="multisig/"><code>multisig</code></a></td><td>k-of-n multisig wallets over the cold-transfer flow.</td><td class="num">6</td></tr>
+<tr><td><a href="multisig/"><code>multisig</code></a></td><td>k-of-n multisig wallets over the cold-transfer flow.</td><td class="num">7</td></tr>
 <tr><td><a href="node_update/"><code>node_update</code></a></td><td>Post-quantum signed multi-platform node release manifests (<code>XCR_NODE_RELEASE_V1</code>), <code>32 KiB</code> binary Merkle chunk proofs for P2P swarm distribution and deterministic canary rollout schedules.</td><td class="num">16</td></tr>
 <tr><td><a href="offline_allowance/"><code>offline_allowance</code></a></td><td>Offline allowances: a small amount set aside while online that a phone can spend in person with no internet.</td><td class="num">18</td></tr>
 <tr><td><a href="onchain_names/"><code>onchain_names</code></a></td><td>On-chain <code>@name.xcr</code> handles.</td><td class="num">13</td></tr>
@@ -178,7 +178,7 @@ fn main() {
 <tr><td><a href="text_parts/"><code>text_parts</code></a></td><td>Long codes, such as quantum-safe signed payments, in numbered parts that fit QR codes and text messages.</td><td class="num">11</td></tr>
 <tr><td><a href="tokens/"><code>tokens</code></a></td><td>Fixed-supply tokens anyone can issue.</td><td class="num">3</td></tr>
 <tr><td><a href="vault_ledger/"><code>vault_ledger</code></a></td><td>The on-device Safety Vault ledger shared by Credits Desktop and Credits Mobile.</td><td class="num">3</td></tr>
-<tr><td><a href="wallet_keys/"><code>wallet_keys</code></a></td><td>How a wallet's keys are derived from its seed.</td><td class="num">14</td></tr>
+<tr><td><a href="wallet_keys/"><code>wallet_keys</code></a></td><td>How a wallet's keys are derived from its seed.</td><td class="num">15</td></tr>
 <tr><td><a href="wallet_notebook/"><code>wallet_notebook</code></a></td><td>The wallet's private notebook on the device: contacts, paid addresses, envelopes and alert settings.</td><td class="num">13</td></tr>
 <tr><td><a href="wots_leaf_store/"><code>wots_leaf_store</code></a></td><td>Crash-safe storage for one-time signature keys, so none is ever used twice.</td><td class="num">1</td></tr>
 </tbody>
