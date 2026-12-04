@@ -91,7 +91,7 @@
 <h3><code>xcr_sdk::TokenIssue</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct TokenIssue</code></pre>
 <p>Signed genesis mint definition for a fixed-supply native bearer asset.</p>
-<details class="members"><summary>Public fields and methods (13)</summary><ul>
+<details class="members"><summary>Public fields and methods (14)</summary><ul>
 <li><code>pub asset_id: Hash32</code></li>
 <li><code>pub issuer: Address</code></li>
 <li><code>pub issuer_pubkey: PublicKey</code></li>
@@ -104,7 +104,8 @@
 <li><code>pub fn compute_asset_id(chain: &amp;ChainDomain, issuer: &amp;Address, ticker: &amp;str, total_supply: u64, decimals: u8, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
 <li><code>pub fn is_valid_ticker(ticker: &amp;str) -&gt; bool</code></li>
 <li><code>pub fn sign_new(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], ticker: &amp;str, total_supply: u64, decimals: u8, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code></li>
-<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Stateless: valid if the account has not rotated its key (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1). A node checks through the ledger with the <code>_in</code> form.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>

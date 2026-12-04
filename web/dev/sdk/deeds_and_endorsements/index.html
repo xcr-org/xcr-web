@@ -154,6 +154,12 @@
 <article class="ref-item" id="verify_deed_or_endorsement_sig">
 <h3><code>xcr_sdk::verify_deed_or_endorsement_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_deed_or_endorsement_sig(pubkey: &amp;PublicKey, actor: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks an account's own signature <code>sig65</code> over <code>digest</code>: <code>pubkey</code> may act for <code>actor</code> and signed it.</p>
+</article>
+<article class="ref-item" id="verify_deed_or_endorsement_sig_in">
+<h3><code>xcr_sdk::deeds_and_endorsements::verify_deed_or_endorsement_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_deed_or_endorsement_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, pubkey: &amp;PublicKey, actor: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_deed_or_endorsement_sig</code> as the ledger <code>keys</code> says: <code>pubkey</code> must be the key that may act for <code>actor</code> now (<code>crate::key_rotation::authorised_spend_key</code>).</p>
 </article>
 <article class="ref-item" id="deed_content_hash">
 <h3><code>xcr_sdk::deed_content_hash</code> <span class="chip">fn</span></h3>

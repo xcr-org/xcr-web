@@ -92,7 +92,7 @@
 <h3><code>xcr_sdk::DigitalCheck</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct DigitalCheck</code></pre>
 <p>Signed pre-authorized digital check (<code>xcrcheck1_&lt;hex&gt;</code>): a 161-byte body followed by the drawer's signature (65 bytes for Schnorr keys, 5,359 for hybrid keys, which embed their key bundle so the check verifies offline).</p>
-<details class="members"><summary>Public fields and methods (17)</summary><ul>
+<details class="members"><summary>Public fields and methods (19)</summary><ul>
 <li><code>pub check_id: Hash32</code></li>
 <li><code>pub drawer: Address</code></li>
 <li><code>pub drawer_pubkey: PublicKey</code></li>
@@ -106,8 +106,10 @@
 <li><code>pub fn compute_id(chain: &amp;ChainDomain, drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
 <li><code>pub fn issue(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Issues and signs an &quot;up-to-<code>max_amount</code>&quot; <code>DigitalCheck</code> without moving funds yet.</span></li>
 <li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies drawer identity and the drawer's signature over <code>check_id</code>.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Stateless: valid if the account has not rotated its key (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1). A node checks through the ledger with the <code>_in</code> form.</span></li>
+<li><code>pub fn from_bytes_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted"><code>Self::from_bytes</code>, checking the drawer's key as the ledger <code>keys</code> says.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>

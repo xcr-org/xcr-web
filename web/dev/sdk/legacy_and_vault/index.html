@@ -165,6 +165,11 @@
 <pre class="sig"><code>pub fn verify_owner_or_guardian_sig(owner: &amp;Address, actor_pubkey: &amp;PublicKey, is_guardian_wots: bool, active_guardian_root: Option&lt;Hash32&gt;, digest: &amp;Hash32, sig_bytes: &amp;[u8]) -&gt; bool</code></pre>
 <p>Verifies either an account self-contained hybrid signature OR a WOTS+ Guardian signature matching <code>active_guardian_root</code>.</p>
 </article>
+<article class="ref-item" id="verify_owner_or_guardian_sig_in">
+<h3><code>xcr_sdk::legacy_and_vault::verify_owner_or_guardian_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_owner_or_guardian_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, owner: &amp;Address, actor_pubkey: &amp;PublicKey, is_guardian_wots: bool, active_guardian_root: Option&lt;Hash32&gt;, digest: &amp;Hash32, sig_bytes: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_owner_or_guardian_sig</code> as the ledger <code>keys</code> says: the owner branch takes the key that may act for <code>owner</code> now (<code>crate::key_rotation::may_act</code>). The guardian branch is a separate key that rotation does not touch.</p>
+</article>
 <h2 id="constants">Constants</h2>
 <article class="ref-item" id="MAX_LEGACY_NOTE_TEXT_BYTES">
 <h3><code>xcr_sdk::MAX_LEGACY_NOTE_TEXT_BYTES</code> <span class="chip">const</span></h3>

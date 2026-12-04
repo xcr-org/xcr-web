@@ -175,6 +175,11 @@
 <pre class="sig"><code>pub fn verify_guardian_registration_sig(owner: &amp;Address, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
 <p>Checks a registration's signature: it must come from the account's own hybrid key. A guardian (WOTS+) key, a Schnorr-only key or a multisig policy can never register one.</p>
 </article>
+<article class="ref-item" id="verify_guardian_registration_sig_in">
+<h3><code>xcr_sdk::guardian_keys::verify_guardian_registration_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_guardian_registration_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, owner: &amp;Address, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</p>
+</article>
 <article class="ref-item" id="verify_guardian_authorization">
 <h3><code>xcr_sdk::guardian_keys::verify_guardian_authorization</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_guardian_authorization(record: &amp;GuardianRecord, now_unix: u64, message: &amp;[u8], sig: &amp;Signature) -&gt; bool</code></pre>

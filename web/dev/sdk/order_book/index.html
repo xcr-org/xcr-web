@@ -91,7 +91,7 @@
 <h3><code>xcr_sdk::LimitOrder</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct LimitOrder</code></pre>
 <p>Signed Layer-1 limit order on the <code>(asset_id / XCR)</code> native orderbook.</p>
-<details class="members"><summary>Public fields and methods (15)</summary><ul>
+<details class="members"><summary>Public fields and methods (16)</summary><ul>
 <li><code>pub order_id: Hash32</code></li>
 <li><code>pub maker: Address</code></li>
 <li><code>pub maker_pubkey: PublicKey</code></li>
@@ -106,7 +106,8 @@
 <li><code>pub fn compute_id(chain: &amp;ChainDomain, maker: &amp;Address, asset_id: &amp;Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
 <li><code>pub fn checked_quote_bits(units: u64, price_bits_per_unit: u64) -&gt; Option&lt;u64&gt;</code><br><span class="muted">Computes exact total <code>XCR</code> bits required for <code>units * price_bits_per_unit</code> using <code>u128</code> overflow checks.</span></li>
 <li><code>pub fn sign_new(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code></li>
-<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Stateless: valid if the account has not rotated its key (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1). A node checks through the ledger with the <code>_in</code> form.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>

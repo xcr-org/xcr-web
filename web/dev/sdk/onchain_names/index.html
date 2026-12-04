@@ -132,6 +132,12 @@
 <article class="ref-item" id="verify_handle_sig">
 <h3><code>xcr_sdk::verify_handle_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_handle_sig(pubkey: &amp;PublicKey, owner: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks an account's own signature <code>sig65</code> over <code>digest</code>: <code>pubkey</code> may act for <code>owner</code> and signed it.</p>
+</article>
+<article class="ref-item" id="verify_handle_sig_in">
+<h3><code>xcr_sdk::onchain_names::verify_handle_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_handle_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, pubkey: &amp;PublicKey, owner: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_handle_sig</code> as the ledger <code>keys</code> says: <code>pubkey</code> must be the key that may act for <code>owner</code> now (<code>crate::key_rotation::authorised_spend_key</code>).</p>
 </article>
 <article class="ref-item" id="handle_release_digest">
 <h3><code>xcr_sdk::handle_release_digest</code> <span class="chip">fn</span></h3>

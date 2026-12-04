@@ -114,7 +114,7 @@
 <h3><code>xcr_sdk::MeteredCheck</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct MeteredCheck</code></pre>
 <p>A signed metered cheque (<code>xcrmeter1_&lt;hex&gt;</code>): a 194-byte body followed by the drawer's signature, which carries its own key bundle so the cheque verifies with no chain state.</p>
-<details class="members"><summary>Public fields and methods (19)</summary><ul>
+<details class="members"><summary>Public fields and methods (21)</summary><ul>
 <li><code>pub check_id: Hash32</code></li>
 <li><code>pub drawer: Address</code></li>
 <li><code>pub drawer_pubkey: PublicKey</code></li>
@@ -129,9 +129,11 @@
 <li><code>pub fn compute_id(chain: &amp;ChainDomain, drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: &amp;PublicKey, salt: &amp;[u8; 16]) -&gt; Hash32</code><br><span class="muted">The cheque's id: a hash of every field under the metered cheque's own domain.</span></li>
 <li><code>pub fn issue(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: PublicKey, salt: [u8; 16]) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Writes and signs a metered cheque. No money moves and none is locked.</span></li>
 <li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Checks the cheque by itself: a ceiling above zero, the drawer's key, the id and the drawer's signature over the id.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn decode_unverified(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads the layout of <code>Self::to_bytes</code> without checking anything it says. A caller that uses this must run <code>Self::verify</code> (or <code>check_metered_cash</code>, which does) before it trusts the result.</span></li>
 <li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads and verifies a cheque.</span></li>
+<li><code>pub fn from_bytes_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted"><code>Self::from_bytes</code>, checking the drawer's key as the ledger <code>keys</code> says.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
@@ -193,10 +195,20 @@
 <pre class="sig"><code>pub fn check_metered_cash(chain: &amp;ChainDomain, cash: &amp;MeteredCash&lt;'_&gt;, seal_time_unix: u64) -&gt; Result&lt;Amount, MeteredCheckError&gt;</code></pre>
 <p>Decides a cash at <code>seal_time_unix</code>, the time of the seal that runs it, and returns the amount the payee may be paid.</p>
 </article>
+<article class="ref-item" id="check_metered_cash_in">
+<h3><code>xcr_sdk::metered_checks::check_metered_cash_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_metered_cash_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, cash: &amp;MeteredCash&lt;'_&gt;, seal_time_unix: u64) -&gt; Result&lt;Amount, MeteredCheckError&gt;</code></pre>
+<p>The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</p>
+</article>
 <article class="ref-item" id="check_metered_cancel">
 <h3><code>xcr_sdk::check_metered_cancel</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn check_metered_cancel(chain: &amp;ChainDomain, check: &amp;MeteredCheck, drawer_pubkey: &amp;PublicKey, drawer_sig: &amp;[u8]) -&gt; Result&lt;(), MeteredCheckError&gt;</code></pre>
 <p>Decides a cancel: the cheque is genuine and the cancel is signed by its drawer. A cancel is allowed at any time, including after expiry.</p>
+</article>
+<article class="ref-item" id="check_metered_cancel_in">
+<h3><code>xcr_sdk::metered_checks::check_metered_cancel_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn check_metered_cancel_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, check: &amp;MeteredCheck, drawer_pubkey: &amp;PublicKey, drawer_sig: &amp;[u8]) -&gt; Result&lt;(), MeteredCheckError&gt;</code></pre>
+<p>The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</p>
 </article>
 <article class="ref-item" id="sign_metered_cash">
 <h3><code>xcr_sdk::sign_metered_cash</code> <span class="chip">fn</span></h3>

@@ -114,7 +114,7 @@
 <h3><code>xcr_sdk::cancel_copilot::SignedCopilotRegistration</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct SignedCopilotRegistration</code></pre>
 <p>A registration, signed by the owner and ready to send.</p>
-<details class="members"><summary>Public fields and methods (9)</summary><ul>
+<details class="members"><summary>Public fields and methods (10)</summary><ul>
 <li><code>pub tx_id: Hash32</code></li>
 <li><code>pub owner: Address</code></li>
 <li><code>pub owner_pubkey: PublicKey</code></li>
@@ -124,6 +124,7 @@
 <li><code>pub salt: [u8; 16]</code></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code></li>
 <li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Whether the id is the digest of these fields and the signature is the owner's over it.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="CopilotRegisterError">

@@ -91,7 +91,7 @@
 <h3><code>xcr_sdk::LimitedKeyGrant</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct LimitedKeyGrant</code></pre>
 <p>Owner-signed delegation grant bundled with the ephemeral <code>session_secret</code> (<code>xcrlimitkey1_&lt;hex&gt;</code>).</p>
-<details class="members"><summary>Public fields and methods (20)</summary><ul>
+<details class="members"><summary>Public fields and methods (22)</summary><ul>
 <li><code>pub session_id: Hash32</code></li>
 <li><code>pub owner: Address</code></li>
 <li><code>pub owner_pubkey: PublicKey</code></li>
@@ -107,8 +107,10 @@
 <li><code>pub fn issue(chain: &amp;ChainDomain, owner_master_seed: &amp;[u8; 32], max_spend: Amount, allowed_recipient: Option&lt;Address&gt;, expiry_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Mints and owner-signs a fresh <code>LimitedKeyGrant</code> bounded by <code>max_spend</code> and <code>expiry_unix</code>.</span></li>
 <li><code>pub fn public_grant(&amp;self) -&gt; Self</code><br><span class="muted">Public-only certificate stripped of <code>session_secret</code> for network transmission.</span></li>
 <li><code>pub fn verify_grant(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies owner authorization over <code>session_id</code>.</span></li>
+<li><code>pub fn verify_grant_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Stateless: valid if the account has not rotated its key (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1). A node checks through the ledger with the <code>_in</code> form.</span></li>
+<li><code>pub fn from_bytes_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted"><code>Self::from_bytes</code>, checking the owner's key as the ledger <code>keys</code> says.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn sign_session_spend(&amp;self, chain: &amp;ChainDomain, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs a spend order using ONLY the delegated <code>session_secret</code> (master seed not required!).</span></li>
@@ -160,6 +162,11 @@
 <h3><code>xcr_sdk::limited_keys::verify_limited_key_adjust_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_limited_key_adjust_sig(grant: &amp;LimitedKeyGrant, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
 <p>Checks a change's signature: it must come from the key's owner.</p>
+</article>
+<article class="ref-item" id="verify_limited_key_adjust_sig_in">
+<h3><code>xcr_sdk::limited_keys::verify_limited_key_adjust_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_limited_key_adjust_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, grant: &amp;LimitedKeyGrant, owner_pubkey: &amp;PublicKey, tx_id: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</p>
 </article>
 </div>
 </main>

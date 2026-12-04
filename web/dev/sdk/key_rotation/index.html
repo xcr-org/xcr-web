@@ -92,27 +92,39 @@
 <h3><code>xcr_sdk::key_rotation::KeyRecord</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct KeyRecord</code></pre>
 <p>What the ledger keeps for an account whose key is no longer simply &quot;the key that hashes to the address&quot;: one that has rotated, or has registered an escape root.</p>
-<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
 <li><code>pub generation: u32</code><br><span class="muted">How many rotations the account has made. 0 for an account that has only registered an escape root.</span></li>
 <li><code>pub active_pubkey: PublicKey</code><br><span class="muted">The one key that may act for the account. 33 bytes on disk: scheme and root.</span></li>
 <li><code>pub escape_root: Option&lt;Hash32&gt;</code><br><span class="muted">The root of the account's hash-only escape key, if it registered one.</span></li>
+<li><code>pub escape_signed_only: bool</code><br><span class="muted">The owner chose, when registering the escape key, to accept only key changes signed by it: a change signed by the outgoing key is refused for this account (<code>KeyRotationError::OutgoingKeyNotAccepted</code>).</span></li>
 </ul></details>
+</article>
+<article class="ref-item" id="AccountKeys">
+<h3><code>xcr_sdk::key_rotation::AccountKeys</code> <span class="chip">trait</span></h3>
+<pre class="sig"><code>pub trait AccountKeys</code></pre>
+<p>Where a check learns an account's key record. A node passes its ledger; a wallet or merchant without one passes <code>NotRotated</code>.</p>
+</article>
+<article class="ref-item" id="NotRotated">
+<h3><code>xcr_sdk::key_rotation::NotRotated</code> <span class="chip">struct</span></h3>
+<pre class="sig"><code>pub struct NotRotated</code></pre>
+<p>No ledger at hand: every account is taken never to have rotated. A check made through it means &quot;valid if the account has not rotated its key&quot; (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1): after a rotation it refuses what the new key signs and accepts what the old key signs, which the chain refuses.</p>
 </article>
 <article class="ref-item" id="RotationLimits">
 <h3><code>xcr_sdk::key_rotation::RotationLimits</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct RotationLimits&lt;'a&gt;</code></pre>
 <p>The limits a network puts on rotations. The handler takes them from its rule table.</p>
-<details class="members"><summary>Public fields and methods (3)</summary><ul>
+<details class="members"><summary>Public fields and methods (4)</summary><ul>
 <li><code>pub max_future_epochs: u64</code><br><span class="muted">How many epochs before the epoch a certificate names it may already run. 0 means a certificate never runs before its own epoch.</span></li>
 <li><code>pub max_age_epochs: u64</code><br><span class="muted">How many epochs after the epoch a certificate names it may still run. A certificate signed and not sent within this time can never be used.</span></li>
 <li><code>pub allowed_new_schemes: &amp;'a [SignatureScheme]</code><br><span class="muted">The signature schemes an incoming key may have.</span></li>
+<li><code>pub escape_signed_only: bool</code><br><span class="muted">The network accepts only key changes signed by an escape key (<code>xcr_consensus::KeyRotationRules::escape_signed_only</code>).</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="KeyRotationError">
 <h3><code>xcr_sdk::key_rotation::KeyRotationError</code> <span class="chip">enum</span></h3>
 <pre class="sig"><code>pub enum KeyRotationError</code></pre>
 <p>Why a rotation is refused.</p>
-<details class="members"><summary>Variants and methods (13)</summary><ul>
+<details class="members"><summary>Variants and methods (14)</summary><ul>
 <li><code>WrongAccount</code><br><span class="muted">The certificate is for another account.</span></li>
 <li><code>GenerationExhausted</code><br><span class="muted">The account has made 2^32 - 1 rotations.</span></li>
 <li><code>WrongGeneration</code><br><span class="muted">The certificate's generation is not the one after the stored generation. A certificate already used, or one skipping ahead, lands here.</span></li>
@@ -126,6 +138,7 @@
 <li><code>NoEscapeRoot</code><br><span class="muted">The certificate is signed under an escape key but the account registered no escape root.</span></li>
 <li><code>WrongEscapeKey</code><br><span class="muted">The escape key is not the one whose root the account registered.</span></li>
 <li><code>BadEscapeSignature</code><br><span class="muted">The escape key did not sign the certificate.</span></li>
+<li><code>OutgoingKeyNotAccepted</code><br><span class="muted">The certificate is signed by the outgoing key, and the network or the account accepts only key changes signed by the escape key.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="EscapeRootError">
@@ -139,6 +152,21 @@
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
+<article class="ref-item" id="key_record_commitment">
+<h3><code>xcr_sdk::key_rotation::key_record_commitment</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn key_record_commitment(account: &amp;Address, record: Option&lt;&amp;KeyRecord&gt;) -&gt; Hash32</code></pre>
+<p>What an account's Pocket commits to in its reserved slot (<code>PocketState::aux_commitment</code>): the hash of its key record, so the state root commits to who may act for the account. An account with no record keeps the slot at zero, as every Pocket had before rotation existed.</p>
+</article>
+<article class="ref-item" id="may_act">
+<h3><code>xcr_sdk::key_rotation::may_act</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn may_act(keys: &amp;dyn AccountKeys, account: &amp;Address, presented_pubkey: &amp;PublicKey) -&gt; bool</code></pre>
+<p><code>authorised_spend_key</code> with the record <code>keys</code> holds for <code>account</code>.</p>
+</article>
+<article class="ref-item" id="verify_account_sig_in">
+<h3><code>xcr_sdk::key_rotation::verify_account_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_account_sig_in(keys: &amp;dyn AccountKeys, account: &amp;Address, pubkey: &amp;PublicKey, digest: &amp;Hash32, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_account_sig</code> with the record <code>keys</code> holds for <code>account</code>. Every node-side check of an account's own signature goes through this or <code>may_act</code>.</p>
+</article>
 <article class="ref-item" id="authorised_spend_key">
 <h3><code>xcr_sdk::key_rotation::authorised_spend_key</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn authorised_spend_key(account: &amp;Address, key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey) -&gt; bool</code></pre>
@@ -174,17 +202,27 @@
 <pre class="sig"><code>pub fn escape_root_register_digest(chain: &amp;ChainDomain, account: &amp;Address, active_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
 <p>What the account's active key signs to register its escape root. Also the operation's id.</p>
 </article>
+<article class="ref-item" id="escape_root_register_digest_for">
+<h3><code>xcr_sdk::key_rotation::escape_root_register_digest_for</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn escape_root_register_digest_for(chain: &amp;ChainDomain, account: &amp;Address, active_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, escape_signed_only: bool) -&gt; Hash32</code></pre>
+<p><code>escape_root_register_digest</code>, or with <code>escape_signed_only</code> the digest of a registration that also opts the account into accepting only key changes signed by the escape key. The two use different domains, so neither signature can be read as the other.</p>
+</article>
 <article class="ref-item" id="sign_escape_root_register">
 <h3><code>xcr_sdk::key_rotation::sign_escape_root_register</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_escape_root_register(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], escape: &amp;ForsStatelessPublicKey, fee: Amount) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
-<p>Signs registering <code>escape</code> as the escape key of the wallet's own account, which must not have rotated yet: <code>(account, pubkey, tx_id, signature)</code>.</p>
+<pre class="sig"><code>pub fn sign_escape_root_register(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], escape: &amp;ForsStatelessPublicKey, fee: Amount, escape_signed_only: bool) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<p>Signs registering <code>escape</code> as the escape key of the wallet's own account, which must not have rotated yet: <code>(account, pubkey, tx_id, signature)</code>. With <code>escape_signed_only</code> the account accepts only key changes signed by the escape key from then on.</p>
 </article>
 <article class="ref-item" id="check_escape_root_registration">
 <h3><code>xcr_sdk::key_rotation::check_escape_root_registration</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_escape_root_registration(chain: &amp;ChainDomain, account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_escape_root_registration(chain: &amp;ChainDomain, account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, escape_signed_only: bool, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
 <p>The key record to store when <code>account</code> registers <code>escape_root</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>
+<article class="ref-item" id="KEY_RECORD_COMMITMENT_TAG">
+<h3><code>xcr_sdk::key_rotation::KEY_RECORD_COMMITMENT_TAG</code> <span class="chip">const</span></h3>
+<pre class="sig"><code>pub const KEY_RECORD_COMMITMENT_TAG: &amp;str</code></pre>
+<p>Domain tag of <code>key_record_commitment</code>.</p>
+</article>
 <article class="ref-item" id="ESCAPE_KEY_TAG">
 <h3><code>xcr_sdk::key_rotation::ESCAPE_KEY_TAG</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const ESCAPE_KEY_TAG: &amp;str</code></pre>

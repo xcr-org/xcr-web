@@ -111,7 +111,7 @@
 <h3><code>xcr_sdk::offline_allowance::OfflinePayment</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct OfflinePayment</code></pre>
 <p>One payment signed offline against an allowance.</p>
-<details class="members"><summary>Public fields and methods (17)</summary><ul>
+<details class="members"><summary>Public fields and methods (18)</summary><ul>
 <li><code>pub terms: OfflineAllowanceTerms</code></li>
 <li><code>pub counter: u32</code><br><span class="muted">1, 2, 3… in the order the payer's wallet made them.</span></li>
 <li><code>pub slice_start: Amount</code><br><span class="muted">Where this payment's slice of the allowance starts: everything the wallet paid from the allowance before it.</span></li>
@@ -124,6 +124,7 @@
 <li><code>pub fn slice_end(&amp;self) -&gt; Option&lt;Amount&gt;</code><br><span class="muted">End of the slice, <code>None</code> on overflow.</span></li>
 <li><code>pub fn is_within_allowance(&amp;self) -&gt; bool</code><br><span class="muted">The slice fits inside the allowance and the counter is in range.</span></li>
 <li><code>pub fn verify_signature(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Whether the owner signed this payment.</span></li>
+<li><code>pub fn verify_signature_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 <li><code>pub fn conflicts_with(&amp;self, chain: &amp;ChainDomain, other: &amp;Self) -&gt; bool</code><br><span class="muted">Two different payments from one allowance conflict when they share a counter or their slices overlap: the payer signed the same money twice.</span></li>
 <li><code>pub fn encode(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn decode(bytes: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
@@ -157,6 +158,11 @@
 <h3><code>xcr_sdk::offline_allowance::verify_allowance_open</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_allowance_open(chain: &amp;ChainDomain, terms: &amp;OfflineAllowanceTerms, sig: &amp;[u8]) -&gt; bool</code></pre>
 <p>Whether <code>sig</code> is the owner's signature on these terms.</p>
+</article>
+<article class="ref-item" id="verify_allowance_open_in">
+<h3><code>xcr_sdk::offline_allowance::verify_allowance_open_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_allowance_open_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, terms: &amp;OfflineAllowanceTerms, sig: &amp;[u8]) -&gt; bool</code></pre>
+<p>The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</p>
 </article>
 <article class="ref-item" id="offline_payment_digest">
 <h3><code>xcr_sdk::offline_allowance::offline_payment_digest</code> <span class="chip">fn</span></h3>

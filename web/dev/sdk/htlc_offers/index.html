@@ -92,7 +92,7 @@
 <h3><code>xcr_sdk::AtomicSwapOffer</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct AtomicSwapOffer</code></pre>
 <p>Cryptographically signed, non-custodial P2P Atomic Swap Order Intent (<code>xcroffer1_</code>).</p>
-<details class="members"><summary>Public fields and methods (18)</summary><ul>
+<details class="members"><summary>Public fields and methods (20)</summary><ul>
 <li><code>pub offer_id: Hash32</code></li>
 <li><code>pub maker_address: Address</code></li>
 <li><code>pub maker_pubkey: PublicKey</code></li>
@@ -107,8 +107,10 @@
 <li><code>pub fn sign_new(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Creates and signs a new P2P Atomic Swap intent using <code>master_seed</code>.</span></li>
 <li><code>pub fn compute_id(chain: &amp;ChainDomain, maker_address: &amp;Address, maker_pubkey: &amp;PublicKey, xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: &amp;Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Hash32</code></li>
 <li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies maker key ownership, canonical <code>offer_id</code>, and the maker's signature.</span></li>
+<li><code>pub fn verify_in(&amp;self, keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">The same check as the ledger <code>keys</code> says: the key must be the one that may act for the account now.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Stateless: valid if the account has not rotated its key (<code>docs/KEY_ROTATION_PLAN.md</code> §4, problem 1). A node checks through the ledger with the <code>_in</code> form.</span></li>
+<li><code>pub fn from_bytes_in(keys: &amp;dyn crate::key_rotation::AccountKeys, chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted"><code>Self::from_bytes</code>, checking the maker's key as the ledger <code>keys</code> says.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>

@@ -91,7 +91,7 @@
 <article class="ref-item" id="ZeroizingSeed">
 <h3><code>xcr_sdk::ZeroizingSeed</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct ZeroizingSeed([u8; 32])</code></pre>
-<p>Wrapper around a 32-byte master seed that scrubs its bytes from RAM on <code>Drop</code>.</p>
+<p>Wrapper around a 32-byte master seed that scrubs its bytes from RAM on <code>Drop</code>, with volatile writes and a compiler fence (<code>crate::wipe</code>). It has no <code>Debug</code>, so it cannot be printed.</p>
 <details class="members"><summary>Public fields and methods (2)</summary><ul>
 <li><code>pub const fn new(seed: [u8; 32]) -&gt; Self</code></li>
 <li><code>pub const fn as_bytes(&amp;self) -&gt; &amp;[u8; 32]</code></li>

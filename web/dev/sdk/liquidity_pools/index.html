@@ -149,6 +149,12 @@
 <article class="ref-item" id="verify_pool_sig">
 <h3><code>xcr_sdk::verify_pool_sig</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn verify_pool_sig(pubkey: &amp;PublicKey, actor: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p>Checks an account's own signature <code>sig65</code> over <code>digest</code>: <code>pubkey</code> may act for <code>actor</code> and signed it.</p>
+</article>
+<article class="ref-item" id="verify_pool_sig_in">
+<h3><code>xcr_sdk::liquidity_pools::verify_pool_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_pool_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, pubkey: &amp;PublicKey, actor: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_pool_sig</code> as the ledger <code>keys</code> says: <code>pubkey</code> must be the key that may act for <code>actor</code> now (<code>crate::key_rotation::authorised_spend_key</code>).</p>
 </article>
 <article class="ref-item" id="quote_best_price_swap">
 <h3><code>xcr_sdk::quote_best_price_swap</code> <span class="chip">fn</span></h3>

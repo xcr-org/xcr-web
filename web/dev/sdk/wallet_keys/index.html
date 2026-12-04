@@ -127,6 +127,11 @@
 <pre class="sig"><code>pub fn verify_pocket_sig(pubkey: &amp;PublicKey, owner: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
 <p>Checks a <code>sign_self_contained</code> signature <code>sig65</code> over <code>digest</code>: <code>pubkey</code> must hash to <code>owner</code> and verify the signature.</p>
 </article>
+<article class="ref-item" id="verify_pocket_sig_in">
+<h3><code>xcr_sdk::wallet_keys::verify_pocket_sig_in</code> <span class="chip">fn</span></h3>
+<pre class="sig"><code>pub fn verify_pocket_sig_in(keys: &amp;dyn crate::key_rotation::AccountKeys, pubkey: &amp;PublicKey, owner: &amp;Address, digest: &amp;Hash32, sig65: &amp;[u8]) -&gt; bool</code></pre>
+<p><code>verify_pocket_sig</code> as the ledger <code>keys</code> says: <code>pubkey</code> must be the key that may act for <code>owner</code> now (<code>crate::key_rotation::authorised_spend_key</code>).</p>
+</article>
 <article class="ref-item" id="network_seed">
 <h3><code>xcr_sdk::network_seed</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn network_seed(master_seed: &amp;[u8; 32], network: NetworkProfile) -&gt; [u8; 32]</code></pre>
