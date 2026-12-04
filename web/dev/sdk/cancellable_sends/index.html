@@ -121,12 +121,12 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="cancellable_send_id">
 <h3><code>xcr_sdk::cancellable_sends::cancellable_send_id</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn cancellable_send_id(sender: &amp;Address, recipient: &amp;Address, amount: Amount, cancel_until_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn cancellable_send_id(chain: &amp;ChainDomain, sender: &amp;Address, recipient: &amp;Address, amount: Amount, cancel_until_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>The id of a cancellable send: what the sender signs, and the key it's stored under.</p>
 </article>
 <article class="ref-item" id="cancellable_send_cancel_id">
 <h3><code>xcr_sdk::cancellable_sends::cancellable_send_cancel_id</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn cancellable_send_cancel_id(send_id: &amp;Hash32, sender: &amp;Address) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn cancellable_send_cancel_id(chain: &amp;ChainDomain, send_id: &amp;Hash32, sender: &amp;Address) -&gt; Hash32</code></pre>
 <p>What the sender signs to cancel <code>send_id</code>. It is also the id the cancel is recorded under, so any wallet can ask a node whether a send was cancelled.</p>
 </article>
 <article class="ref-item" id="cancellable_send_settle_id">
@@ -136,12 +136,12 @@
 </article>
 <article class="ref-item" id="sign_cancellable_send">
 <h3><code>xcr_sdk::cancellable_sends::sign_cancellable_send</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_cancellable_send(master_seed: &amp;[u8; 32], recipient: &amp;Address, amount: Amount, cancel_until_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedCancellableSend, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_cancellable_send(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, amount: Amount, cancel_until_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedCancellableSend, &amp;'static str&gt;</code></pre>
 <p>Signs a send of <code>amount</code> to <code>recipient</code> that the sender may cancel until <code>cancel_until_unix</code>.</p>
 </article>
 <article class="ref-item" id="sign_cancellable_send_cancel">
 <h3><code>xcr_sdk::cancellable_sends::sign_cancellable_send_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_cancellable_send_cancel(master_seed: &amp;[u8; 32], send_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_cancellable_send_cancel(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], send_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs the cancel of <code>send_id</code> with the wallet's own key: <code>(sender, pubkey, cancel_id, sig)</code>. Only the sender's signature is accepted.</p>
 </article>
 <article class="ref-item" id="offer_window_by_default">

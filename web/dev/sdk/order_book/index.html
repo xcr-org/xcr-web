@@ -103,37 +103,37 @@
 <li><code>pub fee: Amount</code></li>
 <li><code>pub salt: [u8; 16]</code></li>
 <li><code>pub sig65: Vec&lt;u8&gt;</code></li>
-<li><code>pub fn compute_id(maker: &amp;Address, asset_id: &amp;Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
+<li><code>pub fn compute_id(chain: &amp;ChainDomain, maker: &amp;Address, asset_id: &amp;Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
 <li><code>pub fn checked_quote_bits(units: u64, price_bits_per_unit: u64) -&gt; Option&lt;u64&gt;</code><br><span class="muted">Computes exact total <code>XCR</code> bits required for <code>units * price_bits_per_unit</code> using <code>u128</code> overflow checks.</span></li>
-<li><code>pub fn sign_new(master_seed: &amp;[u8; 32], asset_id: Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code></li>
-<li><code>pub fn verify(&amp;self) -&gt; bool</code></li>
+<li><code>pub fn sign_new(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: Hash32, is_sell_asset: bool, asset_units: u64, price_bits_per_unit: u64, immediate_or_cancel: bool, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="order_cancel_digest">
 <h3><code>xcr_sdk::order_cancel_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn order_cancel_digest(maker: &amp;Address, order_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn order_cancel_digest(chain: &amp;ChainDomain, maker: &amp;Address, order_id: &amp;Hash32) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_order_cancel">
 <h3><code>xcr_sdk::sign_order_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_order_cancel(master_seed: &amp;[u8; 32], order_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_order_cancel(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], order_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="converting_payment_digest">
 <h3><code>xcr_sdk::converting_payment_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn converting_payment_digest(payer: &amp;Address, recipient: &amp;Address, in_asset_id: &amp;Hash32, max_in_units: u64, out_asset_id: Option&lt;&amp;Hash32&gt;, min_out_amount_or_units: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn converting_payment_digest(chain: &amp;ChainDomain, payer: &amp;Address, recipient: &amp;Address, in_asset_id: &amp;Hash32, max_in_units: u64, out_asset_id: Option&lt;&amp;Hash32&gt;, min_out_amount_or_units: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_converting_payment">
 <h3><code>xcr_sdk::sign_converting_payment</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_converting_payment(master_seed: &amp;[u8; 32], recipient: &amp;Address, in_asset_id: &amp;Hash32, max_in_units: u64, out_asset_id: Option&lt;&amp;Hash32&gt;, min_out_amount_or_units: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_converting_payment(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, in_asset_id: &amp;Hash32, max_in_units: u64, out_asset_id: Option&lt;&amp;Hash32&gt;, min_out_amount_or_units: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="token_fee_transfer_digest">
 <h3><code>xcr_sdk::token_fee_transfer_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn token_fee_transfer_digest(asset_id: &amp;Hash32, sender: &amp;Address, recipient: &amp;Address, units: u64, fee_token_units: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn token_fee_transfer_digest(chain: &amp;ChainDomain, asset_id: &amp;Hash32, sender: &amp;Address, recipient: &amp;Address, units: u64, fee_token_units: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>Digest for a token transfer whose network fee is paid in the token (no XCR needed).</p>
 </article>
 <article class="ref-item" id="sign_token_fee_transfer">
 <h3><code>xcr_sdk::sign_token_fee_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_token_fee_transfer(master_seed: &amp;[u8; 32], asset_id: &amp;Hash32, recipient: &amp;Address, units: u64, fee_token_units: u64, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_token_fee_transfer(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: &amp;Hash32, recipient: &amp;Address, units: u64, fee_token_units: u64, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs a token transfer that pays the network fee in <code>asset_id</code> units.</p>
 </article>
 </div>

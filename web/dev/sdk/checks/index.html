@@ -102,34 +102,34 @@
 <li><code>pub drawer_sig65: Vec&lt;u8&gt;</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the fixed body before the drawer signature.</span></li>
-<li><code>pub fn compute_id(drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
-<li><code>pub fn issue(drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Issues and signs an &quot;up-to-<code>max_amount</code>&quot; <code>DigitalCheck</code> without moving funds yet.</span></li>
-<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted">Verifies drawer identity and the drawer's signature over <code>check_id</code>.</span></li>
+<li><code>pub fn compute_id(chain: &amp;ChainDomain, drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
+<li><code>pub fn issue(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, salt: [u8; 16]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Issues and signs an &quot;up-to-<code>max_amount</code>&quot; <code>DigitalCheck</code> without moving funds yet.</span></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies drawer identity and the drawer's signature over <code>check_id</code>.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="check_cash_digest">
 <h3><code>xcr_sdk::check_cash_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_cash_digest(check_id: &amp;Hash32, actual_amount: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn check_cash_digest(chain: &amp;ChainDomain, check_id: &amp;Hash32, actual_amount: Amount) -&gt; Hash32</code></pre>
 <p>Digest signed by <code>payee</code> when cashing <code>actual_amount &lt;= check.max_amount</code>.</p>
 </article>
 <article class="ref-item" id="check_cancel_digest">
 <h3><code>xcr_sdk::check_cancel_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_cancel_digest(check_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn check_cancel_digest(chain: &amp;ChainDomain, check_id: &amp;Hash32) -&gt; Hash32</code></pre>
 <p>Digest signed by <code>drawer</code> to cancel an uncashed <code>check_id</code> on-chain in 1-RTT.</p>
 </article>
 <article class="ref-item" id="sign_check_cash">
 <h3><code>xcr_sdk::sign_check_cash</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_check_cash(payee_master_seed: &amp;[u8; 32], check: &amp;DigitalCheck, actual_amount: Amount) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_check_cash(chain: &amp;ChainDomain, payee_master_seed: &amp;[u8; 32], check: &amp;DigitalCheck, actual_amount: Amount) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs a <code>CashCheck</code> claim as <code>payee</code> for <code>actual_amount &lt;= check.max_amount</code>.</p>
 </article>
 <article class="ref-item" id="sign_check_cancel">
 <h3><code>xcr_sdk::sign_check_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_check_cancel(drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_check_cancel(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
 <p>Signs a 1-RTT <code>CancelCheck</code> revocation as <code>drawer</code>.</p>
 </article>
 </div>

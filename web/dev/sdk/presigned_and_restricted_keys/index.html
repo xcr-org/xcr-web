@@ -100,10 +100,10 @@
 <li><code>pub amount: Amount</code></li>
 <li><code>pub fee: Amount</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub fn signing_digest(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn signing_digest(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs offline on an air-gapped device with zero network access, returning <code>(pubkey_hex66, sig_hex130)</code>.</span></li>
+<li><code>pub fn sign_offline(&amp;self, chain: &amp;ChainDomain, master_seed: &amp;[u8; 32]) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs offline on an air-gapped device with zero network access, returning <code>(pubkey_hex66, sig_hex130)</code>.</span></li>
 <li><code>pub fn signed_code(&amp;self, pubkey: &amp;PublicKey, sig: &amp;[u8]) -&gt; String</code><br><span class="muted">The signed transfer as one piece of text to carry back to an online device: <code>xcrpresigned1_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>. The CLI's <code>presigned-sign</code> prints the last two parts; <code>SignedPresignedTransfer::parse</code> accepts either form.</span></li>
 </ul></details>
 </article>
@@ -115,7 +115,7 @@
 <li><code>pub transfer: PresignedTransfer</code></li>
 <li><code>pub pubkey: PublicKey</code></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code></li>
-<li><code>pub fn parse(code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned1_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code> (whitespace instead of the first colon is accepted too, for a transfer and the CLI's <code>&lt;pubkey66&gt;:&lt;signature&gt;</code> pasted together). <code>None</code> if it's malformed or the signature doesn't match the sender.</span></li>
+<li><code>pub fn parse(chain: &amp;ChainDomain, code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned1_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code> (whitespace instead of the first colon is accepted too, for a transfer and the CLI's <code>&lt;pubkey66&gt;:&lt;signature&gt;</code> pasted together). <code>None</code> if it's malformed or the signature doesn't match the sender.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="PresignedTransferV2">
@@ -132,11 +132,11 @@
 <li><code>pub not_before_unix: u64</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const RAW_LEN: usize</code><br><span class="muted">Bytes of the encoded transfer.</span></li>
-<li><code>pub fn signing_digest(&amp;self) -&gt; Hash32</code></li>
+<li><code>pub fn signing_digest(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code></li>
 <li><code>pub fn check_not_before(&amp;self, seal_time_unix: u64) -&gt; Result&lt;(), LanePayTimeError&gt;</code><br><span class="muted">Whether the payment may run in a seal dated <code>seal_time_unix</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn sign_offline(&amp;self, master_seed: &amp;[u8; 32]) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs offline: <code>(pubkey, signature)</code>. Refuses a seed that is not the sender's, a lane outside <code>1..=10000</code>, a zero amount and the last sequence number.</span></li>
+<li><code>pub fn sign_offline(&amp;self, chain: &amp;ChainDomain, master_seed: &amp;[u8; 32]) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs offline: <code>(pubkey, signature)</code>. Refuses a seed that is not the sender's, a lane outside <code>1..=10000</code>, a zero amount and the last sequence number.</span></li>
 <li><code>pub fn signed_code(&amp;self, pubkey: &amp;PublicKey, sig: &amp;[u8]) -&gt; String</code><br><span class="muted">The signed transfer as one piece of text: <code>xcrpresigned2_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>.</span></li>
 </ul></details>
 </article>
@@ -148,7 +148,7 @@
 <li><code>pub transfer: PresignedTransferV2</code></li>
 <li><code>pub pubkey: PublicKey</code></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code></li>
-<li><code>pub fn parse(code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned2_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>. <code>None</code> if it's malformed, is a <code>xcrpresigned1_</code> code, or the signature doesn't match the sender and every field.</span></li>
+<li><code>pub fn parse(chain: &amp;ChainDomain, code: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads <code>xcrpresigned2_&lt;transfer&gt;:&lt;pubkey66&gt;:&lt;signature&gt;</code>. <code>None</code> if it's malformed, is a <code>xcrpresigned1_</code> code, or the signature doesn't match the sender and every field.</span></li>
 <li><code>pub fn code(&amp;self) -&gt; String</code><br><span class="muted">The text <code>Self::parse</code> reads.</span></li>
 </ul></details>
 </article>
@@ -181,29 +181,29 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="presign_subscription_schedule">
 <h3><code>xcr_sdk::presign_subscription_schedule</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn presign_subscription_schedule(master_seed: &amp;[u8; 32], terms: &amp;SubscriptionTerms) -&gt; Result&lt;SubscriptionSchedule, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn presign_subscription_schedule(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], terms: &amp;SubscriptionTerms) -&gt; Result&lt;SubscriptionSchedule, &amp;'static str&gt;</code></pre>
 <p>Signs a subscription: <code>terms.count</code> payments of <code>terms.amount</code> to <code>terms.recipient</code> on lane <code>terms.lane_id</code>, numbered <code>first_lane_seq, first_lane_seq + 1, ...</code> and valid from <code>first_not_before_unix, first_not_before_unix + interval_secs, ...</code>.</p>
 </article>
 <article class="ref-item" id="verify_subscription_schedule">
 <h3><code>xcr_sdk::verify_subscription_schedule</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn verify_subscription_schedule(codes: &amp;[&amp;str], recipient: &amp;Address) -&gt; Result&lt;Address, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn verify_subscription_schedule(chain: &amp;ChainDomain, codes: &amp;[&amp;str], recipient: &amp;Address) -&gt; Result&lt;Address, &amp;'static str&gt;</code></pre>
 <p>Checks a schedule someone handed over, as the recipient should before relying on it: every payment is signed by one sender, pays <code>recipient</code> the same amount on one lane, the sequence numbers are consecutive and no payment is valid earlier than the one before it. Returns the sender.</p>
 </article>
 <article class="ref-item" id="sign_restricted_key_bind_with_fee">
 <h3><code>xcr_sdk::sign_restricted_key_bind_with_fee</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_bind_with_fee(owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_bind_with_fee(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="sign_restricted_key_bind">
 <h3><code>xcr_sdk::sign_restricted_key_bind</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_bind(owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_bind(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], proxy_pubkey: &amp;PublicKey, role: u8, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="sign_restricted_key_use_with_fee">
 <h3><code>xcr_sdk::sign_restricted_key_use_with_fee</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_use_with_fee(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="sign_restricted_key_use">
 <h3><code>xcr_sdk::sign_restricted_key_use</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_restricted_key_use(proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_restricted_key_use(chain: &amp;ChainDomain, proxy_seed: &amp;[u8; 32], owner: &amp;Address, role: u8, target_id: &amp;Hash32, vote_choice_or_side: u8, units: u64, price_bits: u64, salt: [u8; 16]) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="format_pay_button_json">
 <h3><code>xcr_sdk::format_pay_button_json</code> <span class="chip">fn</span></h3>

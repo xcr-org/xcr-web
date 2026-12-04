@@ -155,17 +155,17 @@
 </article>
 <article class="ref-item" id="script_vault_lock_digest">
 <h3><code>xcr_sdk::script_vault_lock_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn script_vault_lock_digest(depositor: &amp;Address, script_hash: &amp;Hash32, amount: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn script_vault_lock_digest(chain: &amp;ChainDomain, depositor: &amp;Address, script_hash: &amp;Hash32, amount: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>Canonical digest signed when locking funds into a <code>CredScript</code> P2SH vault.</p>
 </article>
 <article class="ref-item" id="script_vault_spend_digest">
 <h3><code>xcr_sdk::script_vault_spend_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn script_vault_spend_digest(vault_id: &amp;Hash32, payouts: &amp;[(Address, Amount)]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn script_vault_spend_digest(chain: &amp;ChainDomain, vault_id: &amp;Hash32, payouts: &amp;[(Address, Amount)]) -&gt; Hash32</code></pre>
 <p>Canonical digest signed by <code>CredWitnessItem</code> signatures when spending <code>vault_id</code> into <code>payouts</code>.</p>
 </article>
 <article class="ref-item" id="sign_script_vault_lock">
 <h3><code>xcr_sdk::sign_script_vault_lock</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_script_vault_lock(master_seed: &amp;[u8; 32], script_hash: &amp;Hash32, amount: Amount, fee: Amount, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_script_vault_lock(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], script_hash: &amp;Hash32, amount: Amount, fee: Amount, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs a <code>LockScriptVault</code> funding request using <code>master_seed</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>

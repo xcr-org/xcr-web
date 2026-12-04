@@ -103,15 +103,15 @@
 <li><code>pub owner_sig65: Vec&lt;u8&gt;</code></li>
 <li><code>pub session_secret: Option&lt;[u8; 32]&gt;</code><br><span class="muted">Optional 32-byte session secret included when exporting <code>xcrlimitkey1_</code> to the authorized app.</span></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub fn compute_id(owner: &amp;Address, owner_pubkey: &amp;PublicKey, session_pubkey: &amp;PublicKey, max_spend: Amount, allowed_recipient: Option&lt;&amp;Address&gt;, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
-<li><code>pub fn issue(owner_master_seed: &amp;[u8; 32], max_spend: Amount, allowed_recipient: Option&lt;Address&gt;, expiry_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Mints and owner-signs a fresh <code>LimitedKeyGrant</code> bounded by <code>max_spend</code> and <code>expiry_unix</code>.</span></li>
+<li><code>pub fn compute_id(chain: &amp;ChainDomain, owner: &amp;Address, owner_pubkey: &amp;PublicKey, session_pubkey: &amp;PublicKey, max_spend: Amount, allowed_recipient: Option&lt;&amp;Address&gt;, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></li>
+<li><code>pub fn issue(chain: &amp;ChainDomain, owner_master_seed: &amp;[u8; 32], max_spend: Amount, allowed_recipient: Option&lt;Address&gt;, expiry_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Mints and owner-signs a fresh <code>LimitedKeyGrant</code> bounded by <code>max_spend</code> and <code>expiry_unix</code>.</span></li>
 <li><code>pub fn public_grant(&amp;self) -&gt; Self</code><br><span class="muted">Public-only certificate stripped of <code>session_secret</code> for network transmission.</span></li>
-<li><code>pub fn verify_grant(&amp;self) -&gt; bool</code><br><span class="muted">Verifies owner authorization over <code>session_id</code>.</span></li>
+<li><code>pub fn verify_grant(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies owner authorization over <code>session_id</code>.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
-<li><code>pub fn sign_session_spend(&amp;self, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs a spend order using ONLY the delegated <code>session_secret</code> (master seed not required!).</span></li>
+<li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn sign_session_spend(&amp;self, chain: &amp;ChainDomain, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code><br><span class="muted">Signs a spend order using ONLY the delegated <code>session_secret</code> (master seed not required!).</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="LimitedKeyAdjustment">
@@ -127,33 +127,33 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="limited_key_spend_digest">
 <h3><code>xcr_sdk::limited_key_spend_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn limited_key_spend_digest(session_id: &amp;Hash32, recipient: &amp;Address, amount: Amount, spend_salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn limited_key_spend_digest(chain: &amp;ChainDomain, session_id: &amp;Hash32, recipient: &amp;Address, amount: Amount, spend_salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="limited_key_revoke_digest">
 <h3><code>xcr_sdk::limited_key_revoke_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn limited_key_revoke_digest(session_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn limited_key_revoke_digest(chain: &amp;ChainDomain, session_id: &amp;Hash32) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="covered_fee_digest">
 <h3><code>xcr_sdk::covered_fee_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn covered_fee_digest(spend_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn covered_fee_digest(chain: &amp;ChainDomain, spend_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
 <p>Digest signed by whoever covers the <code>fee</code> for <code>spend_id</code>.</p>
 </article>
 <article class="ref-item" id="sign_covered_fee">
 <h3><code>xcr_sdk::sign_covered_fee</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_covered_fee(sponsor_master_seed: &amp;[u8; 32], spend_id: &amp;Hash32, fee: Amount) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_covered_fee(chain: &amp;ChainDomain, sponsor_master_seed: &amp;[u8; 32], spend_id: &amp;Hash32, fee: Amount) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="sign_limited_key_revoke">
 <h3><code>xcr_sdk::sign_limited_key_revoke</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_limited_key_revoke(owner_master_seed: &amp;[u8; 32], session_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_limited_key_revoke(chain: &amp;ChainDomain, owner_master_seed: &amp;[u8; 32], session_id: &amp;Hash32) -&gt; (Address, PublicKey, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="limited_key_adjust_digest">
 <h3><code>xcr_sdk::limited_keys::limited_key_adjust_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn limited_key_adjust_digest(session_id: &amp;Hash32, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn limited_key_adjust_digest(chain: &amp;ChainDomain, session_id: &amp;Hash32, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; Hash32</code></pre>
 <p>What the owner signs to change a limited key's cap and end date. Also the change's id.</p>
 </article>
 <article class="ref-item" id="sign_limited_key_adjust">
 <h3><code>xcr_sdk::limited_keys::sign_limited_key_adjust</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_limited_key_adjust(owner_seed: &amp;[u8; 32], grant: &amp;LimitedKeyGrant, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; LimitedKeyAdjustment</code></pre>
+<pre class="sig"><code>pub fn sign_limited_key_adjust(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], grant: &amp;LimitedKeyGrant, version: u32, max_spend: Amount, expiry_unix: u64) -&gt; LimitedKeyAdjustment</code></pre>
 <p>Signs a change to <code>grant</code>'s cap and end date with the owner's account key.</p>
 </article>
 <article class="ref-item" id="verify_limited_key_adjust_sig">

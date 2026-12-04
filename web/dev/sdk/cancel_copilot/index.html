@@ -123,7 +123,7 @@
 <li><code>pub fee: Amount</code></li>
 <li><code>pub salt: [u8; 16]</code></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code></li>
-<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted">Whether the id is the digest of these fields and the signature is the owner's over it.</span></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Whether the id is the digest of these fields and the signature is the owner's over it.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="CopilotRegisterError">
@@ -189,12 +189,12 @@
 </article>
 <article class="ref-item" id="copilot_register_digest">
 <h3><code>xcr_sdk::cancel_copilot::copilot_register_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn copilot_register_digest(owner: &amp;Address, change: &amp;CopilotChange, effective_from_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn copilot_register_digest(chain: &amp;ChainDomain, owner: &amp;Address, change: &amp;CopilotChange, effective_from_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>What the owner signs to register, replace or remove their co-pilot. Also the operation's id.</p>
 </article>
 <article class="ref-item" id="sign_copilot_register">
 <h3><code>xcr_sdk::cancel_copilot::sign_copilot_register</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_copilot_register(master_seed: &amp;[u8; 32], change: CopilotChange, effective_from_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedCopilotRegistration, CopilotRegisterError&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_copilot_register(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], change: CopilotChange, effective_from_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedCopilotRegistration, CopilotRegisterError&gt;</code></pre>
 <p>Signs a co-pilot registration with the owner's key. <code>effective_from_unix</code> is the earliest time the owner wants the change to take effect; 0 means as soon as the rules allow.</p>
 </article>
 <article class="ref-item" id="check_copilot_registration">
@@ -204,17 +204,17 @@
 </article>
 <article class="ref-item" id="copilot_cancel_digest">
 <h3><code>xcr_sdk::cancel_copilot::copilot_cancel_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn copilot_cancel_digest(send_id: &amp;Hash32, sender: &amp;Address, copilot: &amp;Address) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn copilot_cancel_digest(chain: &amp;ChainDomain, send_id: &amp;Hash32, sender: &amp;Address, copilot: &amp;Address) -&gt; Hash32</code></pre>
 <p>What a co-pilot signs to cancel <code>send_id</code>, a send made by <code>sender</code>. It is also the id the cancel is recorded under.</p>
 </article>
 <article class="ref-item" id="sign_copilot_cancel">
 <h3><code>xcr_sdk::cancel_copilot::sign_copilot_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_copilot_cancel(copilot_seed: &amp;[u8; 32], send_id: &amp;Hash32, sender: &amp;Address) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_copilot_cancel(chain: &amp;ChainDomain, copilot_seed: &amp;[u8; 32], send_id: &amp;Hash32, sender: &amp;Address) -&gt; (PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs the cancel of <code>sender</code>'s send <code>send_id</code> with the co-pilot's key: <code>(copilot_pubkey, cancel_id, signature)</code>.</p>
 </article>
 <article class="ref-item" id="check_copilot_cancel">
 <h3><code>xcr_sdk::cancel_copilot::check_copilot_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_copilot_cancel(send: &amp;CopilotCancelSend&lt;'_&gt;, copilot_pubkey: &amp;PublicKey, sig: &amp;[u8], seal_time_unix: u64) -&gt; Result&lt;CopilotCancel, CopilotCancelError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_copilot_cancel(chain: &amp;ChainDomain, send: &amp;CopilotCancelSend&lt;'_&gt;, copilot_pubkey: &amp;PublicKey, sig: &amp;[u8], seal_time_unix: u64) -&gt; Result&lt;CopilotCancel, CopilotCancelError&gt;</code></pre>
 <p>Whether <code>copilot_pubkey</code>'s signature <code>sig</code> cancels <code>send</code> in a seal dated <code>seal_time_unix</code>.</p>
 </article>
 <article class="ref-item" id="copilot_key_code">

@@ -89,11 +89,11 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="free_transfer_digest">
 <h3><code>xcr_sdk::free_transfer_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn free_transfer_digest(sender: &amp;Address, recipient: &amp;Address, utc_day: u64, slot_index: u8, amount: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn free_transfer_digest(chain: &amp;ChainDomain, sender: &amp;Address, recipient: &amp;Address, utc_day: u64, slot_index: u8, amount: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_free_transfer">
 <h3><code>xcr_sdk::sign_free_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_free_transfer(master_seed: &amp;[u8; 32], recipient: &amp;Address, utc_day: u64, slot_index: u8, amount: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_free_transfer(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, utc_day: u64, slot_index: u8, amount: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_free_transfer_sig">
 <h3><code>xcr_sdk::verify_free_transfer_sig</code> <span class="chip">fn</span></h3>

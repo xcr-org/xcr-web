@@ -113,22 +113,22 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="prove_ownership">
 <h3><code>xcr_sdk::prove_ownership</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn prove_ownership(kp: &amp;mut Keypair, challenge: &amp;str) -&gt; Result&lt;String, OwnershipError&gt;</code></pre>
+<pre class="sig"><code>pub fn prove_ownership(chain: &amp;ChainDomain, kp: &amp;mut Keypair, challenge: &amp;str) -&gt; Result&lt;String, OwnershipError&gt;</code></pre>
 <p>Signs an ownership proof for <code>kp</code>'s address.</p>
 </article>
 <article class="ref-item" id="prove_pocket_ownership">
 <h3><code>xcr_sdk::prove_pocket_ownership</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn prove_pocket_ownership(master_seed: &amp;[u8; 32], challenge: &amp;str) -&gt; Result&lt;String, OwnershipError&gt;</code></pre>
+<pre class="sig"><code>pub fn prove_pocket_ownership(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], challenge: &amp;str) -&gt; Result&lt;String, OwnershipError&gt;</code></pre>
 <p>Signs an ownership proof for the wallet's pocket address.</p>
 </article>
 <article class="ref-item" id="read_ownership_proof">
 <h3><code>xcr_sdk::read_ownership_proof</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn read_ownership_proof(proof: &amp;str) -&gt; Result&lt;VerifiedOwnership, OwnershipError&gt;</code></pre>
+<pre class="sig"><code>pub fn read_ownership_proof(chain: &amp;ChainDomain, proof: &amp;str) -&gt; Result&lt;VerifiedOwnership, OwnershipError&gt;</code></pre>
 <p>Checks a proof's signature and returns the address and challenge it was made for. Use <code>verify_ownership</code> when you issued the challenge yourself.</p>
 </article>
 <article class="ref-item" id="verify_ownership">
 <h3><code>xcr_sdk::verify_ownership</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn verify_ownership(proof: &amp;str, challenge: &amp;str) -&gt; Result&lt;Address, OwnershipError&gt;</code></pre>
+<pre class="sig"><code>pub fn verify_ownership(chain: &amp;ChainDomain, proof: &amp;str, challenge: &amp;str) -&gt; Result&lt;Address, OwnershipError&gt;</code></pre>
 <p>Checks a proof against the challenge you issued and returns the address it proves.</p>
 </article>
 <h2 id="constants">Constants</h2>

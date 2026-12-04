@@ -187,17 +187,17 @@
 </article>
 <article class="ref-item" id="sign_cash_link_create">
 <h3><code>xcr_sdk::sign_cash_link_create</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_cash_link_create(sender_seed: &amp;[u8; 32], link_secret: [u8; 32], pin: Option&lt;&amp;str&gt;, gift_amount: Amount, expiry_unix: u64, fee: Amount, salt: [u8; 16], kdf_rounds: u8) -&gt; Result&lt;SignedCashLink, CashLinkError&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_cash_link_create(chain: &amp;ChainDomain, sender_seed: &amp;[u8; 32], link_secret: [u8; 32], pin: Option&lt;&amp;str&gt;, gift_amount: Amount, expiry_unix: u64, fee: Amount, salt: [u8; 16], kdf_rounds: u8) -&gt; Result&lt;SignedCashLink, CashLinkError&gt;</code></pre>
 <p>Builds a cash link worth <code>gift_amount</code> to its claimer and signs the held payment that funds it from the wallet of <code>sender_seed</code>.</p>
 </article>
 <article class="ref-item" id="sign_cash_link_claim">
 <h3><code>xcr_sdk::sign_cash_link_claim</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_cash_link_claim(claim_seed: &amp;ZeroizingSeed, claim_id: &amp;Hash32) -&gt; SignedCashLinkClaim</code></pre>
+<pre class="sig"><code>pub fn sign_cash_link_claim(chain: &amp;ChainDomain, claim_seed: &amp;ZeroizingSeed, claim_id: &amp;Hash32) -&gt; SignedCashLinkClaim</code></pre>
 <p>Signs the claim of a link's held payment with the one-time key.</p>
 </article>
 <article class="ref-item" id="sign_cash_link_sweep">
 <h3><code>xcr_sdk::sign_cash_link_sweep</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_cash_link_sweep(claim_seed: &amp;ZeroizingSeed, destination: &amp;Address, balance: Amount, fee: Amount) -&gt; Result&lt;SignedCashLinkSweep, CashLinkError&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_cash_link_sweep(chain: &amp;ChainDomain, claim_seed: &amp;ZeroizingSeed, destination: &amp;Address, balance: Amount, fee: Amount) -&gt; Result&lt;SignedCashLinkSweep, CashLinkError&gt;</code></pre>
 <p>Signs the sweep of the one-time account's whole <code>balance</code> to <code>destination</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>

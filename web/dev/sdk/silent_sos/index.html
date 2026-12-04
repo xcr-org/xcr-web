@@ -139,9 +139,9 @@
 <li><code>pub withdrawal_id: u64</code></li>
 <li><code>pub salt: [u8; 16]</code></li>
 <li><code>pub signature: Vec&lt;u8&gt;</code><br><span class="muted">The owner's account-key signature over <code>Self::tx_id</code>.</span></li>
-<li><code>pub fn sign(owner: &amp;mut Keypair, withdrawal_id: u64, salt: [u8; 16]) -&gt; Self</code><br><span class="muted">Signs the cancellation of <code>withdrawal_id</code> with the vault owner's account key.</span></li>
-<li><code>pub fn tx_id(&amp;self, owner: &amp;Address) -&gt; Hash32</code><br><span class="muted">The cancellation's transaction id: what the network checks the signature against.</span></li>
-<li><code>pub fn verify(&amp;self, owner_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted"><code>true</code> if the network would accept this as <code>owner_pubkey</code>'s own cancellation.</span></li>
+<li><code>pub fn sign(chain: &amp;ChainDomain, owner: &amp;mut Keypair, withdrawal_id: u64, salt: [u8; 16]) -&gt; Self</code><br><span class="muted">Signs the cancellation of <code>withdrawal_id</code> with the vault owner's account key.</span></li>
+<li><code>pub fn tx_id(&amp;self, chain: &amp;ChainDomain, owner: &amp;Address) -&gt; Hash32</code><br><span class="muted">The cancellation's transaction id: what the network checks the signature against.</span></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain, owner_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted"><code>true</code> if the network would accept this as <code>owner_pubkey</code>'s own cancellation.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="GuardianPack">
@@ -154,10 +154,10 @@
 <li><code>pub key: [u8; 32]</code><br><span class="muted">Authenticates this owner's messages to this guardian.</span></li>
 <li><code>pub tickets: Vec&lt;CancelTicket&gt;</code></li>
 <li><code>pub created_unix: u64</code></li>
-<li><code>pub fn create(owner: &amp;mut Keypair, owner_label: &amp;str, key: [u8; 32], first_id: u64, count: u16, mut salts: impl FnMut() -&gt; [u8; 16], created_unix: u64) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Makes a pack: signs <code>count</code> cancellations, for withdrawal numbers <code>first_id</code> onward, with the vault owner's account key. <code>salts</code> gives each cancellation's salt.</span></li>
+<li><code>pub fn create(chain: &amp;ChainDomain, owner: &amp;mut Keypair, owner_label: &amp;str, key: [u8; 32], first_id: u64, count: u16, mut salts: impl FnMut() -&gt; [u8; 16], created_unix: u64) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Makes a pack: signs <code>count</code> cancellations, for withdrawal numbers <code>first_id</code> onward, with the vault owner's account key. <code>salts</code> gives each cancellation's salt.</span></li>
 <li><code>pub fn owner(&amp;self) -&gt; Address</code><br><span class="muted">The vault's owner.</span></li>
 <li><code>pub fn seal(&amp;self, to: &amp;StealthMetaAddress, entropy: [u8; 32]) -&gt; Result&lt;String, SosError&gt;</code><br><span class="muted">Seals the pack to the guardian's private address and returns it as text (<code>SOS_PACK_PREFIX</code> and url-safe base64). <code>entropy</code> must be fresh random bytes.</span></li>
-<li><code>pub fn open(code: &amp;str, guardian: &amp;StealthKeypair) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Opens a pack sealed to <code>guardian</code>'s private address and checks every cancellation in it is signed by the vault's own key.</span></li>
+<li><code>pub fn open(chain: &amp;ChainDomain, code: &amp;str, guardian: &amp;StealthKeypair) -&gt; Result&lt;Self, SosError&gt;</code><br><span class="muted">Opens a pack sealed to <code>guardian</code>'s private address and checks every cancellation in it is signed by the vault's own key.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="SosGuardian">

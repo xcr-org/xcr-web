@@ -309,7 +309,7 @@
 <li><code>pub fn total(&amp;self) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">What the payments add up to, without the fee.</span></li>
 <li><code>pub fn max_xcr_debit(&amp;self, fee: Amount) -&gt; Result&lt;Amount, TabError&gt;</code><br><span class="muted">The most the Bundle may take from the payer, fee included: the <code>max_xcr_debit</code> to sign.</span></li>
 <li><code>pub fn salt(&amp;self, group_id: &amp;Hash32, state_id: &amp;Hash32) -&gt; [u8; 16]</code><br><span class="muted">The Bundle's salt, from the group, the ledger state being settled (<code>TabLedger::state_id</code>), the payer and the part. The same settlement therefore always signs to the same Bundle id, and the node refuses an id it has already finalised: paying the same state twice by mistake fails instead of paying double.</span></li>
-<li><code>pub fn sign(&amp;self, seed: &amp;[u8; 32], fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, TabError&gt;</code><br><span class="muted">Signs the Bundle with the payer's wallet. Refused if <code>seed</code> is another member's.</span></li>
+<li><code>pub fn sign(&amp;self, chain: &amp;ChainDomain, seed: &amp;[u8; 32], fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, TabError&gt;</code><br><span class="muted">Signs the Bundle with the payer's wallet. Refused if <code>seed</code> is another member's.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="Recorded">

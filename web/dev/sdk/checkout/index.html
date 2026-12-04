@@ -100,14 +100,14 @@
 <li><code>pub spend_sig: Vec&lt;u8&gt;</code><br><span class="muted">The one-off key's signature over the spend.</span></li>
 <li><code>pub invoice: String</code><br><span class="muted">The shop's invoice reference, if the link had one.</span></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub fn build(owner_seed: &amp;[u8; 32], recipient: Address, amount: Amount, invoice: &amp;str, now_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Signs a payment of <code>amount</code> to <code>recipient</code> that only settles if someone covers its fee.</span></li>
+<li><code>pub fn build(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], recipient: Address, amount: Amount, invoice: &amp;str, now_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Signs a payment of <code>amount</code> to <code>recipient</code> that only settles if someone covers its fee.</span></li>
 <li><code>pub fn payer(&amp;self) -&gt; Address</code><br><span class="muted">Who is paying.</span></li>
-<li><code>pub fn spend_id(&amp;self) -&gt; Hash32</code></li>
-<li><code>pub fn check(&amp;self, now_unix: u64) -&gt; Result&lt;(), &amp;'static str&gt;</code><br><span class="muted">Checks everything a fee coverer relies on before signing: the grant is the payer's, its limit is exactly this payment to exactly this recipient (so nothing else can be drawn from it), it hasn't expired, and the payment is signed by its key.</span></li>
+<li><code>pub fn spend_id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code></li>
+<li><code>pub fn check(&amp;self, chain: &amp;ChainDomain, now_unix: u64) -&gt; Result&lt;(), &amp;'static str&gt;</code><br><span class="muted">Checks everything a fee coverer relies on before signing: the grant is the payer's, its limit is exactly this payment to exactly this recipient (so nothing else can be drawn from it), it hasn't expired, and the payment is signed by its key.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_code(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_code(code: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_code(chain: &amp;ChainDomain, code: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
 </article>
 <article class="ref-item" id="PayButtonAction">

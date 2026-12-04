@@ -116,19 +116,19 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="deed_issue_digest">
 <h3><code>xcr_sdk::deed_issue_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn deed_issue_digest(issuer: &amp;Address, recipient: &amp;Address, collection: &amp;str, title: &amp;str, content_hash: &amp;Hash32, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn deed_issue_digest(chain: &amp;ChainDomain, issuer: &amp;Address, recipient: &amp;Address, collection: &amp;str, title: &amp;str, content_hash: &amp;Hash32, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_deed_issue">
 <h3><code>xcr_sdk::sign_deed_issue</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_deed_issue(master_seed: &amp;[u8; 32], recipient: &amp;Address, collection: &amp;str, title: &amp;str, content_hash: Hash32, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_deed_issue(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, collection: &amp;str, title: &amp;str, content_hash: Hash32, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="deed_transfer_digest">
 <h3><code>xcr_sdk::deed_transfer_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn deed_transfer_digest(deed_id: &amp;Hash32, sender: &amp;Address, recipient: &amp;Address, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn deed_transfer_digest(chain: &amp;ChainDomain, deed_id: &amp;Hash32, sender: &amp;Address, recipient: &amp;Address, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_deed_transfer">
 <h3><code>xcr_sdk::sign_deed_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_deed_transfer(master_seed: &amp;[u8; 32], deed_id: &amp;Hash32, recipient: &amp;Address, fee: Amount, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_deed_transfer(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], deed_id: &amp;Hash32, recipient: &amp;Address, fee: Amount, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="compute_claim_commitment">
 <h3><code>xcr_sdk::compute_claim_commitment</code> <span class="chip">fn</span></h3>
@@ -137,19 +137,19 @@
 </article>
 <article class="ref-item" id="endorsement_issue_digest">
 <h3><code>xcr_sdk::endorsement_issue_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn endorsement_issue_digest(endorser: &amp;Address, subject: &amp;Address, schema: &amp;str, claim_commitment: &amp;Hash32, expiry_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn endorsement_issue_digest(chain: &amp;ChainDomain, endorser: &amp;Address, subject: &amp;Address, schema: &amp;str, claim_commitment: &amp;Hash32, expiry_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_endorsement_issue">
 <h3><code>xcr_sdk::sign_endorsement_issue</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_endorsement_issue(endorser_seed: &amp;[u8; 32], subject: &amp;Address, schema: &amp;str, claim_commitment: Hash32, expiry_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_endorsement_issue(chain: &amp;ChainDomain, endorser_seed: &amp;[u8; 32], subject: &amp;Address, schema: &amp;str, claim_commitment: Hash32, expiry_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="endorsement_revoke_digest">
 <h3><code>xcr_sdk::endorsement_revoke_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn endorsement_revoke_digest(endorser: &amp;Address, endorsement_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn endorsement_revoke_digest(chain: &amp;ChainDomain, endorser: &amp;Address, endorsement_id: &amp;Hash32) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_endorsement_revoke">
 <h3><code>xcr_sdk::sign_endorsement_revoke</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_endorsement_revoke(endorser_seed: &amp;[u8; 32], endorsement_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_endorsement_revoke(chain: &amp;ChainDomain, endorser_seed: &amp;[u8; 32], endorsement_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="verify_deed_or_endorsement_sig">
 <h3><code>xcr_sdk::verify_deed_or_endorsement_sig</code> <span class="chip">fn</span></h3>

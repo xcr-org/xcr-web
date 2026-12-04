@@ -99,9 +99,9 @@
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the body before the payer signature.</span></li>
 <li><code>pub const MAX_RAW_LEN: usize</code><br><span class="muted">Largest encoded voucher (hybrid signature with embedded key bundle).</span></li>
-<li><code>pub fn sign_tick(master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_amount: Amount) -&gt; Self</code><br><span class="muted">Signs a new cumulative off-chain tick voucher in <code>~35 µs</code> with zero network I/O.</span></li>
-<li><code>pub fn verify_offchain(&amp;self, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_cumulative: Amount) -&gt; bool</code><br><span class="muted">Instant off-chain merchant/API verification (<code>~45 µs</code>): checks signature, cap, and monotonicity.</span></li>
-<li><code>pub fn verify_signature(&amp;self, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
+<li><code>pub fn sign_tick(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_amount: Amount) -&gt; Self</code><br><span class="muted">Signs a new cumulative off-chain tick voucher in <code>~35 µs</code> with zero network I/O.</span></li>
+<li><code>pub fn verify_offchain(&amp;self, chain: &amp;ChainDomain, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_cumulative: Amount) -&gt; bool</code><br><span class="muted">Instant off-chain merchant/API verification (<code>~45 µs</code>): checks signature, cap, and monotonicity.</span></li>
+<li><code>pub fn verify_signature(&amp;self, chain: &amp;ChainDomain, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
@@ -117,10 +117,10 @@
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const BODY_LEN: usize</code></li>
 <li><code>pub const MAX_RAW_LEN: usize</code></li>
-<li><code>pub fn sign_subbit_tick(master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_pico_xcr: u128) -&gt; Self</code></li>
+<li><code>pub fn sign_subbit_tick(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], channel_id: Hash32, cumulative_pico_xcr: u128) -&gt; Self</code></li>
 <li><code>pub fn settleable_l1_amount(&amp;self, channel_deposit: Amount) -&gt; Amount</code><br><span class="muted">Whole-bit Layer-1 settlement amount (<code>floor(cumulative_pico_xcr / 1_000_000)</code>), clamped to <code>channel_deposit</code>.</span></li>
-<li><code>pub fn verify_offchain(&amp;self, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_pico_xcr: u128) -&gt; bool</code></li>
-<li><code>pub fn verify_signature(&amp;self, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
+<li><code>pub fn verify_offchain(&amp;self, chain: &amp;ChainDomain, expected_channel: &amp;Hash32, payer_pubkey: &amp;PublicKey, channel_deposit: Amount, previous_pico_xcr: u128) -&gt; bool</code></li>
+<li><code>pub fn verify_signature(&amp;self, chain: &amp;ChainDomain, payer_pubkey: &amp;PublicKey) -&gt; bool</code><br><span class="muted">Verifies the payer's signature against <code>payer_pubkey</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
@@ -135,7 +135,7 @@
 <li><code>pub const fn channel_id(&amp;self) -&gt; &amp;Hash32</code><br><span class="muted">The channel the voucher names.</span></li>
 <li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads either voucher code: <code>xcrchan1_...</code> or <code>xcrchanp1_...</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn settle_amount_bits(&amp;self, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, deposit: Amount, already_settled: Amount, expired: bool) -&gt; Result&lt;Amount, ChannelCloseError&gt;</code><br><span class="muted">The channel's new settled total, in whole bits, if it is closed with this voucher.</span></li>
+<li><code>pub fn settle_amount_bits(&amp;self, chain: &amp;ChainDomain, channel_id: &amp;Hash32, payer_pubkey: &amp;PublicKey, deposit: Amount, already_settled: Amount, expired: bool) -&gt; Result&lt;Amount, ChannelCloseError&gt;</code><br><span class="muted">The channel's new settled total, in whole bits, if it is closed with this voucher.</span></li>
 </ul></details>
 </article>
 <article class="ref-item" id="ChannelCloseError">
@@ -154,22 +154,22 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="paychan_open_signing_digest">
 <h3><code>xcr_sdk::paychan_open_signing_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn paychan_open_signing_digest(payer: &amp;Address, payee: &amp;Address, deposit: Amount, fee: Amount, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn paychan_open_signing_digest(chain: &amp;ChainDomain, payer: &amp;Address, payee: &amp;Address, deposit: Amount, fee: Amount, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>Canonical signing digest for opening a unidirectional <code>PayChan</code> on Layer 1.</p>
 </article>
 <article class="ref-item" id="sign_paychan_open">
 <h3><code>xcr_sdk::sign_paychan_open</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_paychan_open(master_seed: &amp;[u8; 32], payee: &amp;Address, deposit: Amount, fee: Amount, expiry_unix: u64, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_paychan_open(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], payee: &amp;Address, deposit: Amount, fee: Amount, expiry_unix: u64, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs an <code>OpenPayChannel</code> request using <code>master_seed</code>.</p>
 </article>
 <article class="ref-item" id="paychan_tick_digest">
 <h3><code>xcr_sdk::paychan_tick_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn paychan_tick_digest(channel_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn paychan_tick_digest(chain: &amp;ChainDomain, channel_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
 <p>Canonical digest signed by each off-chain cumulative <code>PayChanVoucher</code>.</p>
 </article>
 <article class="ref-item" id="paychan_subbit_tick_digest">
 <h3><code>xcr_sdk::paychan_subbit_tick_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn paychan_subbit_tick_digest(channel_id: &amp;Hash32, cumulative_pico_xcr: u128) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn paychan_subbit_tick_digest(chain: &amp;ChainDomain, channel_id: &amp;Hash32, cumulative_pico_xcr: u128) -&gt; Hash32</code></pre>
 <p>Canonical digest signed by each sub-bit (<code>10^-12 XCR</code>) streaming voucher.</p>
 </article>
 <h2 id="constants">Constants</h2>

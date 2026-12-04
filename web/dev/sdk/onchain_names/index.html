@@ -110,19 +110,19 @@
 </article>
 <article class="ref-item" id="handle_register_digest">
 <h3><code>xcr_sdk::handle_register_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn handle_register_digest(normalized_name: &amp;str, owner: &amp;Address, stealth_uri: &amp;str, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn handle_register_digest(chain: &amp;ChainDomain, normalized_name: &amp;str, owner: &amp;Address, stealth_uri: &amp;str, fee: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_handle_register">
 <h3><code>xcr_sdk::sign_handle_register</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_handle_register(master_seed: &amp;[u8; 32], raw_handle: &amp;str, stealth_uri: &amp;str) -&gt; Result&lt;SignedHandleRegistration, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_handle_register(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], raw_handle: &amp;str, stealth_uri: &amp;str) -&gt; Result&lt;SignedHandleRegistration, &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="handle_transfer_digest">
 <h3><code>xcr_sdk::handle_transfer_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn handle_transfer_digest(normalized_name: &amp;str, current_owner: &amp;Address, new_owner: &amp;Address, new_stealth_uri: &amp;str, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn handle_transfer_digest(chain: &amp;ChainDomain, normalized_name: &amp;str, current_owner: &amp;Address, new_owner: &amp;Address, new_stealth_uri: &amp;str, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_handle_transfer">
 <h3><code>xcr_sdk::sign_handle_transfer</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_handle_transfer(current_owner_seed: &amp;[u8; 32], raw_handle: &amp;str, new_owner: &amp;Address, new_stealth_uri: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(String, Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_handle_transfer(chain: &amp;ChainDomain, current_owner_seed: &amp;[u8; 32], raw_handle: &amp;str, new_owner: &amp;Address, new_stealth_uri: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(String, Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_handle_sig">
 <h3><code>xcr_sdk::verify_handle_sig</code> <span class="chip">fn</span></h3>
@@ -130,12 +130,12 @@
 </article>
 <article class="ref-item" id="handle_renew_digest">
 <h3><code>xcr_sdk::handle_renew_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn handle_renew_digest(normalized_name: &amp;str, owner: &amp;Address, renewal_epoch: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn handle_renew_digest(chain: &amp;ChainDomain, normalized_name: &amp;str, owner: &amp;Address, renewal_epoch: u64) -&gt; Hash32</code></pre>
 <p>Domain-separated zero-burn proof-of-life renewal digest extending <code>@name.xcr</code> at <code>renewal_epoch</code>.</p>
 </article>
 <article class="ref-item" id="sign_handle_renew">
 <h3><code>xcr_sdk::sign_handle_renew</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_handle_renew(owner_seed: &amp;[u8; 32], raw_handle: &amp;str, renewal_epoch: u64) -&gt; Result&lt;(String, Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_handle_renew(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], raw_handle: &amp;str, renewal_epoch: u64) -&gt; Result&lt;(String, Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs a zero-burn <code>@name.xcr</code> proof-of-life heartbeat renewal.</p>
 </article>
 <h2 id="constants">Constants</h2>

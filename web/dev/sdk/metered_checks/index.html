@@ -126,14 +126,14 @@
 <li><code>pub drawer_sig: Vec&lt;u8&gt;</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the fixed body before the drawer's signature.</span></li>
-<li><code>pub fn compute_id(drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: &amp;PublicKey, salt: &amp;[u8; 16]) -&gt; Hash32</code><br><span class="muted">The cheque's id: a hash of every field under the metered cheque's own domain.</span></li>
-<li><code>pub fn issue(drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: PublicKey, salt: [u8; 16]) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Writes and signs a metered cheque. No money moves and none is locked.</span></li>
-<li><code>pub fn verify(&amp;self) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Checks the cheque by itself: a ceiling above zero, the drawer's key, the id and the drawer's signature over the id.</span></li>
+<li><code>pub fn compute_id(chain: &amp;ChainDomain, drawer: &amp;Address, drawer_pubkey: &amp;PublicKey, payee: &amp;Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: &amp;PublicKey, salt: &amp;[u8; 16]) -&gt; Hash32</code><br><span class="muted">The cheque's id: a hash of every field under the metered cheque's own domain.</span></li>
+<li><code>pub fn issue(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], payee: Address, max_amount: Amount, expiry_unix: u64, meter_pubkey: PublicKey, salt: [u8; 16]) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Writes and signs a metered cheque. No money moves and none is locked.</span></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Checks the cheque by itself: a ceiling above zero, the drawer's key, the id and the drawer's signature over the id.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn decode_unverified(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads the layout of <code>Self::to_bytes</code> without checking anything it says. A caller that uses this must run <code>Self::verify</code> (or <code>check_metered_cash</code>, which does) before it trusts the result.</span></li>
-<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads and verifies a cheque.</span></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads and verifies a cheque.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
 </article>
 <article class="ref-item" id="MeterReading">
@@ -147,8 +147,8 @@
 <li><code>pub const PREFIX: &amp;'static str</code></li>
 <li><code>pub const BODY_LEN: usize</code><br><span class="muted">Length of the fixed body before the meter key's signature.</span></li>
 <li><code>pub const MAX_RAW_LEN: usize</code><br><span class="muted">Largest encoded reading (a hybrid signature with its key bundle).</span></li>
-<li><code>pub fn sign(meter_secret: &amp;[u8; 32], check: &amp;MeteredCheck, cumulative_amount: Amount, last_signed: Option&lt;Amount&gt;) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Signs the next reading with the meter key of <code>meter_secret</code>. <code>last_signed</code> is the total of the last reading this device signed for the cheque, if any: a lower total is refused, and so is one above the cheque's ceiling, which could never be cashed.</span></li>
-<li><code>pub fn verify_for(&amp;self, check: &amp;MeteredCheck) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Whether this reading is for <code>check</code> and signed by its meter key.</span></li>
+<li><code>pub fn sign(chain: &amp;ChainDomain, meter_secret: &amp;[u8; 32], check: &amp;MeteredCheck, cumulative_amount: Amount, last_signed: Option&lt;Amount&gt;) -&gt; Result&lt;Self, MeteredCheckError&gt;</code><br><span class="muted">Signs the next reading with the meter key of <code>meter_secret</code>. <code>last_signed</code> is the total of the last reading this device signed for the cheque, if any: a lower total is refused, and so is one above the cheque's ceiling, which could never be cashed.</span></li>
+<li><code>pub fn verify_for(&amp;self, chain: &amp;ChainDomain, check: &amp;MeteredCheck) -&gt; Result&lt;(), MeteredCheckError&gt;</code><br><span class="muted">Whether this reading is for <code>check</code> and signed by its meter key.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Reads the layout of <code>Self::to_bytes</code>. The signature is checked against a cheque by <code>Self::verify_for</code>.</span></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
@@ -175,37 +175,37 @@
 </article>
 <article class="ref-item" id="meter_reading_digest">
 <h3><code>xcr_sdk::meter_reading_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn meter_reading_digest(check_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn meter_reading_digest(chain: &amp;ChainDomain, check_id: &amp;Hash32, cumulative_amount: Amount) -&gt; Hash32</code></pre>
 <p>The digest the meter key signs for a reading: this cheque, and the running total so far.</p>
 </article>
 <article class="ref-item" id="metered_cash_digest">
 <h3><code>xcr_sdk::metered_cash_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn metered_cash_digest(check_id: &amp;Hash32, amount_taken: Amount, reading_cumulative_amount: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn metered_cash_digest(chain: &amp;ChainDomain, check_id: &amp;Hash32, amount_taken: Amount, reading_cumulative_amount: Amount) -&gt; Hash32</code></pre>
 <p>The digest the payee signs to cash: this cheque, the amount taken, and the running total of the reading the cash relies on.</p>
 </article>
 <article class="ref-item" id="metered_cancel_digest">
 <h3><code>xcr_sdk::metered_cancel_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn metered_cancel_digest(check_id: &amp;Hash32) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn metered_cancel_digest(chain: &amp;ChainDomain, check_id: &amp;Hash32) -&gt; Hash32</code></pre>
 <p>The digest the drawer signs to cancel a metered cheque that has not been cashed.</p>
 </article>
 <article class="ref-item" id="check_metered_cash">
 <h3><code>xcr_sdk::check_metered_cash</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_metered_cash(cash: &amp;MeteredCash&lt;'_&gt;, seal_time_unix: u64) -&gt; Result&lt;Amount, MeteredCheckError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_metered_cash(chain: &amp;ChainDomain, cash: &amp;MeteredCash&lt;'_&gt;, seal_time_unix: u64) -&gt; Result&lt;Amount, MeteredCheckError&gt;</code></pre>
 <p>Decides a cash at <code>seal_time_unix</code>, the time of the seal that runs it, and returns the amount the payee may be paid.</p>
 </article>
 <article class="ref-item" id="check_metered_cancel">
 <h3><code>xcr_sdk::check_metered_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_metered_cancel(check: &amp;MeteredCheck, drawer_pubkey: &amp;PublicKey, drawer_sig: &amp;[u8]) -&gt; Result&lt;(), MeteredCheckError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_metered_cancel(chain: &amp;ChainDomain, check: &amp;MeteredCheck, drawer_pubkey: &amp;PublicKey, drawer_sig: &amp;[u8]) -&gt; Result&lt;(), MeteredCheckError&gt;</code></pre>
 <p>Decides a cancel: the cheque is genuine and the cancel is signed by its drawer. A cancel is allowed at any time, including after expiry.</p>
 </article>
 <article class="ref-item" id="sign_metered_cash">
 <h3><code>xcr_sdk::sign_metered_cash</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_metered_cash(payee_master_seed: &amp;[u8; 32], check: &amp;MeteredCheck, reading: &amp;MeterReading, amount: Amount) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), MeteredCheckError&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_metered_cash(chain: &amp;ChainDomain, payee_master_seed: &amp;[u8; 32], check: &amp;MeteredCheck, reading: &amp;MeterReading, amount: Amount) -&gt; Result&lt;(PublicKey, Vec&lt;u8&gt;), MeteredCheckError&gt;</code></pre>
 <p>Signs a cash as the payee: <code>amount</code> against <code>reading</code>. Refuses what a node would refuse for the amount, so a payee learns it before sending anything.</p>
 </article>
 <article class="ref-item" id="sign_metered_cancel">
 <h3><code>xcr_sdk::sign_metered_cancel</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_metered_cancel(drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (PublicKey, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_metered_cancel(chain: &amp;ChainDomain, drawer_master_seed: &amp;[u8; 32], check_id: &amp;Hash32) -&gt; (PublicKey, Vec&lt;u8&gt;)</code></pre>
 <p>Signs a cancel as the drawer. Returns the drawer's key and the signature.</p>
 </article>
 </div>

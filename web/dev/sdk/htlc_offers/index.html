@@ -103,13 +103,13 @@
 <li><code>pub expiry_unix: u64</code></li>
 <li><code>pub signature_65: Vec&lt;u8&gt;</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub fn sign_new(master_seed: &amp;[u8; 32], xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Creates and signs a new P2P Atomic Swap intent using <code>master_seed</code>.</span></li>
-<li><code>pub fn compute_id(maker_address: &amp;Address, maker_pubkey: &amp;PublicKey, xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: &amp;Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Hash32</code></li>
-<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted">Verifies maker key ownership, canonical <code>offer_id</code>, and the maker's signature.</span></li>
+<li><code>pub fn sign_new(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Result&lt;Self, &amp;'static str&gt;</code><br><span class="muted">Creates and signs a new P2P Atomic Swap intent using <code>master_seed</code>.</span></li>
+<li><code>pub fn compute_id(chain: &amp;ChainDomain, maker_address: &amp;Address, maker_pubkey: &amp;PublicKey, xcr_amount: Amount, counter_asset: &amp;str, counter_amount: &amp;str, hashlock: &amp;Hash32, timelock_secs: u64, expiry_unix: u64) -&gt; Hash32</code></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Verifies maker key ownership, canonical <code>offer_id</code>, and the maker's signature.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
-<li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_bytes(chain: &amp;ChainDomain, raw: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_uri(uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_uri(chain: &amp;ChainDomain, uri: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>
@@ -125,12 +125,12 @@
 </article>
 <article class="ref-item" id="htlc_lock_signing_digest">
 <h3><code>xcr_sdk::htlc_lock_signing_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn htlc_lock_signing_digest(sender: &amp;Address, recipient: &amp;Address, amount: Amount, fee: Amount, hashlock: &amp;Hash32, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn htlc_lock_signing_digest(chain: &amp;ChainDomain, sender: &amp;Address, recipient: &amp;Address, amount: Amount, fee: Amount, hashlock: &amp;Hash32, expiry_unix: u64, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 <p>Computes the canonical <code>escrow_id</code> and signing digest for locking an on-chain HTLC.</p>
 </article>
 <article class="ref-item" id="sign_htlc_lock">
 <h3><code>xcr_sdk::sign_htlc_lock</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_htlc_lock(master_seed: &amp;[u8; 32], recipient: &amp;Address, amount: Amount, fee: Amount, hashlock: &amp;Hash32, expiry_unix: u64, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_htlc_lock(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, amount: Amount, fee: Amount, hashlock: &amp;Hash32, expiry_unix: u64, salt: [u8; 16]) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs an <code>HtlcLock</code> request with the sender's <code>Spending Pocket</code> keypair.</p>
 </article>
 </div>

@@ -114,15 +114,15 @@
 </article>
 <article class="ref-item" id="vault_deposit_digest">
 <h3><code>xcr_sdk::vault_deposit_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn vault_deposit_digest(owner: &amp;Address, amount: Amount, timelock_ms: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn vault_deposit_digest(chain: &amp;ChainDomain, owner: &amp;Address, amount: Amount, timelock_ms: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="vault_queue_withdrawal_digest">
 <h3><code>xcr_sdk::vault_queue_withdrawal_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn vault_queue_withdrawal_digest(owner: &amp;Address, destination: &amp;Address, amount: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn vault_queue_withdrawal_digest(chain: &amp;ChainDomain, owner: &amp;Address, destination: &amp;Address, amount: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="vault_emergency_cancel_digest">
 <h3><code>xcr_sdk::vault_emergency_cancel_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn vault_emergency_cancel_digest(owner: &amp;Address, withdrawal_id: u64, is_guardian_wots: bool, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn vault_emergency_cancel_digest(chain: &amp;ChainDomain, owner: &amp;Address, withdrawal_id: u64, is_guardian_wots: bool, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="policy_commitment_hash">
 <h3><code>xcr_sdk::policy_commitment_hash</code> <span class="chip">fn</span></h3>
@@ -130,15 +130,15 @@
 </article>
 <article class="ref-item" id="legacy_set_policy_digest">
 <h3><code>xcr_sdk::legacy_set_policy_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn legacy_set_policy_digest(owner: &amp;Address, clear: bool, policy: Option&lt;&amp;LegacySplitPolicy&gt;, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn legacy_set_policy_digest(chain: &amp;ChainDomain, owner: &amp;Address, clear: bool, policy: Option&lt;&amp;LegacySplitPolicy&gt;, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="heartbeat_ping_digest">
 <h3><code>xcr_sdk::heartbeat_ping_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn heartbeat_ping_digest(owner: &amp;Address, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn heartbeat_ping_digest(chain: &amp;ChainDomain, owner: &amp;Address, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="legacy_cancel_claim_digest">
 <h3><code>xcr_sdk::legacy_cancel_claim_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn legacy_cancel_claim_digest(owner: &amp;Address, is_guardian_wots: bool, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn legacy_cancel_claim_digest(chain: &amp;ChainDomain, owner: &amp;Address, is_guardian_wots: bool, epoch: EpochId, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_vault_or_legacy_owner">
 <h3><code>xcr_sdk::sign_vault_or_legacy_owner</code> <span class="chip">fn</span></h3>

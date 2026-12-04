@@ -151,17 +151,17 @@
 </article>
 <article class="ref-item" id="check_key_rotation">
 <h3><code>xcr_sdk::key_rotation::check_key_rotation</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_key_rotation(account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, cert: &amp;KeyRotationCert, seal_epoch: EpochId, limits: &amp;RotationLimits&lt;'_&gt;) -&gt; Result&lt;KeyRecord, KeyRotationError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_key_rotation(chain: &amp;ChainDomain, account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, cert: &amp;KeyRotationCert, seal_epoch: EpochId, limits: &amp;RotationLimits&lt;'_&gt;) -&gt; Result&lt;KeyRecord, KeyRotationError&gt;</code></pre>
 <p>The key record to store when <code>cert</code> runs for <code>account</code> in the seal of epoch <code>seal_epoch</code>.</p>
 </article>
 <article class="ref-item" id="sign_key_rotation">
 <h3><code>xcr_sdk::key_rotation::sign_key_rotation</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_key_rotation(account: &amp;Address, generation: u32, outgoing_seed: &amp;[u8; 32], incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_key_rotation(chain: &amp;ChainDomain, account: &amp;Address, generation: u32, outgoing_seed: &amp;[u8; 32], incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
 <p>Signs a routine rotation of <code>account</code> from the key of <code>outgoing_seed</code> to the key of <code>incoming_seed</code>, as generation <code>generation</code>, for epoch <code>effective_epoch</code>. Both seeds are wallet seeds (<code>crate::keys::pocket_keypair</code>).</p>
 </article>
 <article class="ref-item" id="sign_key_rotation_with_escape">
 <h3><code>xcr_sdk::key_rotation::sign_key_rotation_with_escape</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_key_rotation_with_escape(account: &amp;Address, generation: u32, previous_pubkey: &amp;PublicKey, escape: &amp;ForsStatelessKeypair, incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_key_rotation_with_escape(chain: &amp;ChainDomain, account: &amp;Address, generation: u32, previous_pubkey: &amp;PublicKey, escape: &amp;ForsStatelessKeypair, incoming_seed: &amp;[u8; 32], effective_epoch: EpochId) -&gt; Result&lt;KeyRotationCert, &amp;'static str&gt;</code></pre>
 <p>Signs a rotation of <code>account</code> away from <code>previous_pubkey</code> under the account's escape key, for when the outgoing key can no longer be trusted to sign.</p>
 </article>
 <article class="ref-item" id="escape_keypair">
@@ -171,17 +171,17 @@
 </article>
 <article class="ref-item" id="escape_root_register_digest">
 <h3><code>xcr_sdk::key_rotation::escape_root_register_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn escape_root_register_digest(account: &amp;Address, active_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn escape_root_register_digest(chain: &amp;ChainDomain, account: &amp;Address, active_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
 <p>What the account's active key signs to register its escape root. Also the operation's id.</p>
 </article>
 <article class="ref-item" id="sign_escape_root_register">
 <h3><code>xcr_sdk::key_rotation::sign_escape_root_register</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_escape_root_register(master_seed: &amp;[u8; 32], escape: &amp;ForsStatelessPublicKey, fee: Amount) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_escape_root_register(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], escape: &amp;ForsStatelessPublicKey, fee: Amount) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 <p>Signs registering <code>escape</code> as the escape key of the wallet's own account, which must not have rotated yet: <code>(account, pubkey, tx_id, signature)</code>.</p>
 </article>
 <article class="ref-item" id="check_escape_root_registration">
 <h3><code>xcr_sdk::key_rotation::check_escape_root_registration</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_escape_root_registration(account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
+<pre class="sig"><code>pub fn check_escape_root_registration(chain: &amp;ChainDomain, account: &amp;Address, current_key_record: Option&lt;&amp;KeyRecord&gt;, presented_pubkey: &amp;PublicKey, escape_root: &amp;Hash32, fee: Amount, sig: &amp;[u8]) -&gt; Result&lt;KeyRecord, EscapeRootError&gt;</code></pre>
 <p>The key record to store when <code>account</code> registers <code>escape_root</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>

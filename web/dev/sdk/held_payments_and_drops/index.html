@@ -110,19 +110,19 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="held_payment_create_digest">
 <h3><code>xcr_sdk::held_payment_create_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn held_payment_create_digest(sender: &amp;Address, recipient_address: &amp;Address, amount: Amount, expiry_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn held_payment_create_digest(chain: &amp;ChainDomain, sender: &amp;Address, recipient_address: &amp;Address, amount: Amount, expiry_unix: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_held_payment_create">
 <h3><code>xcr_sdk::sign_held_payment_create</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_held_payment_create(master_seed: &amp;[u8; 32], recipient_address: &amp;Address, amount: Amount, expiry_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_held_payment_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient_address: &amp;Address, amount: Amount, expiry_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="held_payment_claim_digest">
 <h3><code>xcr_sdk::held_payment_claim_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn held_payment_claim_digest(claim_id: &amp;Hash32, actor: &amp;Address) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn held_payment_claim_digest(chain: &amp;ChainDomain, claim_id: &amp;Hash32, actor: &amp;Address) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_held_payment_claim">
 <h3><code>xcr_sdk::sign_held_payment_claim</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_held_payment_claim(master_seed: &amp;[u8; 32], claim_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_held_payment_claim(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], claim_id: &amp;Hash32) -&gt; (Address, PublicKey, Hash32, Vec&lt;u8&gt;)</code></pre>
 </article>
 <article class="ref-item" id="encode_drop_uri">
 <h3><code>xcr_sdk::encode_drop_uri</code> <span class="chip">fn</span></h3>
@@ -139,11 +139,11 @@
 </article>
 <article class="ref-item" id="drop_create_digest">
 <h3><code>xcr_sdk::drop_create_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn drop_create_digest(creator: &amp;Address, each_amount: Amount, max_claims: u16, secret_hash: &amp;Hash32, expiry_unix: u64, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn drop_create_digest(chain: &amp;ChainDomain, creator: &amp;Address, each_amount: Amount, max_claims: u16, secret_hash: &amp;Hash32, expiry_unix: u64, fee: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_drop_create">
 <h3><code>xcr_sdk::sign_drop_create</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_drop_create(master_seed: &amp;[u8; 32], each_amount: Amount, max_claims: u16, drop_secret: [u8; 32], expiry_unix: u64, fee: Amount) -&gt; Result&lt;SignedDrop, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_drop_create(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], each_amount: Amount, max_claims: u16, drop_secret: [u8; 32], expiry_unix: u64, fee: Amount) -&gt; Result&lt;SignedDrop, &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="burn_receipt_digest">
 <h3><code>xcr_sdk::burn_receipt_digest</code> <span class="chip">fn</span></h3>
@@ -151,15 +151,15 @@
 </article>
 <article class="ref-item" id="burn_receipt_signing_digest">
 <h3><code>xcr_sdk::burn_receipt_signing_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn burn_receipt_signing_digest(burn_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn burn_receipt_signing_digest(chain: &amp;ChainDomain, burn_id: &amp;Hash32, fee: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_burn_receipt_with_fee">
 <h3><code>xcr_sdk::sign_burn_receipt_with_fee</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_burn_receipt_with_fee(master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_burn_receipt_with_fee(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="sign_burn_receipt">
 <h3><code>xcr_sdk::sign_burn_receipt</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_burn_receipt(master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_burn_receipt(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: Option&lt;&amp;Hash32&gt;, amount_bits_or_units: u64, memo: &amp;str, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_gift_or_burn_sig">
 <h3><code>xcr_sdk::verify_gift_or_burn_sig</code> <span class="chip">fn</span></h3>

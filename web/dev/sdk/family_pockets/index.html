@@ -145,12 +145,12 @@
 </article>
 <article class="ref-item" id="issue_family_grant">
 <h3><code>xcr_sdk::family_pockets::issue_family_grant</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn issue_family_grant(parent_seed: &amp;[u8; 32], child_key: &amp;PublicKey, cap: Amount, expiry_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;LimitedKeyGrant, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn issue_family_grant(chain: &amp;ChainDomain, parent_seed: &amp;[u8; 32], child_key: &amp;PublicKey, cap: Amount, expiry_unix: u64, entropy: [u8; 32]) -&gt; Result&lt;LimitedKeyGrant, &amp;'static str&gt;</code></pre>
 <p>The parent signs a limited key for the child's key: any recipient, up to <code>cap</code> in total (fees included), until <code>expiry_unix</code>. The returned grant holds no secret.</p>
 </article>
 <article class="ref-item" id="sign_family_spend">
 <h3><code>xcr_sdk::family_pockets::sign_family_spend</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_family_spend(child_seed: &amp;[u8; 32], key: &amp;ChildKey, grant: &amp;LimitedKeyGrant, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_family_spend(chain: &amp;ChainDomain, child_seed: &amp;[u8; 32], key: &amp;ChildKey, grant: &amp;LimitedKeyGrant, recipient: Address, amount: Amount, spend_salt: [u8; 16]) -&gt; Result&lt;(Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>The child signs a payment from the Family Pocket. Returns <code>(spend_id, signature)</code> for <code>ExecuteLimitedKey</code>.</p>
 </article>
 <h2 id="constants">Constants</h2>

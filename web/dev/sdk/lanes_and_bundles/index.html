@@ -126,20 +126,20 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="parallel_lane_pay_digest">
 <h3><code>xcr_sdk::parallel_lane_pay_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn parallel_lane_pay_digest(sender: &amp;Address, recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn parallel_lane_pay_digest(chain: &amp;ChainDomain, sender: &amp;Address, recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_parallel_lane_pay">
 <h3><code>xcr_sdk::sign_parallel_lane_pay</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_parallel_lane_pay(master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_parallel_lane_pay(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="parallel_lane_pay_v2_digest">
 <h3><code>xcr_sdk::parallel_lane_pay_v2_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn parallel_lane_pay_v2_digest(sender: &amp;Address, recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn parallel_lane_pay_v2_digest(chain: &amp;ChainDomain, sender: &amp;Address, recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Hash32</code></pre>
 <p>What the sender signs for a lane payment that cannot be made before a given time. It is also the payment's id.</p>
 </article>
 <article class="ref-item" id="sign_parallel_lane_pay_v2">
 <h3><code>xcr_sdk::sign_parallel_lane_pay_v2</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_parallel_lane_pay_v2(master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_parallel_lane_pay_v2(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, lane_id: u32, lane_seq: u64, amount: Amount, fee: Amount, not_before_unix: u64) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs a lane payment that no node accepts before <code>not_before_unix</code>: <code>(sender, pubkey, tx_id, signature)</code>.</p>
 </article>
 <article class="ref-item" id="check_lane_pay_not_before">
@@ -154,12 +154,12 @@
 </article>
 <article class="ref-item" id="lane_advance_digest">
 <h3><code>xcr_sdk::lane_advance_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn lane_advance_digest(sender: &amp;Address, lane_id: u32, new_seq: u64, fee: Amount) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn lane_advance_digest(chain: &amp;ChainDomain, sender: &amp;Address, lane_id: u32, new_seq: u64, fee: Amount) -&gt; Hash32</code></pre>
 <p>What the Pocket's owner signs to move a lane forward to <code>new_seq</code> without paying anyone. It is also the operation's id.</p>
 </article>
 <article class="ref-item" id="sign_lane_advance">
 <h3><code>xcr_sdk::sign_lane_advance</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_lane_advance(master_seed: &amp;[u8; 32], lane_id: u32, new_seq: u64, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_lane_advance(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], lane_id: u32, new_seq: u64, fee: Amount) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 <p>Signs moving lane <code>lane_id</code> forward to <code>new_seq</code>: <code>(sender, pubkey, tx_id, signature)</code>.</p>
 </article>
 <article class="ref-item" id="check_lane_advance">
@@ -177,11 +177,11 @@
 </article>
 <article class="ref-item" id="bundle_digest">
 <h3><code>xcr_sdk::bundle_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn bundle_digest(sender: &amp;Address, ops_bytes: &amp;[u8], max_xcr_debit: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn bundle_digest(chain: &amp;ChainDomain, sender: &amp;Address, ops_bytes: &amp;[u8], max_xcr_debit: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_bundle">
 <h3><code>xcr_sdk::sign_bundle</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_bundle(master_seed: &amp;[u8; 32], ops: &amp;[BundleOp], max_xcr_debit: Amount, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_bundle(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], ops: &amp;[BundleOp], max_xcr_debit: Amount, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;SignedBundle, &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_bundle_or_lane_sig">
 <h3><code>xcr_sdk::verify_bundle_or_lane_sig</code> <span class="chip">fn</span></h3>

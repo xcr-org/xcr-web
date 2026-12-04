@@ -103,19 +103,19 @@
 </article>
 <article class="ref-item" id="price_report_digest">
 <h3><code>xcr_sdk::price_report_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn price_report_digest(reporter: &amp;Address, feed_id: &amp;str, price_micros: u64, timestamp_unix: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn price_report_digest(chain: &amp;ChainDomain, reporter: &amp;Address, feed_id: &amp;str, price_micros: u64, timestamp_unix: u64) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_price_report">
 <h3><code>xcr_sdk::sign_price_report</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_price_report(master_seed: &amp;[u8; 32], feed_id: &amp;str, price_micros: u64, timestamp_unix: u64) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_price_report(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], feed_id: &amp;str, price_micros: u64, timestamp_unix: u64) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="local_currency_pay_digest">
 <h3><code>xcr_sdk::local_currency_pay_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn local_currency_pay_digest(payer: &amp;Address, recipient: &amp;Address, feed_id: &amp;str, fiat_cents: u64, max_xcr_spend: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn local_currency_pay_digest(chain: &amp;ChainDomain, payer: &amp;Address, recipient: &amp;Address, feed_id: &amp;str, fiat_cents: u64, max_xcr_spend: Amount, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_local_currency_payment">
 <h3><code>xcr_sdk::sign_local_currency_payment</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_local_currency_payment(master_seed: &amp;[u8; 32], recipient: &amp;Address, feed_id: &amp;str, fiat_cents: u64, max_xcr_spend: Amount, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_local_currency_payment(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], recipient: &amp;Address, feed_id: &amp;str, fiat_cents: u64, max_xcr_spend: Amount, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_price_sig">
 <h3><code>xcr_sdk::verify_price_sig</code> <span class="chip">fn</span></h3>

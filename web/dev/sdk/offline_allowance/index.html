@@ -100,7 +100,7 @@
 <li><code>pub fee: Amount</code><br><span class="muted">The network fee paid to set it aside.</span></li>
 <li><code>pub salt: [u8; 16]</code></li>
 <li><code>pub const ENCODED_LEN: usize</code></li>
-<li><code>pub fn id(&amp;self) -&gt; Hash32</code><br><span class="muted">The allowance's id: a commitment to every term.</span></li>
+<li><code>pub fn id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code><br><span class="muted">The allowance's id: a commitment to every term.</span></li>
 <li><code>pub const fn claims_until_unix(&amp;self) -&gt; u64</code><br><span class="muted">Until when the network accepts this allowance's payments.</span></li>
 <li><code>pub const fn closes_from_unix(&amp;self) -&gt; u64</code><br><span class="muted">From when anyone may close it, returning what's left to the payer.</span></li>
 <li><code>pub fn encode_into(&amp;self, out: &amp;mut Vec&lt;u8&gt;)</code></li>
@@ -119,12 +119,12 @@
 <li><code>pub recipient: Address</code></li>
 <li><code>pub made_unix: u64</code><br><span class="muted">When the payer's phone signed it, by its own clock (shown, never trusted).</span></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code><br><span class="muted">The owner's signature on <code>OfflinePayment::payment_id</code>, with its key bundle so it checks with no network.</span></li>
-<li><code>pub fn allowance_id(&amp;self) -&gt; Hash32</code></li>
-<li><code>pub fn payment_id(&amp;self) -&gt; Hash32</code><br><span class="muted">The payment's id, which the owner signs. It commits to the allowance's terms too.</span></li>
+<li><code>pub fn allowance_id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code></li>
+<li><code>pub fn payment_id(&amp;self, chain: &amp;ChainDomain) -&gt; Hash32</code><br><span class="muted">The payment's id, which the owner signs. It commits to the allowance's terms too.</span></li>
 <li><code>pub fn slice_end(&amp;self) -&gt; Option&lt;Amount&gt;</code><br><span class="muted">End of the slice, <code>None</code> on overflow.</span></li>
 <li><code>pub fn is_within_allowance(&amp;self) -&gt; bool</code><br><span class="muted">The slice fits inside the allowance and the counter is in range.</span></li>
-<li><code>pub fn verify_signature(&amp;self) -&gt; bool</code><br><span class="muted">Whether the owner signed this payment.</span></li>
-<li><code>pub fn conflicts_with(&amp;self, other: &amp;Self) -&gt; bool</code><br><span class="muted">Two different payments from one allowance conflict when they share a counter or their slices overlap: the payer signed the same money twice.</span></li>
+<li><code>pub fn verify_signature(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">Whether the owner signed this payment.</span></li>
+<li><code>pub fn conflicts_with(&amp;self, chain: &amp;ChainDomain, other: &amp;Self) -&gt; bool</code><br><span class="muted">Two different payments from one allowance conflict when they share a counter or their slices overlap: the payer signed the same money twice.</span></li>
 <li><code>pub fn encode(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn decode(bytes: &amp;[u8]) -&gt; Option&lt;Self&gt;</code></li>
 <li><code>pub fn to_text(&amp;self) -&gt; String</code><br><span class="muted"><code>xcroffline1_&lt;url-safe base64&gt;</code>: about 7,400 characters, shown as a sequence of QR codes (<code>crate::text_parts</code>).</span></li>
@@ -150,17 +150,17 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="sign_allowance_open">
 <h3><code>xcr_sdk::offline_allowance::sign_allowance_open</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_allowance_open(master_seed: &amp;[u8; 32], amount: Amount, pay_until_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; (OfflineAllowanceTerms, Vec&lt;u8&gt;)</code></pre>
+<pre class="sig"><code>pub fn sign_allowance_open(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], amount: Amount, pay_until_unix: u64, fee: Amount, salt: [u8; 16]) -&gt; (OfflineAllowanceTerms, Vec&lt;u8&gt;)</code></pre>
 <p>Builds and signs the terms of a new allowance from this wallet. The owner signs the id.</p>
 </article>
 <article class="ref-item" id="verify_allowance_open">
 <h3><code>xcr_sdk::offline_allowance::verify_allowance_open</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn verify_allowance_open(terms: &amp;OfflineAllowanceTerms, sig: &amp;[u8]) -&gt; bool</code></pre>
+<pre class="sig"><code>pub fn verify_allowance_open(chain: &amp;ChainDomain, terms: &amp;OfflineAllowanceTerms, sig: &amp;[u8]) -&gt; bool</code></pre>
 <p>Whether <code>sig</code> is the owner's signature on these terms.</p>
 </article>
 <article class="ref-item" id="offline_payment_digest">
 <h3><code>xcr_sdk::offline_allowance::offline_payment_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn offline_payment_digest(allowance_id: &amp;Hash32, counter: u32, slice_start: Amount, amount: Amount, recipient: &amp;Address, made_unix: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn offline_payment_digest(chain: &amp;ChainDomain, allowance_id: &amp;Hash32, counter: u32, slice_start: Amount, amount: Amount, recipient: &amp;Address, made_unix: u64) -&gt; Hash32</code></pre>
 <p>What the owner signs for one offline payment.</p>
 </article>
 <article class="ref-item" id="slices_conflict">
@@ -170,12 +170,12 @@
 </article>
 <article class="ref-item" id="sign_offline_payment">
 <h3><code>xcr_sdk::offline_allowance::sign_offline_payment</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_offline_payment(master_seed: &amp;[u8; 32], terms: &amp;OfflineAllowanceTerms, counter: u32, slice_start: Amount, amount: Amount, recipient: &amp;Address, made_unix: u64) -&gt; Result&lt;OfflinePayment, &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_offline_payment(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], terms: &amp;OfflineAllowanceTerms, counter: u32, slice_start: Amount, amount: Amount, recipient: &amp;Address, made_unix: u64) -&gt; Result&lt;OfflinePayment, &amp;'static str&gt;</code></pre>
 <p>Signs the next payment from an allowance this wallet owns. The caller supplies the counter and slice start from its own record of the allowance and must save the new position before showing the payment, so a crash can never make the wallet sign the same slice twice.</p>
 </article>
 <article class="ref-item" id="check_offline_payment">
 <h3><code>xcr_sdk::offline_allowance::check_offline_payment</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn check_offline_payment(p: &amp;OfflinePayment, me: &amp;Address, now_unix: u64, network_cap: Amount, my_limit: Option&lt;Amount&gt;, already_held: &amp;[OfflinePayment]) -&gt; Result&lt;(), OfflineRefusal&gt;</code></pre>
+<pre class="sig"><code>pub fn check_offline_payment(chain: &amp;ChainDomain, p: &amp;OfflinePayment, me: &amp;Address, now_unix: u64, network_cap: Amount, my_limit: Option&lt;Amount&gt;, already_held: &amp;[OfflinePayment]) -&gt; Result&lt;(), OfflineRefusal&gt;</code></pre>
 <p>Everything a receiver can check with no network: the payer's signature, that it pays this wallet, that it fits inside an allowance the network would accept, that the allowance is still in its paying window, that it's within this phone's own offline limit, and that it doesn't reuse money from a payment this phone already holds from the same allowance.</p>
 </article>
 <h2 id="constants">Constants</h2>

@@ -132,19 +132,19 @@
 </article>
 <article class="ref-item" id="pool_liquidity_digest">
 <h3><code>xcr_sdk::pool_liquidity_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn pool_liquidity_digest(is_remove: bool, provider: &amp;Address, asset_id: &amp;Hash32, xcr_amount: Amount, asset_units_or_lp_shares: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn pool_liquidity_digest(chain: &amp;ChainDomain, is_remove: bool, provider: &amp;Address, asset_id: &amp;Hash32, xcr_amount: Amount, asset_units_or_lp_shares: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_pool_liquidity">
 <h3><code>xcr_sdk::sign_pool_liquidity</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_pool_liquidity(master_seed: &amp;[u8; 32], is_remove: bool, asset_id: &amp;Hash32, xcr_amount: Amount, asset_units_or_lp_shares: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_pool_liquidity(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], is_remove: bool, asset_id: &amp;Hash32, xcr_amount: Amount, asset_units_or_lp_shares: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="best_price_swap_digest">
 <h3><code>xcr_sdk::best_price_swap_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn best_price_swap_digest(trader: &amp;Address, asset_id: &amp;Hash32, is_buy_asset: bool, amount_in_bits_or_units: u64, min_out_units_or_bits: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn best_price_swap_digest(chain: &amp;ChainDomain, trader: &amp;Address, asset_id: &amp;Hash32, is_buy_asset: bool, amount_in_bits_or_units: u64, min_out_units_or_bits: u64, fee: Amount, salt: &amp;[u8; 16]) -&gt; Hash32</code></pre>
 </article>
 <article class="ref-item" id="sign_best_price_swap">
 <h3><code>xcr_sdk::sign_best_price_swap</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_best_price_swap(master_seed: &amp;[u8; 32], asset_id: &amp;Hash32, is_buy_asset: bool, amount_in_bits_or_units: u64, min_out_units_or_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
+<pre class="sig"><code>pub fn sign_best_price_swap(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], asset_id: &amp;Hash32, is_buy_asset: bool, amount_in_bits_or_units: u64, min_out_units_or_bits: u64, fee: Amount, salt: [u8; 16]) -&gt; Result&lt;(Address, PublicKey, Hash32, Vec&lt;u8&gt;), &amp;'static str&gt;</code></pre>
 </article>
 <article class="ref-item" id="verify_pool_sig">
 <h3><code>xcr_sdk::verify_pool_sig</code> <span class="chip">fn</span></h3>

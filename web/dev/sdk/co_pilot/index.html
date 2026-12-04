@@ -296,8 +296,8 @@
 <li><code>pub sender_pubkey: PublicKey</code></li>
 <li><code>pub sig: Vec&lt;u8&gt;</code></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub fn sign(owner_seed: &amp;[u8; 32], send_id: &amp;Hash32) -&gt; Self</code><br><span class="muted">The owner signs the cancel of <code>send_id</code>.</span></li>
-<li><code>pub fn verify(&amp;self) -&gt; bool</code><br><span class="muted">True if the code is the sender's own signature over the cancel of <code>send_id</code>: what a node checks before it cancels.</span></li>
+<li><code>pub fn sign(chain: &amp;ChainDomain, owner_seed: &amp;[u8; 32], send_id: &amp;Hash32) -&gt; Self</code><br><span class="muted">The owner signs the cancel of <code>send_id</code>.</span></li>
+<li><code>pub fn verify(&amp;self, chain: &amp;ChainDomain) -&gt; bool</code><br><span class="muted">True if the code is the sender's own signature over the cancel of <code>send_id</code>: what a node checks before it cancels.</span></li>
 <li><code>pub fn to_code(&amp;self) -&gt; String</code></li>
 <li><code>pub fn parse(code: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
 </ul></details>

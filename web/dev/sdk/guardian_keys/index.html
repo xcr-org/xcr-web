@@ -162,12 +162,12 @@
 <h2 id="functions">Functions</h2>
 <article class="ref-item" id="guardian_register_digest">
 <h3><code>xcr_sdk::guardian_keys::guardian_register_digest</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn guardian_register_digest(owner: &amp;Address, generation: u32, new_root: &amp;Hash32, active_from_unix: u64) -&gt; Hash32</code></pre>
+<pre class="sig"><code>pub fn guardian_register_digest(chain: &amp;ChainDomain, owner: &amp;Address, generation: u32, new_root: &amp;Hash32, active_from_unix: u64) -&gt; Hash32</code></pre>
 <p>What the account key signs to register a guardian key. Also the registration's id.</p>
 </article>
 <article class="ref-item" id="sign_guardian_registration">
 <h3><code>xcr_sdk::guardian_keys::sign_guardian_registration</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn sign_guardian_registration(master_seed: &amp;[u8; 32], generation: u32, new_root: Hash32, active_from_unix: u64) -&gt; SignedGuardianRegistration</code></pre>
+<pre class="sig"><code>pub fn sign_guardian_registration(chain: &amp;ChainDomain, master_seed: &amp;[u8; 32], generation: u32, new_root: Hash32, active_from_unix: u64) -&gt; SignedGuardianRegistration</code></pre>
 <p>Signs a registration of <code>new_root</code> with the account key derived from <code>master_seed</code>.</p>
 </article>
 <article class="ref-item" id="verify_guardian_registration_sig">

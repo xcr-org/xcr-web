@@ -148,7 +148,7 @@
 <li><code>pub assets: Vec&lt;AssetClaim&gt;</code></li>
 <li><code>pub surplus_proof: Vec&lt;u8&gt;</code><br><span class="muted">Bulletproof that <code>assets − liabilities</code> is in <code>[0, 2^64)</code>.</span></li>
 <li><code>pub fn challenge(label: &amp;str, as_of_unix: u64, root: &amp;Hash32, asset_total: Amount) -&gt; String</code><br><span class="muted">The text each pocket signs. It names the report, its liability root and the asset total, so an ownership proof only ever vouches for this one report.</span></li>
-<li><code>pub fn build(set: &amp;LiabilitySet, wallets: &amp;[([u8; 32], Amount)], entropy: [u8; 32]) -&gt; Result&lt;Self, ReservesError&gt;</code><br><span class="muted">Signs the asset side with each wallet seed and proves the surplus. <code>wallets</code> pairs a seed with its pocket's current balance. Fails with <code>ReservesError::Short</code> when the pockets hold less than customers are owed.</span></li>
+<li><code>pub fn build(chain: &amp;ChainDomain, set: &amp;LiabilitySet, wallets: &amp;[([u8; 32], Amount)], entropy: [u8; 32]) -&gt; Result&lt;Self, ReservesError&gt;</code><br><span class="muted">Signs the asset side with each wallet seed and proves the surplus. <code>wallets</code> pairs a seed with its pocket's current balance. Fails with <code>ReservesError::Short</code> when the pockets hold less than customers are owed.</span></li>
 <li><code>pub fn asset_total(&amp;self) -&gt; Option&lt;Amount&gt;</code><br><span class="muted">What the report counts as held.</span></li>
 <li><code>pub fn to_bytes(&amp;self) -&gt; Vec&lt;u8&gt;</code></li>
 <li><code>pub fn from_bytes(raw: &amp;[u8]) -&gt; Result&lt;Self, ReservesError&gt;</code></li>
@@ -213,7 +213,7 @@
 </article>
 <article class="ref-item" id="verify_reserves">
 <h3><code>xcr_sdk::reserves::verify_reserves</code> <span class="chip">fn</span></h3>
-<pre class="sig"><code>pub fn verify_reserves(report: &amp;ReservesReport, balance_now: &amp;mut dyn FnMut(&amp;Address) -&gt; Result&lt;Amount, String&gt;) -&gt; Result&lt;ReservesSummary, ReservesError&gt;</code></pre>
+<pre class="sig"><code>pub fn verify_reserves(chain: &amp;ChainDomain, report: &amp;ReservesReport, balance_now: &amp;mut dyn FnMut(&amp;Address) -&gt; Result&lt;Amount, String&gt;) -&gt; Result&lt;ReservesSummary, ReservesError&gt;</code></pre>
 <p>Checks a whole report: every customer balance is a valid non-negative amount, the tree adds up, each pocket's owner signed this report, each pocket still holds at least what was counted (read through <code>balance_now</code>), and the pockets cover the hidden total owed.</p>
 </article>
 <article class="ref-item" id="check_entry">
