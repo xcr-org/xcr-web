@@ -468,6 +468,8 @@ math[display="block"] { font-size: 1.15em; }
 .trust { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-5); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .trust h3 { margin: 0 0 var(--space-1); font-size: 1rem; }
 .trust p { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
+/* Four across, each card is narrow: the icon sits above the words so lines stay a readable length. */
+@media (min-width: 1000px) { .trust { flex-direction: column; gap: var(--space-4); } }
 
 /* Two paths */
 .paths { display: grid; gap: var(--space-4); }

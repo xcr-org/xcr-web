@@ -319,3 +319,6 @@ pre { box-shadow: var(--shadow-card); }
 @media (max-width: 599px) {
   .dgm-art, .hero-figure { padding: 0; background: none; box-shadow: none; }
 }
+
+/* Header controls in the same order as the other three sites: theme, primary action, menu. */
+.header-actions .mobile-nav { order: 3; }
