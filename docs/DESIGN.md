@@ -130,14 +130,14 @@ Built once in `xcr-ui` and once in `web/shared/credits.css`; screens use these i
 | **Stat tile** | Label, value, optional change with arrow and words, optional sparkline; a tinted icon tile on the right. For desktop overview rows and the network site. |
 | **Card** | `surface`, radius 14, padding 16, optional header with title and one text action ("See all"). |
 | **List row** | Leading avatar or icon tile, title and subtitle, trailing value and status chip. The whole row is the target; a chevron only when it opens a new screen. |
-| **Activity row** | Direction icon + words ("Received from @sam", "Swap XCR → USDC"), time, signed amount, status chip when not final. Grouped by day. |
+| **Activity row** | Direction icon + words ("Received from @sam", "Swap XCR → USDC"), time, signed amount, status chip when not final. Grouped by day. A swap signs its XCR side ("Swapped XCR for 196 USDX", −100.00 XCR). When the app can't tell which way an amount went, the amount stays in the words and no unsigned figure is shown. |
 | **Buttons** | Primary (filled), Secondary (tinted), Tertiary (text), Destructive (danger outline, filled only inside its own confirmation). Height 48 on phones and 40 on desktop; the compact size is 40 on phones and 32 on desktop. One primary per screen. |
 | **Segmented control** | Pill track for 2–4 peer views (Swap / Orders / Other coins / Cash; Week / Month / Year). |
-| **Inputs** | Label above, helper or error below, never placeholder-only. Amount input: big number, currency switch (XCR ⇄ fiat), "Max" chip, available balance under it. Recipient input: paste, scan, contacts; recognises `@handles`, addresses and payment requests. |
+| **Inputs** | Label above, helper or error below, never placeholder-only. Amount input: big number, currency switch (XCR ⇄ fiat), "Max" chip, available balance under it. Recipient input: paste, scan, contacts; recognises `@handles`, addresses and payment requests. Price room (how far a price may move before a trade is refused) is one set everywhere a trade happens, swaps, converting payments and bundles: 0.5%, 1% or 3%, 1% to start. |
 | **Review sheet** | Bottom sheet on phones (drag handle, medium and full detents), centred dialog on desktop. Plain-language summary, full address in groups, fee, total, "first time paying this address" note, hold-to-confirm or biometric on phones. |
 | **Status chip** | Soft-tinted, icon + word: Pending, Confirmed, Held, Cancelled, Failed, Expires in 2 h. |
 | **Banners** | Inline, inside the card they're about. Info, warning and danger variants, each with one action. |
-| **Snackbar / toast** | Result of an action, 4 s, above the tab bar, with Undo where an undo exists (e.g. cancellable sends). |
+| **Snackbar / toast** | Result of an action, 4 s, above the tab bar, with Undo where an undo exists (e.g. cancellable sends). It says what happened and what happens next in plain words, with no emoji; developer text from the node is rewritten before it is shown. |
 | **Empty state** | Small illustration, one sentence on what goes here, one action. |
 | **Loading** | Skeletons in the shape of the content; a spinner with words only while signing or proving. |
 | **Steps** | For multi-step flows (cash trades, recovery setup, cross-chain swaps): a numbered stepper with the current step, what happens next and who acts. |
@@ -179,6 +179,7 @@ Same rules, adapted for a pointer, a keyboard and a large window. The layout tak
 - **Keyboard:** every action reachable by keyboard with a visible focus ring; Enter submits, Escape closes, shortcuts listed in the command palette.
 - **Hover:** hover states on everything clickable; tooltips on icon-only controls; tables have sticky headers and sortable columns.
 - **Width:** text held to about 72 characters; forms to 560 px.
+- **Short windows:** every sidebar destination stays in view without scrolling down to 960 × 600. Below the usual height the rows tighten to 32 px, and at the smallest a hairline stands in for each group title. A row reached by keyboard scrolls into view.
 
 ## 10. Websites
 
