@@ -159,6 +159,13 @@
 .empty h3 { margin: var(--space-2) 0 0; font-size: 1.0625rem; }
 .empty p { margin: 0; color: var(--text-muted); }
 
+/* ---------- Countdown ---------- */
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+.countdown > div { background: var(--surface-sunken); border-radius: var(--radius-control); padding: var(--space-3) var(--space-2); text-align: center; }
+.countdown dd { margin: 0; font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.countdown dt { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+.countdown > div { display: flex; flex-direction: column-reverse; }
+
 /* ---------- Steps (upgrade signalling) ---------- */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: var(--space-3); }
 .steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-3); align-items: start; }

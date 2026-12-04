@@ -46,8 +46,9 @@ offline.
 The releases page is updated by hand with each release: copy the checksums from the release's
 `.sha256` files.
 
-The home and explorer pages show no launch date or countdown: mainnet opens when the network is
-ready. The snapshot's `mainnet_genesis_utc` (the genesis time currently in the code, to be set to the
-real launch moment in the launch release) is not shown.
+The countdown on the home and explorer pages runs to mainnet's official opening time, read from
+`mainnet_genesis_utc` in the snapshot (`assets/ui.js`, `startCountdown`): 1 January 2027 at 00:00
+UTC. Mainnet opens earlier if the network is ready. Once that time has passed, the countdown is
+replaced by "Mainnet opens when the network is ready."
 
 Icons in `assets/icons.svg` are from [Phosphor](https://github.com/phosphor-icons/core) (MIT).

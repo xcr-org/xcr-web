@@ -253,9 +253,14 @@
 
         <div class="grid">
           <section class="card" aria-labelledby="mainnet-title">
-            <div class="card-head"><h3 id="mainnet-title">Mainnet</h3></div>
-            <p class="muted">Mainnet hasn't opened yet: the practice network runs today, where Credits have no value. Mainnet opens when the network is ready; the date will be announced.</p>
-            <p class="data-note mt-4">Credits Desktop can move to mainnet by itself when it opens, if you chose that during setup. On a phone you switch in Settings. Practice balances don't carry over.</p>
+            <div class="card-head"><h3 id="mainnet-title">Mainnet launch</h3></div>
+            <dl class="countdown" data-countdown aria-describedby="genesis-note">
+              <div><dt>days</dt><dd data-live="cd-days">–</dd></div>
+              <div><dt>hours</dt><dd data-live="cd-hours">–</dd></div>
+              <div><dt>minutes</dt><dd data-live="cd-minutes">–</dd></div>
+              <div><dt>seconds</dt><dd data-live="cd-seconds">–</dd></div>
+            </dl>
+            <p class="data-note mt-4" id="genesis-note"><span data-live="genesis-line">Mainnet opens on <span data-live="genesis">1 January 2027 at 00:00 UTC</span>, or earlier if the network is ready.</span> Credits Desktop can move to mainnet by itself when it opens, if you chose that during setup. On a phone you switch in Settings. Practice balances don't carry over.</p>
           </section>
         </div>
       </div>

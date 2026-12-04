@@ -54,10 +54,12 @@ function normalise(d) {
   const online = d.network_online === true;
   const stateRoot = isHex64(d.canonical_state_root) ? d.canonical_state_root.toLowerCase() : null;
   const generatedAt = new Date(d.generated_unix * 1000);
+  const genesis = typeof d.mainnet_genesis_utc === "string" ? Date.parse(d.mainnet_genesis_utc) : NaN;
   return {
     generatedAt,
     ageSeconds: Math.max(0, (Date.now() - generatedAt.getTime()) / 1000),
     network: typeof d.network === "string" ? d.network.slice(0, 64) : "",
+    mainnetGenesis: Number.isNaN(genesis) ? new Date("2027-01-01T00:00:00Z") : new Date(genesis),
     online,
     synced: d.consensus_synced === true,
     epoch: online ? count(d.epoch) : null,
