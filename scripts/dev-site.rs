@@ -372,7 +372,7 @@ const CLI_DOCS: &[(&str, &str, &str, bool)] = &[
     ("agent-key", "keys", "Issues a scoped limited key (<code>xcrlimitkey1_…</code>) for an AI agent or MCP tool server, capped to <code>--amount</code> (default 5.00 XCR) and an optional single recipient (<code>--to</code>).", false),
     ("release-keygen", "maint", "Makes a release-signing key in the wallet file. For maintainers.", false),
     ("release-sign", "maint", "Signs a desktop update manifest. For maintainers.", false),
-    ("release-archives-sign", "maint", "Signs the archives of a release for a channel (<code>--tag</code>, <code>--channel</code>, <code>--archive &lt;target&gt; &lt;file&gt;</code>, optional multisig <code>--policy</code>). For maintainers.", false),
+    ("release-archives-sign", "maint", "Signs the archive manifest (<code>XCR_ARCHIVES_V1</code>) of a node and CLI release: each archive's name and SHA-256, the tag and the channel (<code>--tag</code>, <code>--channel</code>, one <code>--archive &lt;target&gt; &lt;file&gt;</code> per archive). The install scripts check it before they unpack anything. With <code>--policy</code> it adds only the classical signature, for <code>release-cosign</code>. For maintainers.", false),
     ("release-authority", "maint", "Prints the release-signing key and the quantum-safe release key this build accepts updates from.", false),
     ("release-policy", "maint", "Makes the <code>xcrmsig1_…</code> policy of a <code>k</code>-of-<code>n</code> release authority (<code>--threshold</code>, <code>--members</code>) and prints the quantum-safe key to pin for it. For maintainers.", false),
     ("release-cosign", "maint", "Adds one member's quantum-safe signature share to a release manifest signed under a <code>k</code>-of-<code>n</code> policy (<code>--policy</code>, <code>--manifest</code>). For maintainers.", false),
@@ -1050,6 +1050,9 @@ fn value_hint(flag: &str, var: &str) -> &'static str {
         | "lane_id" | "param_value" | "fiat_cents" | "inactivity_epochs" | "grace_epochs"
         | "deeds_recipient_index" | "protocol_version_arg" | "required_by_epoch_arg" => "number",
         "target_arg" => "platform",
+        "release_tag" => "tag",
+        "release_channel" => "channel",
+        "release_archives" => "target> <file",
         _ => "text",
     }
 }
