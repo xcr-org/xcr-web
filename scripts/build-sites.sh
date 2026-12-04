@@ -66,6 +66,20 @@ for site in "${sites[@]}"; do
   Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 EOF
 
+  # Where to report a vulnerability (RFC 9116), on every site: the same private channel that
+  # xcr-core's docs/SECURITY.md names. "Expires" is required and must be under a year away, so it
+  # is set from the build date; every push rebuilds the sites.
+  mkdir -p "$dst/.well-known"
+  expires="$(date -u -d '+365 days' '+%Y-%m-%dT00:00:00Z' 2>/dev/null || date -u -v+365d '+%Y-%m-%dT00:00:00Z')"
+  cat > "$dst/.well-known/security.txt" <<EOF
+# Please report a suspected vulnerability privately, not in a public issue.
+Contact: https://github.com/xcr-org/xcr-core/security/advisories/new
+Policy: https://github.com/xcr-org/xcr-core/blob/main/docs/SECURITY.md#5-reporting-a-security-issue
+Expires: $expires
+Preferred-Languages: en
+Canonical: https://xcr-credits.$site/.well-known/security.txt
+EOF
+
   # Every internal link must resolve inside the built site, the way a browser resolves it on the
   # live domain: relative to the page's URL, with ".." stopping at the site root (so the
   # "../shared/" the pages use in the repository becomes /shared/).
