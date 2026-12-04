@@ -33,7 +33,7 @@ nav: download
             <p>One file, no installer: save it and open it. It updates itself and checks every update&#39;s signatures and checksum first.</p>
             <p class="needs">{{i:desktop}}Windows 10 or 11, 64-bit (x86-64)</p>
             <div class="install">
-              <p class="install-label">Or install with Start menu shortcuts, in PowerShell:</p>
+              <p class="install-label">Or install with Start menu shortcuts and the <code>xcr-cli</code> command line tool, in PowerShell:</p>
               <pre class="cmd"><code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></pre>
             </div>
             <div class="actions">
@@ -66,7 +66,7 @@ nav: download
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>Linux</h3>
-            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against the release&#39;s checksums first.</p>
+            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against the release&#39;s checksums first, and adds the <code>xcr-cli</code> command line tool.</p>
             <p class="needs">{{i:desktop}}Linux x86-64, X11 or Wayland</p>
             <div class="install">
               <p class="install-label">Or install from a terminal:</p>
@@ -137,7 +137,7 @@ nav: download
             <p>Each release has a manifest signed offline with two release keys: a classical one and a quantum-resistant one. Credits Desktop installs an update only if both signatures are valid, the build is newer than its own, and the file's SHA-256 is the one the manifest signs.</p>
             <p class="mb-0">The classical release public key built into the apps is:</p>
             <code class="hash cmd">5209f3b3 72912a03 d185bfa8 c0523bd3 8dc09d5c 7b62a735 74ae380f a0f79902</code>
-            <p>To check a manifest and a download yourself, use <code>xcr-cli</code> (from <a href="https://xcr-credits.dev/quick-start/">xcr-credits.dev</a>):</p>
+            <p>To check a manifest and a download yourself, use <code>xcr-cli</code> (installed with Credits Desktop, or from <a href="https://xcr-credits.dev/quick-start/">xcr-credits.dev</a>):</p>
             <pre class="cmd"><code>xcr-cli release-verify desktop-update.manifest .\xcr-desktop-windows-x86_64.exe</code></pre>
             <p>If you use the GitHub CLI, <code>gh attestation verify &lt;file&gt; --repo xcr-org/xcr-desktop</code> also shows that the file was built by the project's release workflow from the tagged source.</p>
             <h3 class="mt-8">Windows says "Windows protected your PC"</h3>
@@ -164,7 +164,7 @@ nav: download
           <a class="card feature-card" href="https://xcr-credits.dev/">
             <span class="icon-tile">{{i:terminal-window}}</span>
             <h3>Command-line tools and nodes</h3>
-            <p>Developers and node operators: the CLI, the SDK and running a node are on xcr-credits.dev.</p>
+            <p>Credits Desktop installs the <code>xcr-cli</code> command line tool and keeps it up to date. Its guide, the SDK and running a node are on xcr-credits.dev.</p>
             <span class="more">xcr-credits.dev {{i:arrow-right}}</span>
           </a>
         </div>
