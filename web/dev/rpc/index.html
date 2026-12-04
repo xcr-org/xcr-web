@@ -207,7 +207,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
 <thead><tr><th scope="col">Tag</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead>
 <tbody>
 <tr id="req-GetStatus"><td class="num">1</td><td><code>GetStatus</code></td><td>–</td></tr>
-<tr id="req-RegisterPocket"><td class="num">2</td><td><code>RegisterPocket</code></td><td><code>address: Address</code> <code>public_key: PublicKey</code> <code>grant_from_miner: Amount</code> <code>daily_limit: Amount</code></td></tr>
+<tr id="req-RegisterPocket"><td class="num">2</td><td><code>RegisterPocket</code><br><span class="muted">Opens the Pocket of <code>public_key</code>, signed by that key over the address, the daily limit, the starting grant and the network (<code>xcr_contracts::pocket_registration</code>).</span></td><td><code>address: Address</code> <code>public_key: PublicKey</code> <code>grant_from_miner: Amount</code> <code>daily_limit: Amount</code> <code>signature: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-GetPocket"><td class="num">3</td><td><code>GetPocket</code></td><td><code>address: Address</code></td></tr>
 <tr id="req-SubmitBulletproofFastPay"><td class="num">4</td><td><code>SubmitBulletproofFastPay</code></td><td><code>tx: Transaction</code> <code>value_commitment: [u8; 32]</code> <code>bulletproof_672: Vec&lt;u8&gt;</code></td></tr>
 <tr id="req-GetLightAccountProof"><td class="num">6</td><td><code>GetLightAccountProof</code></td><td><code>address: Address</code></td></tr>
