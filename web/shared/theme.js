@@ -167,7 +167,9 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
 
-      var centerHalf = Math.min(620, w * 0.38);
+      var centerHalf = Math.min(600, w * 0.5); // half the content column (--content-max)
+      // On phones there are no gutters, so the whole field stays quiet.
+      var quiet = w < 720 ? 0.24 : 0.30;
       var midX = w * 0.5;
       var scrollPx = reducedMotion ? 0 : smoothScrollY;
 
@@ -204,7 +206,11 @@
 
         var x = c * COL_W + COL_W * 0.5;
         var distFromCenter = Math.abs(x - midX);
-        var gutterBoost = distFromCenter > centerHalf ? 1.0 : 0.60;
+        // Full strength in the page gutters, easing down to a quiet backdrop behind the text
+        // column, so the rain never competes with what people are reading.
+        var edge = (distFromCenter - (centerHalf - 40)) / 100;
+        edge = edge < 0 ? 0 : edge > 1 ? 1 : edge;
+        var gutterBoost = quiet + (1 - quiet) * edge * edge * (3 - 2 * edge);
         var baseAlpha = s.depth * gutterBoost;
 
         // Grid-locked trailing characters behind the smooth head:
