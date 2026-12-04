@@ -85,7 +85,7 @@
 <article class="prose doc">
 <figure class="screen-crop doc-banner"><img src="/shared/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" decoding="async"></figure>
 <h1 id="credits-xcr-technical-whitepaper">Credits (<code>XCR</code>): technical whitepaper <a class="heading-anchor" href="#credits-xcr-technical-whitepaper" aria-label="Link to this section">#</a></h1>
-<p><strong>Author:</strong> Sam Keightley <strong>Version:</strong> 0.5 (December 2026) · <strong>Mainnet launch:</strong> the date will be set when the network is ready</p>
+<p><strong>Author:</strong> Sam Keightley <strong>Version:</strong> 0.5 (December 2026) · <strong>Mainnet launch:</strong> 1 January 2027, 00:00 UTC, or earlier if the network is ready</p>
 <hr>
 <h2 id="abstract">Abstract <a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Cash settles instantly, costs nothing to hand over, keeps everyday purchases private and needs no intermediary, but it can't travel over the internet. Today's digital alternatives each keep only some of these qualities:</p>
@@ -126,7 +126,7 @@
 <hr>
 <h2 id="2-consensus-separating-fair-participation-from-fast-finality">2. Consensus: separating fair participation from fast finality <a class="heading-anchor" href="#2-consensus-separating-fair-participation-from-fast-finality" aria-label="Link to this section">#</a></h2>
 <h3 id="21-a-verifiable-fair-launch">2.1 A verifiable fair launch <a class="heading-anchor" href="#21-a-verifiable-fair-launch" aria-label="Link to this section">#</a></h3>
-<p>Mainnet epoch 0 (<code>xcr-mainnet-2027</code>) begins at a genesis time fixed in the release. The launch date will be set when the network is ready. The genesis time currently in the code is 00:00 UTC on 1 January 2027 (<code>MAINNET_GENESIS_UNIX = 1,798,761,600</code>); it will be updated before launch.</p>
+<p>Mainnet epoch 0 (<code>xcr-mainnet-2027</code>) begins at the genesis time fixed in the release: 00:00 UTC on 1 January 2027 (<code>MAINNET_GENESIS_UNIX = 1,798,761,600</code>), the official launch. If the network is ready earlier, the launch release moves this constant and pins the Bitcoin checkpoint to match.</p>
 <ul>
 <li><strong>Before launch,</strong> mainnet nodes wait in a standby state (<code>xcr-node genesis-status</code> shows it), so no work can be done ahead of time.</li>
 <li><strong>At launch,</strong> every node takes the <strong>first Bitcoin block dated at or after the genesis time</strong>: the lowest such block on the chain of Bitcoin headers that follows a checkpoint pinned in the release, each header checked against Bitcoin's real difficulty, once six more blocks are built on it (about an hour later). The checkpoint is not yet pinned in the code; until it is, the genesis check fails closed and mainnet cannot start. No server or data source is trusted, and every node arrives at the same block (<a href="../how-it-works/consensus/">CONSENSUS_PONC.md</a>). Its hash seeds the first epoch (<code>XCR.GENESIS.FAIR_LAUNCH_BEACON.V2</code>), with circulating supply at exactly zero.</li>
@@ -258,7 +258,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../"><img src="/shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced. Until then, anything live is the practice network.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens on 1 January 2027, or earlier if the network is ready. Until then, anything live is the practice network.</p>
       </div>
       <div>
         <h2 class="footer-title">Credits sites</h2>

@@ -236,7 +236,7 @@
 <hr>
 <h2 id="5-issuance-the-security-endurance-pool-and-burning">5. Issuance, the Security Endurance Pool and burning <a class="heading-anchor" href="#5-issuance-the-security-endurance-pool-and-burning" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>At launch:</strong> supply is exactly zero. Mainnet stays locked until its <strong>genesis time</strong> (<code>MAINNET_GENESIS_UNIX</code>) and takes its Epoch 0 seed from the first Bitcoin block dated at or after that time. Mainnet launches when the network is ready, not on a fixed date. The constant currently in the code is <code>1,798,761,600</code> (<code>2027-01-01T00:00:00Z</code>); the launch release sets it to the actual launch moment. Every node works the Bitcoin block out for itself from Bitcoin headers and must reach the same answer, whichever peer supplied them (<code>crates/xcr-consensus/src/btc_genesis.rs</code>):
+<li><strong>At launch:</strong> supply is exactly zero. Mainnet stays locked until its <strong>genesis time</strong> (<code>MAINNET_GENESIS_UNIX</code>) and takes its Epoch 0 seed from the first Bitcoin block dated at or after that time. The constant is <code>1,798,761,600</code> (<code>2027-01-01T00:00:00Z</code>), the official launch time. Mainnet may launch earlier if the network is ready; the launch release would then move it together with the Bitcoin checkpoint. Every node works the Bitcoin block out for itself from Bitcoin headers and must reach the same answer, whichever peer supplied them (<code>crates/xcr-consensus/src/btc_genesis.rs</code>):
 <ul>
 <li><strong>Anchored chain.</strong> The launch release pins one deeply buried Bitcoin block, the checkpoint (<code>MAINNET_BTC_GENESIS_CHECKPOINT</code>). A proof is every 80-byte header after it, in order, each naming the one before it as its parent. The checkpoint is not pinned yet: the constant is <code>None</code>, so no build can unlock Mainnet today, and the test <code>mainnet_bitcoin_genesis_checkpoint_is_pinned</code> fails on purpose until it is set (<a href="https://github.com/xcr-org/xcr-core/blob/main/docs/RELEASE_AND_OPERATIONS.md">RELEASE_AND_OPERATIONS.md</a> §5).</li>
 <li><strong>Real difficulty.</strong> Every header must carry exactly the <code>nBits</code> target Bitcoin's rules require at its height, including the 2,016-block retarget if the proof crosses one, and must meet it. A header mined at a target its author chose is refused.</li>
@@ -279,7 +279,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../../"><img src="/shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced. Until then, anything live is the practice network.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens on 1 January 2027, or earlier if the network is ready. Until then, anything live is the practice network.</p>
       </div>
       <div>
         <h2 class="footer-title">Credits sites</h2>

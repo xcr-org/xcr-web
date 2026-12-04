@@ -19,7 +19,7 @@ Credits has four domains, each with one job. They share one look (see [`DESIGN.m
 - **Fast.** Each page under 200 KB before images; images in AVIF/WebP with explicit sizes; no layout shift.
 - **Accessible.** WCAG 2.2 AA (see `DESIGN.md` §11); works without JavaScript except the live explorer.
 - **Light and dark.** Follow the system, with a toggle remembered per visitor.
-- **Honest.** Mainnet launches when the network is ready, and no page promises a date. Until then, anything live is labelled "Practice network". Only claim what the code on `main` does. No price predictions, returns or investment language anywhere.
+- **Honest.** Mainnet launches on 1 January 2027 at 00:00 UTC, or earlier if the network is ready. Until then, anything live is labelled "Practice network". Only claim what the code on `main` does. No price predictions, returns or investment language anywhere.
 
 ## Layout of the repository
 

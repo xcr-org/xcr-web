@@ -89,7 +89,7 @@
 <article class="prose doc">
 <figure class="screen-crop doc-banner"><img src="/shared/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" decoding="async"></figure>
 <h1 id="quantum-readiness">Quantum readiness <a class="heading-anchor" href="#quantum-readiness" aria-label="Link to this section">#</a></h1>
-<p><strong>Status:</strong> items 1–16 are done in code. Desktop and node update manifests (<code>DesktopUpdateManifest</code> V3, <code>NodeReleaseManifest</code>) require a hybrid Schnorr + ML-DSA-65 signature alongside the pinned classical key; the hybrid release key is not yet pinned (item 15). The quantum-safe pool (item 14) and the <code>clean_origin</code> STARK proofs are live in the code, with no deposit cap, and pass cheating-prover tests; <code>xcr-stark</code> has not had an external audit. · <strong>Last updated:</strong> 4 December 2026 · <strong>Mainnet launch:</strong> the date will be set when the network is ready</p>
+<p><strong>Status:</strong> items 1–16 are done in code. Desktop and node update manifests (<code>DesktopUpdateManifest</code> V3, <code>NodeReleaseManifest</code>) require a hybrid Schnorr + ML-DSA-65 signature alongside the pinned classical key; the hybrid release key is not yet pinned (item 15). The quantum-safe pool (item 14) and the <code>clean_origin</code> STARK proofs are live in the code, with no deposit cap, and pass cheating-prover tests; <code>xcr-stark</code> has not had an external audit. · <strong>Last updated:</strong> 4 December 2026 · <strong>Mainnet launch:</strong> 1 January 2027, 00:00 UTC, or earlier if the network is ready</p>
 <p>This document records how quantum computing affects Credits (<code>XCR</code>), what we found when we checked the claims against the code, and the decisions we made, including <em>why</em> each one was made this way for now. Update it whenever any item below changes status.</p>
 <p><strong>In brief.</strong> From launch, every account, validator vote, multisig account, network connection and stealth address combines classical cryptography with NIST's post-quantum standards (ML-DSA-65 and ML-KEM-768), so breaking one of them needs both a quantum computer and a break of the new standards. The shielded pool uses hash-based STARKs; the original RingCT pool, which was not quantum-safe, was removed before genesis (1 December 2026). Desktop and node update manifests require a hybrid Schnorr + ML-DSA-65 signature alongside the pinned classical release key; pinning the hybrid release key is the remaining operator step. Account keys cannot be rotated yet (§8, item 9). Nothing here has been externally audited yet.</p>
 <p><strong>Where to look:</strong> the inventory of every component (§2), bugs found along the way (§3), the decisions and their reasons (§5), sizes (§7), accepted limitations (§8), and the status and write-up of every work item (§9).</p>
@@ -237,7 +237,7 @@
 <tr><td>D2</td><td>Hybrid signatures: Schnorr <strong>and</strong> ML-DSA-65, both required</td><td>2026-11-29</td></tr>
 <tr><td>D3</td><td>ML-DSA-65 rather than Falcon-512 or SLH-DSA</td><td>2026-11-29</td></tr>
 <tr><td>D4</td><td>Addresses stay a hash of the public key</td><td>2026-11-29</td></tr>
-<tr><td>D5</td><td>Keep mainnet genesis at <strong>2027-01-01</strong> (since revised: the launch date will be set when the network is ready, see D5)</td><td>2026-11-29</td></tr>
+<tr><td>D5</td><td>Keep mainnet genesis at <strong>2027-01-01</strong> (confirmed December 2026 as the official launch, see D5)</td><td>2026-11-29</td></tr>
 <tr><td>D6</td><td>Batched validator voting, on condition it only adds benefits</td><td>2026-11-29</td></tr>
 <tr><td>D7</td><td>Committees: a weighted lottery of at most 21 miners per epoch</td><td>2026-11-29</td></tr>
 </tbody>
@@ -274,7 +274,7 @@
 <p>An address commits to <code>hash(Schnorr key ‖ ML-DSA key)</code>. The full ~2 KB key bundle is published once, on first spend, and kept in chain state. Later transactions carry only signatures.</p>
 <p><strong>Why:</strong> small addresses and QR codes, no key material exposed before first spend, and no need to resend a 2 KB public key with every transaction.</p>
 <h3 id="d5-keep-mainnet-genesis-at-2027-01-01">D5. Keep mainnet genesis at 2027-01-01 <a class="heading-anchor" href="#d5-keep-mainnet-genesis-at-2027-01-01" aria-label="Link to this section">#</a></h3>
-<p><strong>Revised (December 2026).</strong> Mainnet launches when the network is ready; the date will be set then. The code keeps its genesis lock, <code>MAINNET_GENESIS_UNIX</code> (2027-01-01T00:00:00Z), before which Epoch 0 cannot start, and the chain ID <code>xcr-mainnet-2027</code>. The split below records what the original decision required before genesis; all of it is done (§9).</p>
+<p><strong>Confirmed (December 2026).</strong> 1 January 2027 at 00:00 UTC is the official Mainnet launch. The code holds it as the genesis lock, <code>MAINNET_GENESIS_UNIX</code> (2027-01-01T00:00:00Z), before which Epoch 0 cannot start, with the chain ID <code>xcr-mainnet-2027</code>. Mainnet may launch earlier if the network is ready; the launch release would then move the constant and pin the Bitcoin checkpoint to match. The split below records what the original decision required before genesis; all of it is done (§9).</p>
 <p><strong>Consequence: work is split by what genesis actually locks in.</strong></p>
 <ul>
 <li><strong>Must land before genesis:</strong> anything that decides <strong>who can spend funds</strong>, meaning items 4–6 (Keccak, ML-DSA-65, hybrid accounts and addresses). If accounts launch with Curve25519-only spending, D1's whole reason (&quot;no later switchover&quot;) is lost.</li>
@@ -660,7 +660,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../../"><img src="/shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced. Until then, anything live is the practice network.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens on 1 January 2027, or earlier if the network is ready. Until then, anything live is the practice network.</p>
       </div>
       <div>
         <h2 class="footer-title">Credits sites</h2>
