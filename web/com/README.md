@@ -58,8 +58,12 @@ XCR_SCREENS_DIR=target/screens cargo test -p xcr-mobile --test screens render_al
 ```
 
 Then crop with ffmpeg: a full screen is the top 1504 rows plus the tab bar (the last 200 rows of the
-3800-row render), scaled to 540 px wide with `-c:v libwebp -quality 82`. Render them again whenever
-the app's look changes.
+3800-row render), scaled to 540 px wide with `-c:v libwebp -quality 82`. Pushed screens have no tab
+bar, so they are the top 1704 rows. Review sheets are anchored to the bottom of the screen, so they
+come from a phone-height render instead (`review` is `tests/snapshots/review_*.png`; `cancel` is
+the lower 1704 rows of the cancellable review rendered 1500 points tall, where the whole sheet
+shows). Render them again whenever the app's look changes; all 28 were last checked against
+`xcr-ui` main on 2026-12-04.
 
 ## Placeholders to fill
 
