@@ -95,7 +95,7 @@
 <article class="ref-item" id="load_or_create_admin_token">
 <h3><code>xcr_sdk::load_or_create_admin_token</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn load_or_create_admin_token(data_dir: &amp;Path) -&gt; io::Result&lt;[u8; 32]&gt;</code></pre>
-<p>Loads an existing <code>&lt;data_dir&gt;/admin.cookie</code> or creates a fresh 256-bit OS-random cookie with owner-only (<code>0600</code>) permissions.</p>
+<p>Loads <code>&lt;data_dir&gt;/admin.cookie</code>, or creates a fresh 256-bit OS-random cookie that only the owner can read (<code>0600</code>, set when the file is created). An existing cookie that other users could read is replaced by a fresh one.</p>
 </article>
 <article class="ref-item" id="register_local_admin_token">
 <h3><code>xcr_sdk::register_local_admin_token</code> <span class="chip">fn</span></h3>

@@ -192,7 +192,7 @@
 <li><code>pub fn verify_signatures(&amp;self, authority: &amp;ReleaseAuthority) -&gt; bool</code><br><span class="muted">Verifies the manifest under <code>authority</code>. All of these must hold:</span></li>
 <li><code>pub fn rollout_schedule_for_node(&amp;self, node_id: &amp;Address, first_seen_epoch: u64) -&gt; (CanaryWave, u64)</code><br><span class="muted">Computes <code>(CanaryWave, unlock_epoch)</code> for <code>node_id</code> starting from <code>first_seen_epoch</code>.</span></li>
 <li><code>pub fn to_manifest_text(&amp;self) -&gt; String</code></li>
-<li><code>pub fn from_manifest_text(text: &amp;str) -&gt; Option&lt;Self&gt;</code></li>
+<li><code>pub fn from_manifest_text(text: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Parses a manifest. Each field may appear once; blank lines, <code>#</code> comments and fields this release doesn't know are skipped. None of that text is trusted: the signatures are over the parsed values (<code>Self::signing_digest</code>), so what a line says counts only if <code>Self::verify_signatures</code> then accepts the result, and a skipped line counts for nothing.</span></li>
 </ul></details>
 </article>
 <h2 id="functions">Functions</h2>

@@ -537,7 +537,7 @@
 ["xcr_sdk::address_check::LOOK_ALIKE_END_CHARS","sdk/address_check/#LOOK_ALIKE_END_CHARS","SDK item","Characters at each end that must match for two different addresses to count as look-alikes."],
 ["xcr_sdk::CHECK_WORDS","sdk/address_check/#CHECK_WORDS","SDK item","Words in an address check code: 44 bits."],
 ["xcr_sdk::read_admin_token","sdk/admin_cookie/#read_admin_token","SDK item","Reads a 32-byte admin token from either <dir>/admin.cookie or a direct cookie file path."],
-["xcr_sdk::load_or_create_admin_token","sdk/admin_cookie/#load_or_create_admin_token","SDK item","Loads an existing <data_dir>/admin.cookie or creates a fresh 256-bit OS-random cookie with owner-only (0600) permissions."],
+["xcr_sdk::load_or_create_admin_token","sdk/admin_cookie/#load_or_create_admin_token","SDK item","Loads <data_dir>/admin.cookie, or creates a fresh 256-bit OS-random cookie that only the owner can read (0600, set when the file is creat…"],
 ["xcr_sdk::register_local_admin_token","sdk/admin_cookie/#register_local_admin_token","SDK item","Records token for port in-process and best-effort in the current OS user's private runtime cookie directory so local CLI commands run by …"],
 ["xcr_sdk::set_explicit_admin_cookie_path","sdk/admin_cookie/#set_explicit_admin_cookie_path","SDK item","Configures an explicit cookie file or --data-dir path for subsequent admin RPC calls in this CLI process."],
 ["xcr_sdk::resolve_admin_token_for_node","sdk/admin_cookie/#resolve_admin_token_for_node","SDK item","Resolves the 32-byte admin token for node_addr from explicit CLI config, XCR_ADMIN_COOKIE, the in-process daemon registry, .xcr-data, or …"],
