@@ -1,13 +1,13 @@
 path: download/index.html
 title: Download
-description: Download Credits Desktop for Windows, macOS and Linux, and see where the Android and iPhone apps stand. With SHA-256 checksums and cryptographic signature verification via xcr-cli release-verify.
+description: Download Credits Desktop for Windows, macOS and Linux, check your download, and see where the Android and iPhone apps stand.
 nav: download
 ---
     <div class="page-head">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Download</li></ol></nav>
         <h1>Get Credits</h1>
-        <p class="lead">Credits Desktop runs on Windows, macOS and Linux on the practice network today, and moves to mainnet automatically on 1 January 2027. The iPhone and Android apps are built and awaiting store review.</p>
+        <p class="lead">Credits Desktop runs on Windows, macOS and Linux, on the practice network today. Mainnet opens when the network is ready; the date will be announced. The iPhone and Android apps are built but not yet in the app stores.</p>
         <div class="detect" id="detect" aria-live="polite">
           <div>
             <p class="detect-title" data-detect-title>Choose your device below</p>
@@ -21,9 +21,9 @@ nav: download
     <div class="container">
       <section class="section tight" aria-labelledby="computer">
         <h2 id="computer">For your computer</h2>
-        <p class="lead-muted">Credits Desktop: the wallet, trading, the Safety Vault, and earning by helping run the network.</p>
+        <p class="lead-muted">Credits Desktop: the wallet, trading, the Safety Vault, and earning by helping run the network. Each release is published on <a href="https://github.com/xcr-org/xcr-desktop/releases">GitHub Releases</a> with its checksums. If a download link doesn't work, that release hasn't been published yet; check the releases page.</p>
         <div class="grid grid-3">
-          <article class="card platform-card" id="windows" data-name="Windows" data-summary="Credits Desktop 0.5.0 for Windows 10 and 11 (64-bit).">
+          <article class="card platform-card" id="windows" data-name="Windows" data-summary="Credits Desktop for Windows 10 and 11 (64-bit).">
             <div class="card-top">
               <span class="icon-tile">{{i:windows-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
@@ -31,9 +31,9 @@ nav: download
             <h3>Windows</h3>
             <p>One file, no installer. Save it somewhere you'll find it and open it.</p>
             <ul class="facts">
-              <li>Version 0.5.0 (build 202 · practice network + mainnet standby)</li>
-              <li>Windows 10 or 11, 64-bit</li>
-              <li>Updates itself, checking every update's signature</li>
+              <li>Windows 10 or 11, 64-bit (x86-64)</li>
+              <li>Updates itself, and checks every update's signatures and checksum first</li>
+              <li>To install it with Start menu and desktop shortcuts instead, run this in PowerShell: <code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></li>
             </ul>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-windows-x86_64.exe">{{i:download-simple}}Download for Windows</a>
@@ -41,33 +41,33 @@ nav: download
             </div>
           </article>
 
-          <article class="card platform-card" id="macos" data-name="a Mac" data-summary="Credits Desktop 0.5.0 for macOS (Apple silicon &amp; Intel).">
+          <article class="card platform-card" id="macos" data-name="a Mac" data-summary="Credits Desktop for macOS (Apple silicon and Intel).">
             <div class="card-top">
               <span class="icon-tile">{{i:apple-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>macOS</h3>
-            <p>Native Metal app for Apple silicon (M1–M4) and Intel Macs, verified against <code>SHA256SUMS.txt</code> on install.</p>
+            <p>For Apple silicon and Intel Macs. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
             <ul class="facts">
-              <li>Version 0.5.0 · Apple silicon &amp; Intel</li>
-              <li>Installer: <code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-desktop/main/scripts/install-desktop.sh | bash</code></li>
+              <li>Apple silicon and Intel</li>
+              <li>Install from Terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
             </ul>
             <div class="actions">
-              <a class="btn btn-primary" data-primary data-label="Download for macOS" href="https://github.com/xcr-org/xcr-desktop/releases/latest">{{i:download-simple}}macOS Releases</a>
+              <a class="btn btn-primary" data-primary data-label="Download for macOS" href="https://github.com/xcr-org/xcr-desktop/releases/latest">{{i:download-simple}}Download for macOS</a>
               <a class="btn btn-ghost" href="#check">Check it</a>
             </div>
           </article>
 
-          <article class="card platform-card" id="linux" data-name="Linux" data-summary="Credits Desktop 0.5.0 for Linux (x86-64).">
+          <article class="card platform-card" id="linux" data-name="Linux" data-summary="Credits Desktop for Linux (x86-64).">
             <div class="card-top">
               <span class="icon-tile">{{i:linux-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>Linux</h3>
-            <p>Single 64-bit binary for Ubuntu, Debian, Fedora and Arch, verified against <code>SHA256SUMS.txt</code> on install.</p>
+            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
             <ul class="facts">
-              <li>Version 0.5.0 · Linux x86-64 (X11 &amp; Wayland)</li>
-              <li>Installer: <code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-desktop/main/scripts/install-desktop.sh | bash</code></li>
+              <li>Linux x86-64, X11 or Wayland</li>
+              <li>Install from a terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
             </ul>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Linux" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-linux-x86_64">{{i:download-simple}}Download for Linux</a>
@@ -79,39 +79,39 @@ nav: download
 
       <section class="section tight" aria-labelledby="phone">
         <h2 id="phone">For your phone</h2>
-        <p class="lead-muted">Credits Mobile: pay, receive, swap and use the Safety Vault on the go — strictly a light wallet with zero battery-draining background node work. It uses the same 24 recovery words as the desktop app.</p>
+        <p class="lead-muted">Credits Mobile: pay, receive, swap and use the Safety Vault on the go. It is a light wallet, so it doesn't run a node or earn in the background. It uses the same 24 recovery words as the desktop app.</p>
         <div class="grid grid-2">
-          <article class="card platform-card" id="android" data-name="Android" data-summary="Credits for Android is built in xcr-org/xcr-android and awaiting Google Play publication.">
+          <article class="card platform-card" id="android" data-name="Android" data-summary="Credits for Android is built in xcr-org/xcr-android and is not on Google Play yet.">
             <div class="card-top">
               <span class="icon-tile">{{i:android-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>Android</h3>
-            <p>Native Android Keystore wallet targeting Android 8.0+ (API 35, 16 KB page-aligned). Source code and APK builds live in <a href="https://github.com/xcr-org/xcr-android"><code>xcr-org/xcr-android</code></a> while Google Play review completes.</p>
+            <p>For Android 8.0 and later. Your wallet key is protected by the Android Keystore. Until the app is on Google Play, you can read and build the source in <a href="https://github.com/xcr-org/xcr-android"><code>xcr-org/xcr-android</code></a>.</p>
             <ul class="facts">
-              <li>Google Play: store listing in review</li>
-              <li>Source &amp; preview: <a href="https://github.com/xcr-org/xcr-android">github.com/xcr-org/xcr-android</a></li>
+              <li>Google Play: not available yet</li>
+              <li>Source: <a href="https://github.com/xcr-org/xcr-android">github.com/xcr-org/xcr-android</a></li>
             </ul>
             <div class="actions">
               <span class="btn btn-outline" data-unavailable data-primary>Coming to Google Play</span>
-              <a class="btn btn-ghost" href="https://github.com/xcr-org/xcr-android">View repository</a>
+              <a class="btn btn-ghost" href="https://github.com/xcr-org/xcr-android">View the Android source</a>
             </div>
           </article>
 
-          <article class="card platform-card" id="iphone" data-name="iPhone or iPad" data-summary="Credits for iPhone &amp; iPad is built in xcr-org/xcr-ios and awaiting App Store publication.">
+          <article class="card platform-card" id="iphone" data-name="iPhone or iPad" data-summary="Credits for iPhone and iPad is built in xcr-org/xcr-ios and is not on the App Store yet.">
             <div class="card-top">
               <span class="icon-tile">{{i:apple-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
-            <h3>iPhone &amp; iPad</h3>
-            <p>Native Metal + Secure Enclave Keychain wallet with Face ID / Touch ID unlock. Source code lives in <a href="https://github.com/xcr-org/xcr-ios"><code>xcr-org/xcr-ios</code></a> while App Store review completes.</p>
+            <h3>iPhone and iPad</h3>
+            <p>Your wallet key is protected by the device's Keychain, and you can unlock with Face ID or Touch ID. Until the app is on the App Store, you can read and build the source in <a href="https://github.com/xcr-org/xcr-ios"><code>xcr-org/xcr-ios</code></a>.</p>
             <ul class="facts">
-              <li>App Store: store listing in review</li>
-              <li>Source &amp; preview: <a href="https://github.com/xcr-org/xcr-ios">github.com/xcr-org/xcr-ios</a></li>
+              <li>App Store: not available yet</li>
+              <li>Source: <a href="https://github.com/xcr-org/xcr-ios">github.com/xcr-org/xcr-ios</a></li>
             </ul>
             <div class="actions">
               <span class="btn btn-outline" data-unavailable data-primary>Coming to the App Store</span>
-              <a class="btn btn-ghost" href="https://github.com/xcr-org/xcr-ios">View repository</a>
+              <a class="btn btn-ghost" href="https://github.com/xcr-org/xcr-ios">View the iPhone source</a>
             </div>
           </article>
         </div>
@@ -127,17 +127,18 @@ nav: download
             <p class="mb-0"><strong>Windows</strong>, in PowerShell, in the folder you saved it to:</p>
             <pre class="cmd"><code>Get-FileHash .\xcr-desktop-windows-x86_64.exe -Algorithm SHA256</code></pre>
             <p>Compare the printed SHA-256 against <code>SHA256SUMS.txt</code> on the <a href="https://github.com/xcr-org/xcr-desktop/releases/latest">latest release</a> and the <code>windows_x86_64_sha256</code> line of the <a href="https://raw.githubusercontent.com/xcr-org/xcr-desktop/desktop-binaries/desktop-update.manifest">signed release manifest</a>. PowerShell prints it in capitals; that's the same value.</p>
-            <p class="mb-0">On macOS or Linux: <code>shasum -a 256 -c SHA256SUMS.txt</code> or <code>sha256sum -c SHA256SUMS.txt</code>.</p>
+            <p class="mb-0">On macOS or Linux, in the folder that holds the download and <code>SHA256SUMS.txt</code>: <code>shasum -a 256 -c SHA256SUMS.txt --ignore-missing</code> or <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</p>
           </div>
           <div>
-            <h3 class="mt-0">2. Verify the cryptographic signature</h3>
-            <p>Every release manifest is signed with the offline Credits release key (and optional hybrid Schnorr + ML-DSA-65 post-quantum bundle). Credits Desktop checks both the signature <em>and</em> the SHA-256 digest before staging any update.</p>
-            <p class="mb-0">The pinned release public key is:</p>
+            <h3 class="mt-0">2. Verify the signatures</h3>
+            <p>Each release has a manifest signed offline with two release keys: a classical one and a quantum-resistant one. Credits Desktop installs an update only if both signatures are valid, the build is newer than its own, and the file's SHA-256 is the one the manifest signs.</p>
+            <p class="mb-0">The classical release public key built into the apps is:</p>
             <code class="hash cmd">5209f3b3 72912a03 d185bfa8 c0523bd3 8dc09d5c 7b62a735 74ae380f a0f79902</code>
-            <p>You can verify any downloaded manifest and binary directly from the command line with <code>xcr-cli</code>:</p>
+            <p>To check a manifest and a download yourself, use <code>xcr-cli</code> (from <a href="https://xcr-credits.dev/quick-start/">xcr-credits.dev</a>):</p>
             <pre class="cmd"><code>xcr-cli release-verify desktop-update.manifest .\xcr-desktop-windows-x86_64.exe</code></pre>
+            <p>If you use the GitHub CLI, <code>gh attestation verify &lt;file&gt; --repo xcr-org/xcr-desktop</code> also shows that the file was built by the project's release workflow from the tagged source.</p>
             <h3 class="mt-8">Windows says "Windows protected your PC"</h3>
-            <p>Credits isn't signed with a paid Microsoft certificate, so SmartScreen may warn you the first time. Verify the manifest signature or checksum above first, then choose <strong>More info</strong> and <strong>Run anyway</strong>. Updates after that are verified by the app itself.</p>
+            <p>Credits isn't signed with a Microsoft code-signing certificate, so SmartScreen may warn you the first time. Check the checksum or signatures above first, then choose <strong>More info</strong> and <strong>Run anyway</strong>. After that, the app verifies its own updates.</p>
           </div>
         </div>
       </section>
@@ -148,7 +149,7 @@ nav: download
           <a class="card feature-card" href="../help/getting-started/">
             <span class="icon-tile">{{i:book-open}}</span>
             <h3>Getting started</h3>
-            <p>Your first five minutes: make a wallet, save your words, and send your first payment.</p>
+            <p>Your first few minutes: make a wallet, save your words and send your first payment.</p>
             <span class="more">Read the guide {{i:arrow-right}}</span>
           </a>
           <a class="card feature-card" href="../help/backup/">

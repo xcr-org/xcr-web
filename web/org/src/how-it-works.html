@@ -2,7 +2,7 @@
   <div class="container">
     <span class="kicker">How it works</span>
     <h1 id="hiw-title">How Credits works, in pictures</h1>
-    <p class="lede">Five pictures cover the whole design. Each has a one-line caption; open <strong>Read more</strong> under any of them for the detail.</p>
+    <p class="lede">Six short sections cover the whole design. Each has a one-line caption; open <strong>Read more</strong> under any of them for the detail.</p>
     <nav class="row" aria-label="On this page">
       <a class="chip info" href="#paying">Paying</a>
       <a class="chip info" href="#earning">Earning</a>
@@ -51,7 +51,7 @@
           <li>The quorum is <span class="mono">⌊2W/3⌋ + 1</span> of the committee's voting weight <span class="mono">W</span>, so fewer than a third acting dishonestly can't finalise a conflicting payment.</li>
           <li>Votes are batched: a node signs one Merkle root over every transaction it's voting on, and each gets an inclusion proof. An idle node signs at once.</li>
           <li>The cap of 21 keeps a certificate of post-quantum votes small. A lottery, rather than the biggest 21, stops finality settling with the same large operators.</li>
-          <li>Operations on shared state, such as recovering a Vault, are ordered in three message rounds instead, about 450 ms.</li>
+          <li>Operations on shared state, such as a swap, an order, a Safety Vault withdrawal, a cancellable payment or opening a new account, don't use this path. They run in one agreed order when the minute is sealed, so they confirm within about a minute.</li>
         </ul>
         <p><a href="{{root}}how-it-works/consensus/#4-layer-b-committees-and-settlement">Committees and settlement in the specification</a></p>
       </div>
@@ -68,7 +68,7 @@
     <figure class="diagram-card">
       <svg class="scene diagram" viewBox="0 0 360 320" role="img" aria-labelledby="d2-t d2-d">
         <title id="d2-t">One minute on the network</title>
-        <desc id="d2-d">Computers, graphics cards, nodes and phones do checkable work. Every 60 seconds it goes into one shared record. From it, everyone is paid by their share of the work, and the next committee is drawn from computers only: phones earn but never vote.</desc>
+        <desc id="d2-d">Computers, graphics cards, nodes and, on the practice network, phones do checkable work. Every 60 seconds it goes into one shared record. From it, everyone is paid by their share of the work, and the next committee is drawn from computers only: phones never vote.</desc>
         <g class="s-soft">
           <rect x="8" y="8" width="80" height="58" rx="10"/><rect x="96" y="8" width="80" height="58" rx="10"/>
           <rect x="184" y="8" width="80" height="58" rx="10"/><rect x="272" y="8" width="80" height="58" rx="10"/>
@@ -90,7 +90,7 @@
         <text class="t-sm" x="264" y="234" text-anchor="middle">Next committee</text>
         <text class="t-muted" x="264" y="254" text-anchor="middle">drawn from computers;</text>
         <text class="t-muted" x="264" y="272" text-anchor="middle">phones never vote</text>
-        <text class="t-muted" x="180" y="310" text-anchor="middle">Supply starts at zero on 1 January 2027.</text>
+        <text class="t-muted" x="180" y="310" text-anchor="middle">Supply starts at zero when mainnet opens.</text>
       </svg>
       <figcaption>A laptop is paid every minute without joining a pool, and splitting one machine into many identities earns nothing extra.</figcaption>
     </figure>
@@ -101,10 +101,10 @@
           <li><strong>CPU work</strong> (laptops, desktops, servers) runs a calculation built for ordinary processors. A single laptop thread finds work that counts within milliseconds, so it's paid every epoch.</li>
           <li><strong>Proving</strong> (graphics cards and servers) folds the minute's transactions into a proof, and only runs when there are transactions.</li>
           <li><strong>Forwarding</strong> passes messages between well-connected nodes.</li>
-          <li><strong>Phones</strong> do the same CPU work and are paid the same per piece, into their own Pocket, but are never chosen to vote, because they can't stay online like a full node.</li>
+          <li><strong>Phones</strong> can do the same CPU work on the practice network, paid the same per piece, but are never chosen to vote, because they can't stay online like a full node. Mainnet's launch rules don't accept phone work, and the Credits phone apps don't mine.</li>
           <li><strong>Rewards go where the worker chose:</strong> the reward address is bound into the work itself, so a peer that forwards a share can't redirect it.</li>
           <li><strong>New coins:</strong> 100 XCR per minute at launch; the part above a 5 XCR tail halves every year. About 52.56 M XCR in year 1 and 126.1 M after ten years, then 2.628 M a year before fee burns.</li>
-          <li><strong>A launch nobody can get ahead of:</strong> nodes wait until 00:00 UTC on 1 January 2027, and the first Bitcoin block mined after that moment seeds the first minute.</li>
+          <li><strong>A launch nobody can get ahead of:</strong> nodes wait in standby until the launch time, and the first Bitcoin block mined after that moment seeds the first minute. The launch date will be announced.</li>
         </ul>
         <p><a href="{{root}}how-it-works/consensus/">Read the consensus specification</a></p>
       </div>
@@ -127,7 +127,7 @@
         <li><span class="swatch-dot endurance"></span><span><strong>15% to a reserve</strong> that pays it out slowly over about a year, smoothing rewards through quiet times.</span></li>
         <li><span class="swatch-dot burned"></span><span><strong>15% burned</strong>, removed from supply for good.</span></li>
       </ul>
-      <figcaption>Your first three transfers each day are free. Because part of every fee is burned or held back, sending money round in circles costs the sender.</figcaption>
+      <figcaption>While you hold at least 1 XCR, your first three transfers each day are free. Because part of every fee is burned or held back, sending money round in circles costs the sender.</figcaption>
     </figure>
   </div>
 </section>
@@ -174,7 +174,7 @@
         <ul>
           <li><strong>Emergency fixes</strong> may start at a fixed minute announced in advance, without signalling, but only to fix a consensus bug: never for a feature, a fee or anything economic. They don't rewrite history or move anyone's coins.</li>
           <li><strong>Why computing power:</strong> it's what secures Credits, and it can't be borrowed for one transaction the way coins can.</li>
-          <li><strong>Today:</strong> the 85% tally exists and is tested but isn't connected to the node yet; it ships after launch with the first signalled upgrade. Until then the only way mainnet rules can change is an emergency fix.</li>
+          <li><strong>Today:</strong> the 85% tally is built into the node and counts signals at every epoch seal. No signalled upgrade has been proposed.</li>
         </ul>
         <p><a href="{{root}}upgrades/">Read Upgrades and governance</a></p>
       </div>
@@ -190,7 +190,7 @@
     </header>
     <div class="see-grid">
       <div class="see"><h3>Public address</h3><p class="for">Who paid, who was paid and how much are all shown, like a shop's public takings.</p></div>
-      <div class="see"><h3>Private address</h3><p class="for">Each payment lands at a new one-time address, so it can't be linked to the person paid.</p></div>
+      <div class="see"><h3>Private address</h3><p class="for">Each payment lands at a new one-time address, so it can't be linked to the person paid. The sender and the amount are shown.</p></div>
       <div class="see"><h3>Private balance</h3><p class="for">Who paid, who was paid and how much are all hidden.</p></div>
     </div>
     <p><a class="btn btn-secondary" href="{{root}}privacy/">Privacy, with examples{{icon:arrow-right}}</a></p>
@@ -227,7 +227,7 @@
         <ul>
           <li>Account signatures, node votes, multisig accounts, network connections and private addresses each pair classical cryptography (Schnorr, X25519) with NIST's post-quantum standards (ML-DSA-65, ML-KEM-768).</li>
           <li>Switching later would mean every holder moving their coins before a deadline, and coins whose owners are gone being either frozen or left for an attacker. Starting protected avoids that choice.</li>
-          <li>Not quantum-safe yet: the key that signs desktop releases (a post-quantum key is planned). The original shielded pool wasn't quantum-safe either, so it was removed before launch. Nothing here has been independently audited yet.</li>
+          <li>Software updates must carry both a classical and a post-quantum signature. The original shielded pool wasn't quantum-safe, so it was removed and replaced before launch. None of this cryptography has been independently audited yet.</li>
           <li>The cost: a simple transfer grows from under 1.2 KB to about 3.5 KB.</li>
         </ul>
         <p><a href="{{root}}how-it-works/quantum/">Read the quantum readiness tracker</a></p>

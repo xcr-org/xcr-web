@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Safety · Credits Project</title>
-<meta name="description" content="How Credits protects your money in everyday situations: a stolen phone, a look-alike address, a payment you regret, being forced to unlock, a lost phone.">
+<meta name="description" content="How Credits protects your money in everyday situations: a stolen or lost phone, a look-alike address, a payment you regret, or being forced to unlock.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/shared/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/credits.css">
@@ -80,7 +80,7 @@
       <figure class="scene-wrap">
         <svg class="scene" viewBox="0 0 320 200" role="img" aria-labelledby="ex1-t ex1-d">
           <title id="ex1-t">A withdrawal from the Safety Vault waits 24 hours</title>
-          <desc id="ex1-d">A withdrawal is asked for, then waits 24 hours before the money leaves the vault. During the wait, Emergency Undo cancels it.</desc>
+          <desc id="ex1-d">A withdrawal is asked for, then waits 24 hours before the money leaves the vault. During the wait, Cancel withdrawal stops it.</desc>
           <rect class="s-soft" x="6" y="26" width="92" height="52" rx="10"/>
           <text class="t-sm" x="52" y="48" text-anchor="middle">Withdrawal</text>
           <text class="t-sm" x="52" y="65" text-anchor="middle">asked for</text>
@@ -93,15 +93,15 @@
           <text class="t-sm" x="268" y="65" text-anchor="middle">the vault</text>
           <path class="s-success-stroke" d="M160 86 V118" stroke-width="2.5" stroke-linecap="round"/>
           <rect class="s-success" x="84" y="120" width="152" height="40" rx="20" stroke-width="2"/>
-          <text class="t-success" x="160" y="145" text-anchor="middle">Emergency Undo</text>
-          <text class="t-muted" x="160" y="186" text-anchor="middle">Not you? Undo it within the 24 hours.</text>
+          <text class="t-success" x="160" y="145" text-anchor="middle">Cancel withdrawal</text>
+          <text class="t-muted" x="160" y="186" text-anchor="middle">Not you? Cancel it within the 24 hours.</text>
         </svg>
       </figure>
       <div>
         <p class="situation">Your phone is stolen</p>
-        <h3 id="ex1">Your savings wait 24 hours, and you can undo</h3>
-        <p>Keep everyday money in your Pocket and savings in the <strong>Safety Vault</strong>. Every Vault withdrawal waits 24 hours, with a countdown on the Home and Safety Vault screens.</p>
-        <p class="how">If a withdrawal you didn't make appears, choose <strong>Emergency Undo</strong> within the 24 hours. It's cancelled and your savings stay where they are. Vault money is never used for trading.</p>
+        <h3 id="ex1">Your savings wait 24 hours, and you can cancel</h3>
+        <p>Keep everyday money in your wallet and savings in the <strong>Safety Vault</strong>. Every vault withdrawal waits 24 hours, with a countdown on the Home and Safety Vault screens.</p>
+        <p class="how">If a withdrawal you didn't make appears, choose <strong>Cancel withdrawal</strong> within the 24 hours. Your savings stay where they are. Vault money is never used for trading.</p>
       </div>
     </article>
 
@@ -126,7 +126,7 @@
         <p class="situation">A scammer slips in a fake address</p>
         <h3 id="ex2">You're warned before you send</h3>
         <p>Scammers make an address that starts and ends like one you've paid, hoping you only check the ends. Every payment opens a review screen with the <strong>whole</strong> address, the fee and the total.</p>
-        <p class="how">The review says who the recipient is: a contact, "Paid before" or "New". A look-alike of someone you know gets a loud warning naming who it resembles, and the button changes to <strong>Send anyway</strong>. With <strong>Check words</strong>, you and the other person can compare four words instead of reading out an address.</p>
+        <p class="how">The review says who the recipient is: a contact, "Paid before" or "New". A look-alike of someone you know gets a clear warning naming who it resembles, and the button changes to <strong>Send anyway</strong>. With <strong>Check words</strong>, you and the other person can compare four words instead of reading out an address.</p>
       </div>
     </article>
 
@@ -220,7 +220,7 @@
       <figure class="scene-wrap">
         <svg class="scene" viewBox="0 0 320 200" role="img" aria-labelledby="ex6-t ex6-d">
           <title id="ex6-t">Only signed updates are installed</title>
-          <desc id="ex6-d">A genuine update matches the release signature and checksum and is offered for install. A fake update fails the check and is refused.</desc>
+          <desc id="ex6-d">A genuine update matches the release signatures and checksum and is offered for install. A fake update fails the check and is refused.</desc>
           <rect class="s-soft" x="8" y="22" width="96" height="44" rx="10"/>
           <text class="t-sm" x="56" y="49" text-anchor="middle">Real update</text>
           <rect class="s-sunken s-outline" x="8" y="122" width="96" height="44" rx="10" stroke-width="1.5"/>
@@ -239,8 +239,8 @@
       <div>
         <p class="situation">Someone offers you a fake update</p>
         <h3 id="ex6">Only genuine updates are installed</h3>
-        <p>Credits Desktop checks every update against the project's pinned release key and its SHA-256 checksum before it offers <strong>Update Ready — Restart</strong>. An update that doesn't match is never installed.</p>
-        <p class="how">Download the apps only from <a href="https://xcr-credits.com/download/">xcr-credits.com</a> or the official repository.</p>
+        <p>Credits Desktop checks every update against the project's two pinned release keys, one classical and one post-quantum, and its SHA-256 checksum before it offers <strong>Restart to update</strong>. An update that doesn't match is never installed.</p>
+        <p class="how">Download the apps only from <a href="https://xcr-credits.com/download/">xcr-credits.com</a> or the official repositories at <a href="https://github.com/xcr-org">github.com/xcr-org</a>.</p>
       </div>
     </article>
   </div>
@@ -261,7 +261,7 @@
     <div class="banner warning honest" role="note">
       <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg>
       <div class="banner-body">
-        <p><strong>What isn't done yet.</strong> The post-quantum cryptography, the private pool and the swap contract haven't been independently audited; an audit is planned before mainnet value depends on them. Until 1 January 2027, Credits runs as a practice network with test coins.</p>
+        <p><strong>What isn't done yet.</strong> The cryptography and the private pool are tested against published test vectors, but they haven't been independently audited. Until mainnet opens, Credits runs as a practice network with test coins.</p>
       </div>
     </div>
     <div class="paths rule-gap">
@@ -274,7 +274,7 @@
       <div class="path alt">
         <span class="icon-tile"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg></span>
         <h2>The technical detail</h2>
-        <p>Every threat we've considered, how it's handled and where it's tested.</p>
+        <p>The threats the project has considered, how each is handled and where it's tested.</p>
         <a class="btn btn-secondary" href="../security/#3-threats-and-mitigations">Threats and mitigations<svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
       </div>
     </div>
@@ -288,7 +288,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../"><img src="/shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027. Until then, anything live is the practice network.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced. Until then, anything live is the practice network.</p>
       </div>
       <div>
         <h2 class="footer-title">Credits sites</h2>

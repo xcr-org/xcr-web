@@ -22,7 +22,7 @@
       <figure class="scene-wrap">
         <svg class="scene" viewBox="0 0 320 200" role="img" aria-labelledby="ex1-t ex1-d">
           <title id="ex1-t">A withdrawal from the Safety Vault waits 24 hours</title>
-          <desc id="ex1-d">A withdrawal is asked for, then waits 24 hours before the money leaves the vault. During the wait, Emergency Undo cancels it.</desc>
+          <desc id="ex1-d">A withdrawal is asked for, then waits 24 hours before the money leaves the vault. During the wait, Cancel withdrawal stops it.</desc>
           <rect class="s-soft" x="6" y="26" width="92" height="52" rx="10"/>
           <text class="t-sm" x="52" y="48" text-anchor="middle">Withdrawal</text>
           <text class="t-sm" x="52" y="65" text-anchor="middle">asked for</text>
@@ -35,15 +35,15 @@
           <text class="t-sm" x="268" y="65" text-anchor="middle">the vault</text>
           <path class="s-success-stroke" d="M160 86 V118" stroke-width="2.5" stroke-linecap="round"/>
           <rect class="s-success" x="84" y="120" width="152" height="40" rx="20" stroke-width="2"/>
-          <text class="t-success" x="160" y="145" text-anchor="middle">Emergency Undo</text>
-          <text class="t-muted" x="160" y="186" text-anchor="middle">Not you? Undo it within the 24 hours.</text>
+          <text class="t-success" x="160" y="145" text-anchor="middle">Cancel withdrawal</text>
+          <text class="t-muted" x="160" y="186" text-anchor="middle">Not you? Cancel it within the 24 hours.</text>
         </svg>
       </figure>
       <div>
         <p class="situation">Your phone is stolen</p>
-        <h3 id="ex1">Your savings wait 24 hours, and you can undo</h3>
-        <p>Keep everyday money in your Pocket and savings in the <strong>Safety Vault</strong>. Every Vault withdrawal waits 24 hours, with a countdown on the Home and Safety Vault screens.</p>
-        <p class="how">If a withdrawal you didn't make appears, choose <strong>Emergency Undo</strong> within the 24 hours. It's cancelled and your savings stay where they are. Vault money is never used for trading.</p>
+        <h3 id="ex1">Your savings wait 24 hours, and you can cancel</h3>
+        <p>Keep everyday money in your wallet and savings in the <strong>Safety Vault</strong>. Every vault withdrawal waits 24 hours, with a countdown on the Home and Safety Vault screens.</p>
+        <p class="how">If a withdrawal you didn't make appears, choose <strong>Cancel withdrawal</strong> within the 24 hours. Your savings stay where they are. Vault money is never used for trading.</p>
       </div>
     </article>
 
@@ -68,7 +68,7 @@
         <p class="situation">A scammer slips in a fake address</p>
         <h3 id="ex2">You're warned before you send</h3>
         <p>Scammers make an address that starts and ends like one you've paid, hoping you only check the ends. Every payment opens a review screen with the <strong>whole</strong> address, the fee and the total.</p>
-        <p class="how">The review says who the recipient is: a contact, "Paid before" or "New". A look-alike of someone you know gets a loud warning naming who it resembles, and the button changes to <strong>Send anyway</strong>. With <strong>Check words</strong>, you and the other person can compare four words instead of reading out an address.</p>
+        <p class="how">The review says who the recipient is: a contact, "Paid before" or "New". A look-alike of someone you know gets a clear warning naming who it resembles, and the button changes to <strong>Send anyway</strong>. With <strong>Check words</strong>, you and the other person can compare four words instead of reading out an address.</p>
       </div>
     </article>
 
@@ -162,7 +162,7 @@
       <figure class="scene-wrap">
         <svg class="scene" viewBox="0 0 320 200" role="img" aria-labelledby="ex6-t ex6-d">
           <title id="ex6-t">Only signed updates are installed</title>
-          <desc id="ex6-d">A genuine update matches the release signature and checksum and is offered for install. A fake update fails the check and is refused.</desc>
+          <desc id="ex6-d">A genuine update matches the release signatures and checksum and is offered for install. A fake update fails the check and is refused.</desc>
           <rect class="s-soft" x="8" y="22" width="96" height="44" rx="10"/>
           <text class="t-sm" x="56" y="49" text-anchor="middle">Real update</text>
           <rect class="s-sunken s-outline" x="8" y="122" width="96" height="44" rx="10" stroke-width="1.5"/>
@@ -181,8 +181,8 @@
       <div>
         <p class="situation">Someone offers you a fake update</p>
         <h3 id="ex6">Only genuine updates are installed</h3>
-        <p>Credits Desktop checks every update against the project's pinned release key and its SHA-256 checksum before it offers <strong>Update Ready — Restart</strong>. An update that doesn't match is never installed.</p>
-        <p class="how">Download the apps only from <a href="https://xcr-credits.com/download/">xcr-credits.com</a> or the official repository.</p>
+        <p>Credits Desktop checks every update against the project's two pinned release keys, one classical and one post-quantum, and its SHA-256 checksum before it offers <strong>Restart to update</strong>. An update that doesn't match is never installed.</p>
+        <p class="how">Download the apps only from <a href="https://xcr-credits.com/download/">xcr-credits.com</a> or the official repositories at <a href="https://github.com/xcr-org">github.com/xcr-org</a>.</p>
       </div>
     </article>
   </div>
@@ -203,7 +203,7 @@
     <div class="banner warning honest" role="note">
       {{icon:warning}}
       <div class="banner-body">
-        <p><strong>What isn't done yet.</strong> The post-quantum cryptography, the private pool and the swap contract haven't been independently audited; an audit is planned before mainnet value depends on them. Until 1 January 2027, Credits runs as a practice network with test coins.</p>
+        <p><strong>What isn't done yet.</strong> The cryptography and the private pool are tested against published test vectors, but they haven't been independently audited. Until mainnet opens, Credits runs as a practice network with test coins.</p>
       </div>
     </div>
     <div class="paths rule-gap">
@@ -216,7 +216,7 @@
       <div class="path alt">
         <span class="icon-tile">{{icon:book-open}}</span>
         <h2>The technical detail</h2>
-        <p>Every threat we've considered, how it's handled and where it's tested.</p>
+        <p>The threats the project has considered, how each is handled and where it's tested.</p>
         <a class="btn btn-secondary" href="{{root}}security/#3-threats-and-mitigations">Threats and mitigations{{icon:arrow-right}}</a>
       </div>
     </div>

@@ -87,10 +87,10 @@
 <p>There are no public RPC endpoints yet: run a gateway against a node you trust, or your own node. Everything on this page is generated from the source.</p>
 
 <h2 id="jsonrpc">Gateway JSON-RPC</h2>
-<p>Send JSON-RPC 2.0 to <code>POST /rpc</code> on a gateway started with <code>--testnet</code> or <code>--node</code>. Parameters go in a <code>params</code> object. A gateway that holds a wallet sends no CORS headers on <code>/rpc</code>, so call it from your own server or app rather than from a web page on another site.</p>
-<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8080/rpc -d '{"jsonrpc":"2.0","id":1,"method":"xcr_chainInfo"}'</code></pre></div>
+<p>Send JSON-RPC 2.0 to <code>POST /rpc</code> on the gateway's wallet address, which is on only when you start it with <code>--wallet-http</code> (for example <code>--testnet --wallet-http 127.0.0.1:8081</code>) and listens on this computer only. The public <code>--http</code> address answers 404 for <code>/rpc</code>. Parameters go in a <code>params</code> object. The wallet address sends no CORS headers, so call it from a program on the same computer, not from a web page.</p>
+<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8081/rpc -d '{"jsonrpc":"2.0","id":1,"method":"xcr_chainInfo"}'</code></pre></div>
 <pre class="output"><code><span class="out">{"jsonrpc":"2.0","id":1,"result":{"epoch":4078,"circulating_supply":"∀ 407799.688607 XCR","total_burned":"∀ 0.311393 XCR","finalized_txs":689,"active_miners":9,"connected_peers":3,"peers_seen_24h":3,"validator":"xcr1_5ae7f33f781c","state_root":"f32f01b3…c9b705"}}</span></code></pre>
-<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8080/rpc -d '{"jsonrpc":"2.0","id":2,"method":"xcr_getBalance","params":{"address":"xcr1_…"}}'</code></pre></div>
+<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8081/rpc -d '{"jsonrpc":"2.0","id":2,"method":"xcr_getBalance","params":{"address":"xcr1_…"}}'</code></pre></div>
 <p>Amounts in results are text such as <code>"∀ 4.950000 XCR"</code>, with exact bits alongside where a method gives them (<code>balance_bits</code>). Errors use the usual JSON-RPC <code>error</code> object.</p>
 <!-- gen:rpc-jsonrpc -->
 <article class="ref-item" id="m-xcr_chainInfo">
@@ -166,7 +166,7 @@
 <!-- /gen:rpc-jsonrpc -->
 
 <h2 id="gateway-http">Gateway HTTP endpoints</h2>
-<p>For payments, the gateway also serves plain HTTP. The shop endpoints in this table allow any origin (<code>Access-Control-Allow-Origin: *</code>); the gateway refuses other websites on everything else. See <a href="../accept-payments/">Accept payments</a> for how they fit together, and keep everything except these endpoints away from the internet.</p>
+<p>For payments, the gateway also serves plain HTTP. Customers reach the shop endpoints on the public <code>--http</code> address; the customer checkout endpoints there allow any origin (<code>Access-Control-Allow-Origin: *</code>). <code>/rpc</code> and <code>/mcp</code> are served only on the wallet address (<code>--wallet-http</code>), on this computer. See <a href="../accept-payments/">Accept payments</a> for how they fit together.</p>
 <!-- gen:rpc-http -->
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Endpoint</th><th scope="col">Query</th><th scope="col">What it's for</th></tr></thead>
@@ -177,9 +177,9 @@
 <tr id="http-get-api-checkout-status"><td><code>GET&nbsp;/api/checkout-status</code></td><td><code>inv</code> <code>min_xcr</code></td><td>Whether a payment for the reference <code>inv</code> has arrived (its memo is the reference, or starts with it and <code>: </code>): <code>{"paid":true,"amount","memo"}</code> or <code>{"paid":false}</code>.</td></tr>
 <tr id="http-get-api-pay-button"><td><code>GET&nbsp;/api/pay-button</code></td><td><code>to</code> <code>amount</code> <code>label</code></td><td>A pay button (<code>xcr-pay-button-v1</code> JSON) that pays <code>amount</code> to <code>to</code> with <code>label</code> as the note, plus a 1.00 XCR tip choice.</td></tr>
 <tr id="http-get-well-known-xcr-pay-json"><td><code>GET&nbsp;/.well-known/xcr-pay.json</code></td><td><code>user</code></td><td>This wallet's receiving address, so wallets can pay <code>user@your-host</code>.</td></tr>
-<tr id="http-post-rpc"><td><code>POST&nbsp;/rpc</code></td><td>–</td><td>JSON-RPC 2.0. See the methods above.</td></tr>
+<tr id="http-post-rpc"><td><code>POST&nbsp;/rpc</code></td><td>–</td><td>JSON-RPC 2.0, on the wallet address (<code>--wallet-http</code>) only. See the methods above.</td></tr>
 <tr id="http-post-api-cover-fee"><td><code>POST&nbsp;/api/cover-fee</code></td><td>–</td><td>Takes a customer's <code>xcrfeecover1_…</code> request (the request body), adds the shop's fee and submits the payment. Only payments to this wallet are covered.</td></tr>
-<tr id="http-post-mcp"><td><code>POST&nbsp;/mcp</code></td><td>–</td><td>Model Context Protocol (<code>MCP 2025-03-26</code> JSON-RPC 2.0) server for AI agents: <code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code> over a scoped agent budget.</td></tr>
+<tr id="http-post-mcp"><td><code>POST&nbsp;/mcp</code></td><td>–</td><td>Model Context Protocol (<code>MCP 2025-03-26</code> JSON-RPC 2.0) server for AI agents: <code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code> over a scoped agent budget. On the wallet address (<code>--wallet-http</code>) only.</td></tr>
 <tr id="http-get-api-402-challenge"><td><code>GET&nbsp;/api/402/challenge</code></td><td><code>resource</code></td><td>Issues a single-use <code>HTTP 402 Payment Required</code> challenge (<code>WWW-Authenticate: XCR-402 …</code>) for <code>resource</code> at <code>amount</code> or <code>chips</code>.</td></tr>
 <tr id="http-get-api-402-verify"><td><code>GET&nbsp;/api/402/verify</code></td><td><code>resource</code></td><td>Verifies and redeems a single-use <code>Authorization: XCR-402 …</code> (or <code>X-XCR-Payment</code>) receipt once the matching payment has settled.</td></tr>
 </tbody>
@@ -385,7 +385,7 @@ match rpc_call(node, &amp;NodeRpcRequest::GetNetworkTelemetry, Duration::from_se
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h4>Credits sites</h4>

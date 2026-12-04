@@ -132,7 +132,7 @@
 <div class="dgm-art">
 <svg role="img" aria-labelledby="d2-t d2-d" viewBox="0 0 340 500">
 <title id="d2-t">A payment's path to finality</title>
-<desc id="d2-d">Five steps. 1, your wallet signs a transfer with a range proof. 2, a node passes it to this epoch's node committee. 3, nodes check the signature, the daily limit, the fee and that the nonce is unused, then vote. 4, with votes from two thirds of the committee's weight the payment is final, in about 150 to 250 milliseconds. 5, the recipient's wallet spots the payment by its view tag and claims it. Fees go 70 percent to the epoch's nodes, 15 percent to a reserve and 15 percent are burned.</desc>
+<desc id="d2-d">Five steps. 1, your wallet signs a transfer with a range proof. 2, a node passes it to this epoch's node committee. 3, nodes check the signature, the daily limit, the fee and that the nonce is unused, then vote. 4, with votes from two thirds of the committee's weight the payment is final, in about 150 to 250 milliseconds. 5, the recipient's wallet spots the payment by its view tag and claims it; the claim is confirmed at the next epoch seal. Fees go 70 percent to the epoch's nodes, 15 percent to a reserve and 15 percent are burned.</desc>
 <defs><marker id="d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="d-box" x="16" y="8" width="308" height="60" rx="12"/>
 <circle class="d-num" cx="42" cy="38" r="14"/><text class="d-num-t" x="42" y="43">1</text>
@@ -164,7 +164,7 @@
 </svg>
 </div>
 <figcaption>
-<p>A payment from one wallet changes only that wallet's state, so nodes don't need to put it in order with everything else: they check it, lock the sender's nonce so it can't be spent twice, and vote. Once two thirds of the committee's weight agrees, it's final. Shared state, such as a vault recovery, takes a three-round path instead, about 450 ms.</p>
+<p>A payment from one wallet changes only that wallet's state, so nodes don't need to put it in order with everything else: they check it, lock the sender's nonce so it can't be spent twice, and vote. Once two thirds of the committee's weight agrees, it's final. Contract operations, such as a swap, a vault withdrawal, opening a Pocket or claiming a payment into one, are not voted on one by one: they run in one agreed order when the epoch is sealed, so they confirm within a minute.</p>
 <ul class="refs"><li><span class="label">Reference</span><a href="../quick-start/#pay">Pay and claim</a> in the Quick start</li><li><a href="../rpc/#req-SubmitBulletproofFastPay"><code>SubmitBulletproofFastPay</code></a> and <a href="../rpc/#resp-FastPayReceipt"><code>FastPayReceipt</code></a> in the node RPC</li><li><a href="../cli/#cmd-pay"><code>xcr-cli pay</code></a>, <a href="../cli/#cmd-claim-stealth"><code>claim-stealth</code></a></li></ul>
 </figcaption>
 </figure>
@@ -283,7 +283,7 @@
 </div>
 <figcaption>
 <p>Nobody holds an upgrade key. A rule changes only when a release defines it and most of the network's compute signals for it, and you choose when to install. The emission schedule, the zero premine and the absence of any freeze can never change.</p>
-<div class="banner warning"><svg data-icon="clock" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><div><p>Today the tally exists but no node counts signals yet; it connects with the first signalled upgrade after launch. Until then, only a consensus-bug fix at a fixed epoch can change mainnet's rules.</p></div></div>
+<div class="banner warning"><svg data-icon="clock" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><div><p>Nodes tally signals at every epoch seal. No signalled upgrade has been proposed. <code>xcr-cli node-update-status</code> shows the tally a node reports.</p></div></div>
 <ul class="refs"><li><span class="label">Reference</span><a href="../run-a-node/#upgrade">Upgrading your node</a></li><li><a href="https://github.com/xcr-org/xcr-core/blob/main/docs/UPGRADES.md">UPGRADES.md</a>: the full rules and their status</li></ul>
 </figcaption>
 </figure>
@@ -297,7 +297,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h4>Credits sites</h4>

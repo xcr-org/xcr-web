@@ -64,7 +64,7 @@
       <div>
         <span class="chip on-gradient"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#flag-banner"/></svg>Practice network · test money only</span>
         <h1 id="hero-title">See the Credits network working, live</h1>
-        <p class="lead">Credits is private digital cash. This site shows aggregate network health, epoch progression, and supply. It never shows who paid whom, or how much.</p>
+        <p class="lead">Credits is private digital cash. This site shows aggregate network health, epoch progress and supply. It never shows who paid whom, or how much.</p>
         <form class="net-search" action="explorer/" method="get" role="search">
           <label for="q">Look something up</label>
           <div class="controls">
@@ -91,7 +91,7 @@
               <svg class="i" focusable="false"><use href="assets/icons.svg#shield-check"/></svg><svg class="i" focusable="false"><use href="assets/icons.svg#shield-check"/></svg><svg class="i" focusable="false"><use href="assets/icons.svg#shield-check"/></svg>
             </span>
             <span class="flow-label">Nodes check it</span>
-            <span class="flow-sub">elected each round by proof of work</span>
+            <span class="flow-sub">drawn each minute from the computers doing the network's work</span>
           </li>
           <li class="flow-step flow-done">
             <span class="flow-icon"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check-circle"/></svg></span>
@@ -99,7 +99,7 @@
             <span class="flow-sub">in under a second</span>
           </li>
         </ol>
-        <p class="flow-note"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock"/></svg>The amount and who you paid stay private.</p>
+        <p class="flow-note"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock"/></svg>A payment to a private address can't be linked to the person you paid.</p>
         <p class="flow-note"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#share-network"/></svg>Nodes carry encrypted messages and rotate committees every minute.</p>
       </figure>
     </div>
@@ -169,17 +169,17 @@
         <div class="card safety-card">
           <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#eye-slash"/></svg></span>
           <h3>Private by default</h3>
-          <p>Amounts are hidden and every payment goes to a one-time address. This explorer can't see them either.</p>
+          <p>A payment to a private address lands at a one-time address that can't be linked to the person paid. This site publishes network totals only.</p>
         </div>
         <div class="card safety-card">
           <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#atom"/></svg></span>
           <h3>Quantum-safe from launch</h3>
-          <p>Mainnet accounts are signed with classical and post-quantum keys together, so a quantum capability can't forge them.</p>
+          <p>Mainnet accounts are signed with classical and post-quantum keys together, so forging a signature would mean breaking both.</p>
         </div>
         <div class="card safety-card">
           <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#scales"/></svg></span>
           <h3>No one can change the rules alone</h3>
-          <p>Nobody holds an upgrade key. A new rule needs 85% of network compute work for 30 days, then 30 more days' notice.</p>
+          <p>Nobody holds an upgrade key. A new rule needs 85% of the network's compute work over 30 days, then 30 more days' notice.</p>
         </div>
         <div class="card safety-card">
           <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock-key"/></svg></span>
@@ -238,7 +238,7 @@
               </div>
               <div>
                 <dt><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#fingerprint"/></svg>Ledger fingerprint
-                  <details class="tip"><summary><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#question"/></svg><span class="visually-hidden">What is the ledger fingerprint?</span></summary><p class="tip-body">A 256-bit cryptographic digest summing up every balance and commitment on the ledger (“state root”).</p></details>
+                  <details class="tip"><summary><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="assets/icons.svg#question"/></svg><span class="visually-hidden">What is the ledger fingerprint?</span></summary><p class="tip-body">A 256-bit digest that summarises every balance and commitment on the ledger (the “state root”).</p></details>
                 </dt>
                 <dd><span data-live="state-root" class="skeleton">0000000000000000000000000000000000000000</span></dd>
               </div>
@@ -256,19 +256,19 @@
             <div class="empty">
               <span class="icon-tile success"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#lock"/></svg></span>
               <h4 class="mb-0">Private by design</h4>
-              <p>Credits publishes aggregate totals only. Payment amounts and who paid whom remain sealed.</p>
+              <p>This site publishes aggregate totals only. It doesn't list individual payments.</p>
             </div>
           </section>
 
           <section class="card" aria-labelledby="mainnet-title">
-            <div class="card-head"><h3 id="mainnet-title">Real money starts in</h3></div>
+            <div class="card-head"><h3 id="mainnet-title">Earliest mainnet launch in the current release</h3></div>
             <dl class="countdown" data-countdown aria-describedby="genesis-note">
               <div><dt>days</dt><dd data-live="cd-days">–</dd></div>
               <div><dt>hours</dt><dd data-live="cd-hours">–</dd></div>
               <div><dt>minutes</dt><dd data-live="cd-minutes">–</dd></div>
               <div><dt>seconds</dt><dd data-live="cd-seconds">–</dd></div>
             </dl>
-            <p class="data-note mt-4" id="genesis-note">Mainnet starts <span data-live="genesis">1 January 2027, 00:00 UTC</span>. Practice balances don't carry over.</p>
+            <p class="data-note mt-4" id="genesis-note">The launch gate in the current release can't open before <span data-live="genesis">1 January 2027, 00:00 UTC</span>. Mainnet opens when the network is ready; the date will be announced. Practice balances don't carry over.</p>
           </section>
         </div>
       </div>
@@ -295,7 +295,7 @@
         <a class="card card-link" href="releases/">
           <span class="icon-tile"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download-simple"/></svg></span>
           <h3 class="mt-4">Releases</h3>
-          <p class="muted">Node and app downloads you can verify.</p>
+          <p class="muted">Node and app downloads, with checksums.</p>
         </a>
       </div>
       <p class="data-note mt-4">Figures come from a periodic network snapshot updated about every 10 minutes. No cookies, no trackers.</p>
@@ -308,7 +308,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h2>Credits sites</h2>

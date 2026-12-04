@@ -1,28 +1,28 @@
 <p align="center"><img src="assets/brand/doc-banner.jpg" alt="Credits (XCR) — shield mark over vertical ∀ cryptographic and mathematical streams" width="100%" /></p>
 
-# Credits Websites & Brand Kit (`xcr-web`)
+# Credits websites and brand kit (`xcr-web`)
 
-Official static websites, shared design system tokens, brand kit, and research reports for **Credits (`XCR`)**:
+The four static websites, shared design tokens, brand kit and research reports for **Credits (`XCR`)**:
 
 | Domain | Folder | Cloudflare Worker | Purpose |
 | :--- | :--- | :--- | :--- |
-| **`xcr-credits.com`** | `web/com/` | `xcr-credits-com` | Product site, downloads, safety guides, and help center |
-| **`xcr-credits.org`** | `web/org/` | `xcr-credits-org` | Project overview, whitepaper, protocol specs, governance, and brand kit |
-| **`xcr-credits.dev`** | `web/dev/` | `xcr-credits-dev` | Developer guides and source-generated CLI, RPC, HTTP, and `xcr-sdk` references |
-| **`xcr-credits.net`** | `web/net/` | `xcr-credits-net` | Live network status, explorer, validator map, and release directory |
+| **`xcr-credits.com`** | `web/com/` | `xcr-credits-com` | Product site, downloads, safety guides and help centre |
+| **`xcr-credits.org`** | `web/org/` | `xcr-credits-org` | Project overview, whitepaper, protocol specifications, governance, roadmap and brand kit |
+| **`xcr-credits.dev`** | `web/dev/` | `xcr-credits-dev` | Developer guides, and CLI, RPC, HTTP and `xcr-sdk` references generated from source |
+| **`xcr-credits.net`** | `web/net/` | `xcr-credits-net` | Network status, explorer, node information and release downloads |
 
-Shared stylesheets, fonts, theme toggle, and icons live in `web/shared/` and are assembled into each site's `/shared/` directory by `scripts/build-sites.sh`.
+The shared stylesheet, fonts, theme toggle and logo live in `web/shared/`. `scripts/build-sites.sh` copies them into each site's `/shared/` directory.
 
-## Related Repositories
+## Related repositories
 
-- **[`xcr-org/xcr-core`](https://github.com/xcr-org/xcr-core)** — Zero-dependency core protocol, node (`xcr-node`), CLI (`xcr-cli`), SDK (`xcr-sdk`), and protocol specifications (`docs/`).
-- **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway)** — Merchant HTTP/JSON-RPC gateway, live web wallet, and the `explorer-data` network snapshot feed consumed by `xcr-credits.net`.
-- **[`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop)** — Credits Desktop (`xcr-desktop`) for Windows, macOS, and Linux, plus signed desktop release manifests.
-- **[`xcr-org/xcr-ios`](https://github.com/xcr-org/xcr-ios)** — Credits for iPhone & iPad (`xcr-ios`: UIKit, Keychain/Face ID, AVFoundation camera).
-- **[`xcr-org/xcr-android`](https://github.com/xcr-org/xcr-android)** — Credits for Android (`xcr-android`: NativeActivity, Android Keystore JNI, NDK Camera2).
-- **[`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui)** — Shared `#![forbid(unsafe_code)]` design system (`xcr-ui`) and mobile light-client engine (`xcr-mobile`).
+- **[`xcr-org/xcr-core`](https://github.com/xcr-org/xcr-core):** the protocol (19 crates with no third-party dependencies), the node (`xcr-node`), the command-line wallet (`xcr-cli`), the SDK (`xcr-sdk`) and the specifications (`docs/`).
+- **[`xcr-org/xcr-gateway`](https://github.com/xcr-org/xcr-gateway):** the self-hosted merchant gateway (checkout, paid APIs, a loopback-only browser wallet) and the `explorer-data` snapshot that `xcr-credits.net` reads.
+- **[`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop):** Credits Desktop for Windows, macOS and Linux, released through GitHub Releases with build attestation and a signed update manifest.
+- **[`xcr-org/xcr-ios`](https://github.com/xcr-org/xcr-ios):** Credits for iPhone and iPad.
+- **[`xcr-org/xcr-android`](https://github.com/xcr-org/xcr-android):** Credits for Android.
+- **[`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui):** the shared design system (`xcr-ui`), the mobile app engine (`xcr-mobile`) and the optional multi-chain wallet (`xcr-multichain`).
 
-## Building & Previewing Locally
+## Build and preview
 
 Assemble and link-check all four static sites:
 
@@ -30,32 +30,41 @@ Assemble and link-check all four static sites:
 bash scripts/build-sites.sh
 ```
 
-Rebuild or verify the source-generated developer site (`web/dev/`) against sibling checkouts of `xcr-core` and `xcr-gateway` (or custom paths via `XCR_CORE_DIR` and `XCR_GATEWAY_DIR`):
+Rebuild or check the generated parts of the developer site (`web/dev/`) against checkouts of `xcr-core` and `xcr-gateway` next to this repository (or set `XCR_CORE_DIR` and `XCR_GATEWAY_DIR`):
 
 ```bash
 rustc --edition 2024 -O scripts/dev-site.rs -o target/dev-site
-./target/dev-site build        # regenerate CLI, RPC, HTTP & SDK reference blocks
-./target/dev-site check        # verify zero drift and run HTML lints
+./target/dev-site build        # regenerate the CLI, RPC, HTTP and SDK reference blocks
+./target/dev-site check        # fail if anything generated is out of date; run the HTML checks
 ./target/dev-site serve 8000   # preview at http://127.0.0.1:8000/dev/
 ```
 
-Rebuild the project & specification pages on `web/org/` from `xcr-core/docs/`:
+Rebuild `web/org/`, both its hand-written pages (`web/org/src/`) and the pages generated from `xcr-core` documents (see [`web/org/README.md`](web/org/README.md)):
 
 ```bash
-rustc --edition 2021 -O web/org/tools/build.rs -o target/org-build
-./target/org-build
+rustc --edition 2021 -O web/org/tools/build.rs --out-dir target/org-build
+target/org-build/build
 ```
 
-See [`docs/WEBSITES.md`](docs/WEBSITES.md) and [`docs/DESIGN.md`](docs/DESIGN.md) for deployment details (Cloudflare Workers Builds via `web/wrangler/*.jsonc`) and visual guidelines.
+Rebuild the product site (`web/com/`) from `web/com/src/`:
 
-### Drift-Check Rules (`scripts/dev-site.rs`)
+```bash
+perl web/com/tools/build.pl
+perl web/com/tools/check.pl "$PWD/web/com"
+```
 
-GitHub Actions (`Websites` workflow) checks out `xcr-core` and `xcr-gateway` on every push and fails if `web/dev/` drifts from the Rust sources:
+`web/net/` is hand-written HTML with no build step.
+
+[`docs/WEBSITES.md`](docs/WEBSITES.md) describes each site's job and how the sites are published (Cloudflare Workers Builds, `web/wrangler/*.jsonc`). [`docs/DESIGN.md`](docs/DESIGN.md) is the visual guide.
+
+### Keeping the sites in step with the code
+
+The `Websites` workflow checks out `xcr-core` and `xcr-gateway` on every push and fails if `web/dev/` is out of date with the Rust sources:
 - Adding a public module in `xcr-sdk` requires an entry in `SDK_MODULES` in `scripts/dev-site.rs`.
 - Adding a CLI subcommand or flag variable in `xcr-cli/src/main.rs` requires an entry in `CLI_DOCS` / `value_hint`.
 - Adding a JSON-RPC method (`jsonrpc.rs`) or HTTP route (`live_wallet.rs` / `lib.rs`) in `xcr-gateway` requires an entry in `JSONRPC_DOCS` / `HTTP_DOCS`.
-- Whenever `xcr-core/docs/{WHITEPAPER,CONSENSUS_PONC,QUANTUM_READINESS,UPGRADES,SECURITY}.md` changes, also run `target/org-build` to refresh `web/org/`.
+- When `xcr-core/docs/{WHITEPAPER,CONSENSUS_PONC,QUANTUM_READINESS,ZK_COMPLIANCE,UPGRADES,SECURITY}.md`, `LICENSING.md` or `TRADEMARK.md` changes, run `target/org-build/build` to refresh `web/org/`. Nothing checks this automatically.
 
-## License
+## Licence
 
 Licensed under **Apache-2.0** ([`LICENSE`](LICENSE)); brand assets are governed by [`TRADEMARK.md`](TRADEMARK.md).

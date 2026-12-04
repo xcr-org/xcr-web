@@ -69,7 +69,7 @@ nav: features
               <span class="icon-tile">{{i:seal-check}}</span>
               <div>
                 <h3>Signed updates {{in-app}}</h3>
-                <p>Credits Desktop only installs an update whose signature matches the release key built into it and whose checksum matches the file. <a href="../../download/#check">How to check a download yourself</a>.</p>
+                <p>Credits Desktop installs an update only if it carries valid signatures from both release keys built into the app, a classical one and a quantum-resistant one, and its checksum matches the file. <a href="../../download/#check">How to check a download yourself</a>.</p>
                 <p class="where"><span>{{i:desktop}}Desktop</span></p>
               </div>
             </article>
@@ -83,7 +83,7 @@ nav: features
               <span class="icon-tile">{{i:detective}}</span>
               <div>
                 <h3>Private by default {{in-app}}</h3>
-                <p>Each private payment goes to a new one-time address and hides its amount, so the network can check it's valid without seeing who you paid or how much. When a shop or an exchange needs proof, your wallet can give them just that, without showing your balance or history.</p>
+                <p>Each payment to a private address goes to a new one-time address, so nobody reading the network can tell who you paid or link that person's payments together. The sender and the amount of such a payment stay visible. A private balance that hides all three is available from the command-line wallet today; the apps don't have a screen for it yet. When a shop or an exchange needs proof, your wallet can give them just that, without showing your balance or history.</p>
               </div>
             </article>
             <article class="card feature-item" id="no-freeze">
@@ -117,7 +117,7 @@ nav: features
               <span class="icon-tile">{{i:bell-ringing}}</span>
               <div>
                 <h3>Alerts and look-alike warnings {{in-app}}</h3>
-                <p>Get told when money moves, and get a clear warning, first on the review, when an address looks like one of your contacts' but isn't.</p>
+                <p>Get told when money moves, and get a clear warning on the review when an address looks like one of your contacts' but isn't.</p>
               </div>
             </article>
             <article class="card feature-item" id="checkup">

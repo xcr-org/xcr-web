@@ -2,7 +2,9 @@
 
 # Credits design system
 
-How Credits Mobile (Android and iPhone), Credits Desktop and the four Credits websites look and behave, and why. This is the brief for the 2026-12 redesign: the apps and sites should feel modern, crisp and calm, and every feature a person can use should have an obvious home.
+How Credits Mobile (Android and iPhone), Credits Desktop and the four Credits websites look and behave, and why. This is the specification for the 2026-12 redesign: the apps and sites should feel modern, crisp and calm, and every feature a person can use should have an obvious home.
+
+This file is kept identical in [`xcr-org/xcr-ui`](https://github.com/xcr-org/xcr-ui), [`xcr-org/xcr-desktop`](https://github.com/xcr-org/xcr-desktop) and [`xcr-org/xcr-web`](https://github.com/xcr-org/xcr-web). Edit it in `xcr-ui` and copy it to the other two. Paths that begin with `crates/` are in `xcr-ui` unless another repository is named; paths that begin with `web/` or `assets/brand/` are in `xcr-web`. Where this document and the code differ on a value, the tokens in `crates/xcr-ui/src/tokens.rs` are what the apps draw.
 
 The brand stays recognisable: the teal-to-blue banner gradient, the Credits mark and the action blue. Everything else (neutrals, type, icons, spacing, components, navigation) is redrawn here.
 
@@ -23,7 +25,7 @@ These come from the usability research in the sources (§12). Each one says what
 
 ## 2. Brand and colour
 
-Tokens live in `crates/xcr-ui` (apps) and `web/shared/credits.css` (websites). Names and values match in both.
+Tokens live in `crates/xcr-ui/src/tokens.rs` (apps) and `web/shared/credits.css` (websites). Names and values match in both.
 
 ### Brand
 
@@ -36,7 +38,7 @@ Tokens live in `crates/xcr-ui` (apps) and `web/shared/credits.css` (websites). N
 
 ### The mark
 
-The Credits logo is the shield mark: a two-layer shield with the Credits symbol, the Double-Bar V, in white, and nothing behind it. The outer shield runs from `#1888b8` at the top to `#094d8e` at the bottom; the inner shield runs the other way, from `#0b5eaa` at the top to `#2090c1` at the bottom (`xcr_ui::MARK_OUTER` and `MARK_INNER`). The symbol's bars cross its arms by the same short amount, so the upper bar is longer. The mark is drawn full height and stretched 1.2025× sideways (`xcr_ui::MARK_STRETCH`), so it fills the same square as the circular coin icons beside it; the white symbol keeps at least 3.6:1 contrast everywhere on the inner shield. The same artwork is the app icon, the favicon and the ticker icon exchanges and wallets show for XCR. Sources and exports live in `assets/brand/` (see its README); the apps draw it with `xcr_ui::paint_mark` / `xcr_ui::mark`. Below 48 px use `credits-mark-small.svg`, whose shield fills more of its canvas. The symbol has one geometry everywhere (line width 10 units against a 62-unit-tall V, bars at 20 and 38 units below its top), so its lines and the gap above the V's point scale in proportion at every size. In the mark the symbol is drawn at 1.25× that geometry and centred vertically: the gap from its arms to the inner shield's top edge equals the gap from its point to the inner shield's point. Never recolour, outline or crop it, and don't put it on the brand gradient, where the shield disappears (use the white symbol there); the symbol alone (`credit-symbol.svg`) is for text and one-colour uses.
+The Credits logo is the shield mark: a two-layer shield with the Credits symbol, the Double-Bar V, in white, and nothing behind it. The outer shield runs from `#1888b8` at the top to `#094d8e` at the bottom; the inner shield runs the other way, from `#0b5eaa` at the top to `#2090c1` at the bottom (`xcr_ui::MARK_OUTER` and `MARK_INNER`). The symbol's bars cross its arms by the same short amount, so the upper bar is longer. The mark is drawn full height and stretched 1.2025× sideways (`xcr_ui::MARK_STRETCH`), so it fills the same square as the circular coin icons beside it; the white symbol keeps at least 3.6:1 contrast everywhere on the inner shield. The same artwork is the app icon, the favicon and the ticker icon exchanges and wallets show for XCR. Sources and exports live in `assets/brand/` in `xcr-web` (see its README); the apps draw it with `xcr_ui::paint_mark` / `xcr_ui::mark`. Below 48 px use `credits-mark-small.svg`, whose shield fills more of its canvas. The symbol has one geometry everywhere (line width 10 units against a 62-unit-tall V, bars at 20 and 38 units below its top), so its lines and the gap above the V's point scale in proportion at every size. In the mark the symbol is drawn at 1.25× that geometry and centred vertically: the gap from its arms to the inner shield's top edge equals the gap from its point to the inner shield's point. Never recolour, outline or crop it, and don't put it on the brand gradient, where the shield disappears (use the white symbol there); the symbol alone (`credit-symbol.svg`) is for text and one-colour uses.
 
 ### Action blue
 
@@ -96,15 +98,17 @@ Follows the device by default; Light and Dark are explicit choices in Settings. 
 | Subhead | 14 / 20 | 400–500 | secondary lines |
 | Caption | 12 / 16 | 500 | labels, footnotes, chips |
 
-- **Amounts use tabular figures** so columns of numbers line up and balances don't jitter as they update. egui cannot switch OpenType features, so the apps embed an Inter build with tabular figures frozen in (allowed by the OFL as a renamed derivative, e.g. "Credits Inter").
+The apps embed three static weights (400, 500 and 600), because egui draws one weight per font file. They draw the 650 roles in SemiBold (600) and Subhead in Regular (400) unless a screen asks for Medium.
+
+- **Amounts use tabular figures** so columns of numbers line up and balances don't jitter as they update. egui cannot switch OpenType features, so the apps embed Credits Inter, an Inter build with tabular digits frozen in (the OFL allows this for a renamed derivative). `crates/xcr-ui/assets/fonts/README.md` describes how it is built.
 - Amounts use thousands separators, keep every significant digit and show at least two decimals: `1,284.52 XCR`, never `1284.520000 XCR`. The balance shows the currency code smaller than the number.
-- Text sizes follow the system setting (Dynamic Type on iPhone, font scale on Android, browser zoom on the web) up to 200% without clipping.
+- Text sizes follow the system setting (Dynamic Type on iPhone, font scale on Android, browser zoom on the web) up to 200% without clipping. The shared screens already take a text scale from the platform layer; reading the system setting on a device is listed as remaining work in the `xcr-ios` and `xcr-android` documentation.
 
 ## 4. Space, shape, depth, motion
 
 - **Spacing:** 4-point grid: 4, 8, 12, 16, 20, 24, 32, 40, 56. Phone screen margin 16 (20 on larger phones); card padding 16; 12 between cards; 24 between sections. Desktop content gutter 24–32.
 - **Corner radius:** 8 for controls and chips, 14 for cards, 20 for sheets and the balance card, full pill for segmented controls and tags.
-- **Depth:** light mode uses two soft shadows (`0 1px 2px rgba(15,23,42,.06)` for cards, `0 8px 24px rgba(15,23,42,.12)` for sheets and menus). Dark mode uses a 1 px `border` instead of shadows.
+- **Depth:** light mode uses two soft shadows (`0 1px 2px rgba(15,23,42,.06)` for cards, `0 8px 24px rgba(15,23,42,.12)` for sheets and menus). Dark mode gives cards a 1 px `border` and no shadow; sheets and menus keep a border and a deeper black shadow (`0 12px 32px rgba(0,0,0,.45)`) so they still separate from the scrim.
 - **Motion:** 150–250 ms, ease-out in and ease-in out; sheets slide, lists don't bounce. Balances count to new values once, never loop. Everything honours the system "reduce motion" setting.
 - **Touch targets:** at least 48 × 48 pt on phones with 8 pt between targets (meets iOS 44 pt, Android 48 dp and WCAG 2.5.8). Pointer targets on desktop at least 32 px tall.
 
@@ -127,7 +131,7 @@ Built once in `xcr-ui` and once in `web/shared/credits.css`; screens use these i
 | **Card** | `surface`, radius 14, padding 16, optional header with title and one text action ("See all"). |
 | **List row** | Leading avatar or icon tile, title and subtitle, trailing value and status chip. The whole row is the target; a chevron only when it opens a new screen. |
 | **Activity row** | Direction icon + words ("Received from @sam", "Swap XCR → USDC"), time, signed amount, status chip when not final. Grouped by day. |
-| **Buttons** | Primary (filled), Secondary (tinted), Tertiary (text), Destructive (danger outline, filled only inside its own confirmation). Height 48 on phones, 36–40 on desktop. One primary per screen. |
+| **Buttons** | Primary (filled), Secondary (tinted), Tertiary (text), Destructive (danger outline, filled only inside its own confirmation). Height 48 on phones and 40 on desktop; the compact size is 40 on phones and 32 on desktop. One primary per screen. |
 | **Segmented control** | Pill track for 2–4 peer views (Swap / Orders / Other coins / Cash; Week / Month / Year). |
 | **Inputs** | Label above, helper or error below, never placeholder-only. Amount input: big number, currency switch (XCR ⇄ fiat), "Max" chip, available balance under it. Recipient input: paste, scan, contacts; recognises `@handles`, addresses and payment requests. |
 | **Review sheet** | Bottom sheet on phones (drag handle, medium and full detents), centred dialog on desktop. Plain-language summary, full address in groups, fee, total, "first time paying this address" note, hold-to-confirm or biometric on phones. |
@@ -145,10 +149,11 @@ Features are grouped by what someone is trying to do. When a feature is added, i
 
 | Home | What's there |
 |---|---|
-| **Home** | Balance card and quick actions; things that need you ("2 held payments to review", "Vault withdrawal ready on Thu", "Back up your phrase"); holdings; recent activity. |
+| **Home** | Balance card and quick actions; things that need you ("2 held payments to review", "Vault withdrawal ready on Thu", "Back up your phrase"); holdings; recent activity. On phones, a row here opens Other assets. |
 | **Pay** | Send; Receive (QR, `@handle`, payment requests); Request and invoices (priced in dollars or euros, paid in XCR); pay buttons; pre-signed and cancellable sends; payment lanes; contacts and handles; merchant tools and compliance reports. |
 | **Trade** | Swap (best of pool and order book); limit orders and the book; other coins (cross-chain swaps and their status); cash (P2P bank-transfer trades step by step); converting payments and bundles. |
 | **Grow** | Pool liquidity; the 24-hour Safety Vault; on desktop, earnings from mining and proving. |
+| **Other assets** | An optional wallet for Bitcoin, Litecoin, Ether, USDC, USDT, Solana and XRP, held by the same recovery phrase. It is off until the user turns it on, and the app asks no server about these chains while it is off. On phones it opens from Home; on desktop it is a sidebar destination under Money. |
 | **You** (phone) / sidebar groups (desktop) | Together (held payments, group pledges, polls, burn receipts); Ownership (deeds, endorsements, deposit filter); Family and recovery; Security checkup; Offline and connectivity; Settings (appearance, currency, network, lock, licences); Advanced (privacy controls, node). |
 
 Every feature must be reachable in at most three taps or clicks from launch, and findable by search on desktop.
@@ -161,23 +166,23 @@ One Rust codebase (`crates/xcr-mobile`), two platform feels.
 - **Edge to edge:** content scrolls behind translucent system bars; nothing interactive sits under the status bar, notch, home indicator or gesture bar.
 - **Back:** Android predictive back and iOS swipe-from-edge both close sheets and pop screens. Every flow can be left without losing typed input.
 - **Sheets:** confirmations and pickers are bottom sheets with a scrim; Cancel, scrim tap and Back all close them.
-- **Biometrics:** unlocking and confirming large payments use Face ID / Touch ID / Android BiometricPrompt, with the PIN as the fallback.
-- **Haptics:** a light tick on selection changes, a success pattern after a confirmed send, a warning pattern on a refused action. Off when the system turns haptics off.
+- **Biometrics:** unlocking and confirming large payments use Face ID / Touch ID / Android BiometricPrompt, with the PIN as the fallback. Today the apps offer biometric unlock on iPhone and iPad only; the `xcr-ios` and `xcr-android` documentation lists what remains.
+- **Haptics:** a light tick on selection changes, a success pattern after a confirmed send, a warning pattern on a refused action. Off when the system turns haptics off. The shared screens raise these events; the platform layers do not play them yet.
 - **Onboarding:** three short screens (what Credits is, private by default, your phrase is your account), then create or restore. Backing up the phrase is nudged from Home until done, not forced before the first look; verifying it never relies on memory alone (WCAG 3.3.8).
 
 ## 9. Desktop
 
 Same rules, adapted for a pointer, a keyboard and a large window. The layout takes inspiration from modern admin dashboards (left navigation, stat tiles across the top, cards in a grid), redrawn in Credits' own style.
 
-- **Shell:** a left sidebar (240 px, collapsible to 72 px icons) with grouped sections: **Overview** (Home, Activity), **Money** (Pay, Trade, Grow), **Community** (Together, Ownership), **Earn** (Mining and proving, Node), **Account** (Security and recovery, Settings, Advanced). A top bar with search / command palette (Ctrl+K / ⌘K), the network and sync pill, hide balances and lock.
-- **Home:** a row of stat tiles (portfolio, available, in vault, earned this week), then a two-column grid: activity and holdings on the left; things that need you, market and earnings chart on the right. Collapses to one column under 1100 px.
+- **Shell:** a left sidebar (240 px, collapsible to 72 px icons) with grouped sections: **Overview** (Home, Activity), **Money** (Pay, Trade, Grow, Other assets), **Community** (Together, Ownership), **Earn** (Mining and proving, Node), **Account** (Security and recovery, Settings, Advanced). A top bar with search / command palette (Ctrl+K / ⌘K), the network and sync pill, hide balances and lock.
+- **Home:** a row of stat tiles (portfolio, available, in vault, earned this session), then a two-column grid: activity and holdings on the left; things that need you, market and earnings chart on the right. Collapses to one column under 1100 px.
 - **Keyboard:** every action reachable by keyboard with a visible focus ring; Enter submits, Escape closes, shortcuts listed in the command palette.
 - **Hover:** hover states on everything clickable; tooltips on icon-only controls; tables have sticky headers and sortable columns.
 - **Width:** text held to about 72 characters; forms to 560 px.
 
 ## 10. Websites
 
-Four sites with one look, defined in [`docs/WEBSITES.md`](WEBSITES.md): **xcr-credits.com** (the product), **xcr-credits.org** (the project), **xcr-credits.dev** (developers), **xcr-credits.net** (the live network). Static HTML and one shared stylesheet, no trackers and no third-party scripts.
+Four sites with one look, defined in [`docs/WEBSITES.md` in `xcr-web`](https://github.com/xcr-org/xcr-web/blob/main/docs/WEBSITES.md): **xcr-credits.com** (the product), **xcr-credits.org** (the project), **xcr-credits.dev** (developers), **xcr-credits.net** (the live network). Static HTML and one shared stylesheet, no trackers and no third-party scripts.
 
 ## 11. Accessibility checklist (WCAG 2.2 AA)
 

@@ -80,16 +80,16 @@
           <h2 class="see-title"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#check-circle"/></svg>What you'll see</h2>
           <ul>
             <li>That a payment was confirmed, and in which epoch</li>
-            <li>The canonical ledger state root</li>
-            <li>Aggregate supply, fee burns, and network health</li>
+            <li>The ledger fingerprint (state root)</li>
+            <li>Aggregate supply, fee burns and network health</li>
           </ul>
         </div>
         <div class="see-col see-private">
           <h2 class="see-title"><svg class="i i-sm" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#lock"/></svg>What stays private</h2>
           <ul>
-            <li>How much was paid</li>
-            <li>Who paid whom</li>
-            <li>What anyone holds privately</li>
+            <li>Individual payments: this site doesn't list them</li>
+            <li>Who was paid at a private address</li>
+            <li>What anyone holds in a private balance</li>
           </ul>
         </div>
       </div>
@@ -163,29 +163,29 @@
 
       <section class="net-section" aria-labelledby="root-title">
         <div class="card">
-          <div class="card-head"><h2 id="root-title" class="section-title mb-0">Canonical ledger fingerprint</h2></div>
-          <p class="muted">Every account, commitment, and contract on the network folds into a single 256-bit Radix-Merkle state root:</p>
+          <div class="card-head"><h2 id="root-title" class="section-title mb-0">Ledger fingerprint</h2></div>
+          <p class="muted">Every account, commitment and contract on the network is summarised in one 256-bit state root:</p>
           <p class="mt-4"><span data-live="state-root" class="skeleton">0000000000000000000000000000000000000000</span></p>
         </div>
       </section>
 
       <section class="net-section" aria-labelledby="mainnet-title">
         <div class="card">
-          <div class="card-head"><h2 id="mainnet-title" class="section-title mb-0">Mainnet starts in</h2></div>
+          <div class="card-head"><h2 id="mainnet-title" class="section-title mb-0">Earliest mainnet launch in the current release</h2></div>
           <dl class="countdown" data-countdown aria-describedby="genesis-note">
             <div><dt>days</dt><dd data-live="cd-days">–</dd></div>
             <div><dt>hours</dt><dd data-live="cd-hours">–</dd></div>
             <div><dt>minutes</dt><dd data-live="cd-minutes">–</dd></div>
             <div><dt>seconds</dt><dd data-live="cd-seconds">–</dd></div>
           </dl>
-          <p class="data-note mt-4" id="genesis-note">Mainnet genesis: <span data-live="genesis">1 January 2027, 00:00 UTC</span>. Practice balances don't carry over.</p>
+          <p class="data-note mt-4" id="genesis-note">The launch gate in the current release can't open before <span data-live="genesis">1 January 2027, 00:00 UTC</span>. Mainnet opens when the network is ready; the date will be announced. Practice balances don't carry over.</p>
         </div>
       </section>
     </div>
 
     <section class="net-section" aria-labelledby="join-title">
       <h2 id="join-title" class="section-title">Join the practice network</h2>
-      <p class="muted">Install the Credits app and switch it to the practice network, or run a node with <code>xcr-node peer --testnet</code>. Downloads and checksums are on the <a href="../releases/">releases page</a>.</p>
+      <p class="muted">Install the Credits app, which starts on the practice network, or <a href="https://xcr-credits.dev/run-a-node/">run a node</a>. Downloads and checksums are on the <a href="../releases/">releases page</a>.</p>
     </section>
   </div>
 </main>
@@ -195,7 +195,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h2>Credits sites</h2>

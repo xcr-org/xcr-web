@@ -1,10 +1,10 @@
 <div class="container page-head">
   <span class="eyebrow">Roadmap and status</span>
   <h1>Where Credits stands</h1>
-  <p class="lead">What exists today, what lands around mainnet, and what comes after. Everything here is taken from the project's documents, which are kept up to date as work lands. Where they give no date, neither does this page.</p>
+  <p class="lead">What exists today, what remains before mainnet, and what comes after. Everything here is taken from the project's documents and code. Where they give no date, neither does this page.</p>
   <div class="hero-meta">
-    <span class="chip info">{{icon:calendar}}Mainnet: 1 January 2027, 00:00 UTC</span>
-    <span class="chip">{{icon:clock}}Checked against the documents of 1 December 2026</span>
+    <span class="chip info">{{icon:calendar}}Mainnet date to be announced</span>
+    <span class="chip">{{icon:clock}}Checked against the code and documents of 4 December 2026</span>
   </div>
 </div>
 
@@ -24,7 +24,7 @@
               <li>Adaptive batched node votes with real signature checks.</li>
               <li>A post-quantum network handshake, hybrid stealth addresses, and k-of-n hybrid multisig in place of FROST.</li>
               <li>Secret keys from the operating system's random number generator instead of the clock. The release key and the mainnet node wallets were replaced on 30 November 2026.</li>
-              <li>A quantum-safe STARK shielded pool with viewing keys, built in five stages.</li>
+              <li>A quantum-safe STARK shielded pool with viewing keys, live on the practice network.</li>
               <li>The original RingCT shielded pool, which wasn't quantum-safe, removed before launch (1 December 2026).</li>
               <li>Fresh guardian keys for wallets restored from their recovery words (1 December 2026).</li>
             </ul>
@@ -34,21 +34,21 @@
       <li>
         <span class="icon-tile">{{icon:git-merge}}</span>
         <div>
-          <div class="when">Meant to land before genesis</div>
-          <h3>Upgrades, Phase A <span class="chip info">{{icon:info}}Built and tested, not released</span></h3>
+          <div class="when">December 2026</div>
+          <h3>Upgrade machinery <span class="chip success">{{icon:check-circle}}Built and tested</span></h3>
           <div class="card">
-            <p>The machinery that lets the rules change safely after launch: a rule schedule per network keyed by epoch, fixed-epoch emergency activations, signal bits bound into compute shares, version checks and "upgrade required" warnings between peers, a write-ahead log that refuses newer records instead of cutting them short, a second signature on the desktop update manifest, and polls switched off on mainnet.</p>
-            <p class="muted">It changes the share and sync formats, so practice-network nodes and wallets must upgrade together, once. <a href="{{root}}upgrades/#9-status">Details</a></p>
+            <p>The machinery that lets the rules change safely after launch: a rule schedule per network keyed by epoch, fixed-epoch emergency activations, and signalled upgrades that the node tallies at every epoch seal and locks in at 85% of compute. Nodes exchange version checks and "upgrade required" warnings, report upgrade status over RPC, and can update themselves from signed releases in staged waves with automatic rollback. Polls are switched off on mainnet.</p>
+            <p class="muted">No signalled upgrade has been proposed. <a href="{{root}}upgrades/#9-status">Details</a></p>
           </div>
         </div>
       </li>
       <li>
         <span class="icon-tile warning">{{icon:shield-check}}</span>
         <div>
-          <div class="when">Before mainnet value depends on it</div>
-          <h3>Independent security audit <span class="chip warning">{{icon:clock}}Planned</span></h3>
+          <div class="when">No date given</div>
+          <h3>Independent security audit <span class="chip warning">{{icon:clock}}Not done yet</span></h3>
           <div class="card">
-            <p>The post-quantum cryptography, the STARK system, the shielded pool and the swap contract have not been externally audited. An independent audit is planned before mainnet value depends on them.</p>
+            <p>The cryptography is checked against official NIST test vectors and adversarial tests, but the post-quantum cryptography, the STARK system and the shielded pool have not had an independent external audit. The project recommends one as value on mainnet grows.</p>
             <p class="muted"><a href="{{root}}security/#4-verifying-the-code">Verifying the code yourself</a></p>
           </div>
         </div>
@@ -56,21 +56,21 @@
       <li>
         <span class="icon-tile">{{icon:rocket}}</span>
         <div>
-          <div class="when">1 January 2027, 00:00 UTC</div>
+          <div class="when">Date to be announced</div>
           <h3>Mainnet genesis</h3>
           <div class="card">
-            <p>Epoch 0 of <code>xcr-mainnet-2027</code>. Until then, mainnet nodes wait in standby so no work can be done ahead of time. At launch, the first Bitcoin block mined at or after midnight seeds the first epoch, with circulating supply at exactly zero. Until this moment, anything live is the practice network.</p>
+            <p>Epoch 0 of <code>xcr-mainnet-2027</code>. Mainnet opens when the network is ready. Until then, mainnet nodes wait in standby so no work can be done ahead of time. At launch, the first Bitcoin block mined at or after the launch time seeds the first epoch, with circulating supply at exactly zero. Until that moment, anything live is the practice network.</p>
           </div>
         </div>
       </li>
       <li>
         <span class="icon-tile">{{icon:scales}}</span>
         <div>
-          <div class="when">After genesis</div>
-          <h3>Upgrades, Phase B <span class="chip">{{icon:clock}}Later</span></h3>
+          <div class="when">No date given</div>
+          <h3>Newer features in the apps <span class="chip">{{icon:clock}}Command line and SDK only</span></h3>
           <div class="card">
-            <p>Connecting the 85% compute tally to the node, so deployments can move through signalling, lock-in, grace and activation. It ships in the same release as the first signalled upgrade. Until then, nothing counts signals, and the only way mainnet rules can change is an emergency consensus-bug fix at a fixed epoch.</p>
-            <p class="muted">Also after genesis: a status RPC that reports the protocol version of a node and its peers.</p>
+            <p>Several features are built and tested in the protocol, the command-line wallet and the SDK, but the phone and desktop apps have no screens for them yet: metered cheques, milestone crowdfunding, PIN cash links, group tabs, the estate seal, the new-recipient shield and co-pilot, silent SOS, and the private balance. The gateway's paid streams and micropass are available to developers.</p>
+            <p class="muted">Key rotation is specified and has a reserved place in the rules, but no node applies it, so it is not available. <a href="https://xcr-credits.dev/sdk/">SDK reference</a></p>
           </div>
         </div>
       </li>
@@ -81,7 +81,7 @@
           <h3>Remaining quantum work <span class="chip">{{icon:clock}}Planned</span></h3>
           <div class="card">
             <ul>
-              <li>A post-quantum (hybrid) key for signing desktop releases.</li>
+              <li>Every updater already requires a post-quantum signature on a release. The project's post-quantum release key must be pinned in the code before the next release.</li>
             </ul>
             <p class="muted"><a href="{{root}}how-it-works/quantum/#9-work-order-and-status">The full work order</a></p>
           </div>
@@ -118,13 +118,13 @@
         <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           <tr><td><a href="{{root}}how-it-works/quantum/#2-current-inventory">Post-quantum accounts, votes, multisig, handshake and stealth addresses</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Hybrid classical and post-quantum; not yet externally audited.</td></tr>
-          <tr><td><a href="{{root}}how-it-works/quantum/#9-work-order-and-status">Quantum-safe STARK shielded pool &amp; Clean-Origin Proofs</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>128-bit sound Goldilocks FRI-STARK pool + post-quantum zero-knowledge Clean-Origin association proofs; external audit before mainnet.</td></tr>
-          <tr><td><a href="{{root}}upgrades/#9-status">Upgrade machinery (Phase A) &amp; HTTP 402 / MCP AI-Agent Pockets</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Epoch rule table, 32-bit WAL framing, CLI signature verifiers, and scoped HTTP 402 + MCP agent payment middleware in <code>xcr-gateway</code>.</td></tr>
-          <tr><td><a href="{{root}}upgrades/#9-status">85% / 30-day / 30-day tally</a></td><td><span class="chip warning">{{icon:clock}}Exists, not connected</span></td><td>Unit-tested; connected in Phase B, after genesis.</td></tr>
+          <tr><td><a href="{{root}}how-it-works/quantum/#9-work-order-and-status">Quantum-safe STARK shielded pool and clean-origin proofs</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Live on the practice network, from the command-line wallet. Not yet externally audited.</td></tr>
+          <tr><td><a href="{{root}}upgrades/#9-status">Upgrade machinery, and paid APIs and agent payments in the gateway</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Epoch rule schedule and fixed-epoch activations in the node; HTTP 402 challenges, metered streams, the micropass and a scoped MCP endpoint in <code>xcr-gateway</code>.</td></tr>
+          <tr><td><a href="{{root}}upgrades/#9-status">85% / 30-day / 30-day tally</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Built into the node and tallied at every epoch seal. No signalled upgrade has been proposed.</td></tr>
           <tr><td><a href="{{root}}upgrades/#6-what-mainnet-doesnt-have-coin-weighted-parameter-voting">Advisory polls</a></td><td><span class="chip">{{icon:info}}Practice network only</span></td><td>Results are never applied on any network. Mainnet refuses them.</td></tr>
-          <tr><td><a href="{{root}}upgrades/#9-status">Signed desktop &amp; node update manifests</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>V3 hybrid Schnorr + ML-DSA-65 manifest verification built into Desktop, Node, and <code>xcr-cli release-verify</code>.</td></tr>
-          <tr><td><a href="{{root}}security/#4-verifying-the-code">External audit</a></td><td><span class="chip warning">{{icon:clock}}Planned</span></td><td>Before mainnet value depends on the parts above.</td></tr>
-          <tr><td><a href="{{root}}security/#3-threats-and-mitigations">Catch-up sync verification</a></td><td><span class="chip success">{{icon:check-circle}}Hardened</span></td><td>Sync chunks verify full ledger Merkle state roots and PoNC share proofs, rejecting mismatched peers automatically.</td></tr>
+          <tr><td><a href="{{root}}upgrades/#9-status">Signed desktop and node update manifests</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Desktop, node and <code>xcr-cli release-verify</code> require a classical and a post-quantum signature. The post-quantum release key must be pinned before the next release.</td></tr>
+          <tr><td><a href="{{root}}security/#4-verifying-the-code">External audit</a></td><td><span class="chip warning">{{icon:clock}}Not done yet</span></td><td>Recommended as value on mainnet grows.</td></tr>
+          <tr><td><a href="{{root}}security/#3-threats-and-mitigations">Catch-up sync verification</a></td><td><span class="chip success">{{icon:check-circle}}Done</span></td><td>Sync chunks are checked against ledger state roots and compute-share proofs; peers that don't match are rejected.</td></tr>
         </tbody>
       </table>
     </div>

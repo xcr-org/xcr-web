@@ -9,8 +9,8 @@ The network site: home, explorer, status, validators and releases. Static HTML o
 ## Where the data comes from
 
 Everything live goes through [`assets/data.js`](assets/data.js). Today it reads `explorer.json`
-from the `explorer-data` branch, which `.github/workflows/explorer.yml` writes about every
-10 minutes with `xcr-gateway --snapshot`. That snapshot has network totals and one probe per seed
+from the `explorer-data` branch of `xcr-gateway`, which that repository's
+`.github/workflows/explorer.yml` writes about every 10 minutes with `xcr-gateway --snapshot`. That snapshot has network totals and one probe per seed
 validator, nothing more.
 
 To switch to a public gateway, set `GATEWAY` in `data.js` to its origin and add that origin to
@@ -24,9 +24,11 @@ What the network doesn't publish yet, and the site says so where it would appear
   for the node's `ResolveHandle`);
 - measured finality time;
 - validator operators, software versions and uptime history;
-- upgrade signalling progress (nothing counts signals until Phase B, see `docs/UPGRADES.md` §9);
+- upgrade signalling progress (nodes count signals and report them over `GetNodeUpdateStatus`, see
+  `docs/UPGRADES.md` §9 in `xcr-core`, but the snapshot doesn't carry the tally);
 - an incident log;
-- signatures for release downloads (they have SHA-256 checksums only).
+- signatures for the command-line archives (they have SHA-256 checksums only; the signed update
+  manifests are checked by the node and Credits Desktop themselves).
 
 ## Paths
 
@@ -43,5 +45,9 @@ offline.
 
 The releases page is updated by hand with each release: copy the checksums from the release's
 `.sha256` files.
+
+The countdown on the home and explorer pages shows the earliest launch time the current release
+allows, read from `mainnet_genesis_utc` in the snapshot (`assets/ui.js`, `startCountdown`). It is
+not a launch date: mainnet launches when the network is ready.
 
 Icons in `assets/icons.svg` are from [Phosphor](https://github.com/phosphor-icons/core) (MIT).

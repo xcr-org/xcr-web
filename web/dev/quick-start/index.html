@@ -91,20 +91,24 @@
 <div class="chip-row"><span class="chip warning"><svg data-icon="flask" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg>Practice network</span><span class="chip">About 10 minutes</span></div>
 <p class="lead">Install the Credits command-line tools, make two practice wallets and send a payment from one to the other. Everything here runs on the practice network, where XCR is free and has no value.</p>
 
-<div class="banner"><svg data-icon="info" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><div><p>The practice network (<code>xcr-testnet-beta-2027</code>) is live today. Mainnet (<code>xcr-mainnet-2027</code>) starts on 1 January 2027 at 00:00 UTC. Every command below takes <code>--testnet</code>; leave it out and <code>xcr-cli</code> talks to a node on your own computer at <code>127.0.0.1:9400</code>.</p></div></div>
+<div class="banner"><svg data-icon="info" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><div><p>The practice network (<code>xcr-testnet-beta-2027</code>) is live today. Mainnet (<code>xcr-mainnet-2027</code>) opens when the network is ready; the date will be announced. Every command below takes <code>--testnet</code>; leave it out and <code>xcr-cli</code> talks to a node on your own computer at <code>127.0.0.1:9400</code>.</p></div></div>
 
 <h2 id="install">Install the tools</h2>
-<p>The installer downloads <code>xcr-cli</code>, <code>xcr-node</code> and <code>xcr-gateway</code> from GitHub Releases, checks their SHA-256 checksum, and installs them in <code>~/.local/bin</code>. The command names one release twice: in the address of the installer script, so you run the script as it was published with that release and not whatever is on the main branch today, and in <code>XCR_VERSION</code>, the release it downloads. To install a newer release from the <a href="https://xcr-credits.net/releases/">network site</a> or <a href="https://github.com/xcr-org/xcr-core/releases">GitHub Releases</a>, change both; at the time of writing the latest is <code>v0.5.2-testnet</code>.</p>
+<p>The installer downloads <code>xcr-cli</code> and <code>xcr-node</code> from GitHub Releases, checks the archive against the SHA-256 checksum published with the same release, and installs them in <code>~/.local/bin</code>. The checksum catches a damaged download. It is not a signature: anyone who could change the release could change both files, so read the script or build from source if you need more assurance. The command names one release twice: in the address of the installer script, so you run the script as it was published with that release and not whatever is on the main branch today, and in <code>XCR_VERSION</code>, the release it downloads. To install a newer release from the <a href="https://xcr-credits.net/releases/">network site</a> or <a href="https://github.com/xcr-org/xcr-core/releases">GitHub Releases</a>, change both; at the time of writing the latest is <code>v0.5.2-testnet</code>.</p>
 <div class="code-block"><span class="code-title">Linux (x86-64) and macOS</span><pre><code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.sh | XCR_VERSION=v0.5.2-testnet sh
 export PATH="$HOME/.local/bin:$PATH"
 xcr-cli --version</code></pre></div>
-<p>Read the script before you run it if you'd like to: it's <a href="https://github.com/xcr-org/xcr-core/blob/v0.5.2-testnet/scripts/install.sh">under 90 lines of shell</a>.</p>
+<p>You can read the script before you run it: it is <a href="https://github.com/xcr-org/xcr-core/blob/v0.5.2-testnet/scripts/install.sh">under 90 lines of shell</a>. <code>xcr-gateway</code> is not in these releases; <a href="../accept-payments/#gateway">build it from source</a> when you need it.</p>
 
 <h3 id="install-from-source">Windows, or building from source</h3>
-<p>The latest release has no Windows archive, so on Windows build the tools from source. This works on Linux and macOS too. You need <a href="https://www.rust-lang.org/tools/install">current stable Rust</a> and Git.</p>
+<p>On Windows (x86-64), the PowerShell installer does the same job and installs to <code>%USERPROFILE%\.credits\bin</code>:</p>
+<div class="code-block"><span class="code-title">Windows PowerShell</span><pre><code>$env:XCR_VERSION = "v0.5.2-testnet"
+irm https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/install.ps1 | iex
+xcr-cli --version</code></pre></div>
+<p>Or build the tools from source on any system. You need <a href="https://www.rust-lang.org/tools/install">current stable Rust</a> and Git.</p>
 <div class="code-block"><span class="code-title">Any system</span><pre><code>git clone https://github.com/xcr-org/xcr-core.git
 cd xcr-core
-cargo build --release -p xcr-cli -p xcr-node -p xcr-gateway</code></pre></div>
+cargo build --release -p xcr-cli -p xcr-node</code></pre></div>
 <p>The programs are then in <code>target/release/</code> (<code>target\release\</code> on Windows, with <code>.exe</code> names). Use that path in place of <code>xcr-cli</code> below, or add the folder to your <code>PATH</code>.</p>
 
 <h2 id="check">Check the network</h2>
@@ -120,7 +124,7 @@ Peers             : 3 online now, 3 seen in the last 24 h</span></code></pre>
 <p>Your numbers will differ. An epoch is one minute. Outputs on this page come from a real run, shortened where you see …</p>
 
 <h2 id="wallets">Make two practice wallets</h2>
-<p>Each wallet is a file. <code>init-wallet</code> creates one, registers it with the node and prints its 24 recovery words. On the practice network a new wallet starts with 20 practice XCR so you have something to send; on mainnet every wallet starts empty.</p>
+<p>Each wallet is a file. <code>init-wallet</code> creates one, registers it with the node and prints its 24 recovery words. On the practice network a new wallet starts with up to 20 practice XCR so you have something to send; on mainnet every wallet starts empty. Registering a wallet is a contract operation, so it is confirmed when the current epoch is sealed, within a minute.</p>
 <div class="code-block"><pre><code>xcr-cli init-wallet --testnet --wallet alice.wallet
 xcr-cli init-wallet --testnet --wallet bob.wallet</code></pre></div>
 <pre class="output"><code><span class="out">Initialized wallet : alice.wallet
@@ -148,10 +152,10 @@ Memo               : First payment</span></code></pre>
 Tx ID             : 442ca03fb7e0d4a1790f43155ec97d66f04b07232e82e8a67f916fd63e5a8cf6
 1-RTT WAN Latency : 243 ms (672B Bulletproof)
 Fee Split         : worker=0.000350 XCR | burned=0.000075 XCR</span></code></pre>
-<p>The payment is final when the command returns. <code>pay</code> also takes an <code>@handle</code> or a private receiving address (<code>xcrstealth2_…</code>) with <code>--amount</code>. To pay a public <code>xcr1_</code> address, use <a href="../cli/#cmd-pay-free"><code>pay-free</code></a>.</p>
+<p>The payment is final when the command returns, in a fraction of a second. <code>pay</code> also takes an <code>@handle</code> or a private receiving address (<code>xcrstealth2_…</code>) with <code>--amount</code>. To pay a public <code>xcr1_</code> address, use <a href="../cli/#cmd-pay-free"><code>pay-free</code></a>.</p>
 
 <h2 id="receive">Receive it</h2>
-<p>Private payments wait for the recipient to claim them. Bob claims, then checks his balance. To keep claiming as payments arrive, use <a href="../cli/#cmd-watch"><code>watch</code></a>.</p>
+<p>Private payments wait for the recipient to claim them. A claim is confirmed when the current epoch is sealed, within a minute. Bob claims, then checks his balance. To keep claiming as payments arrive, use <a href="../cli/#cmd-watch"><code>watch</code></a>.</p>
 <div class="code-block"><pre><code>xcr-cli claim-stealth --testnet --wallet bob.wallet
 xcr-cli balance --testnet --wallet bob.wallet</code></pre></div>
 <pre class="output"><code><span class="out">Scanned 1 unspent stealth outputs via 1-byte view tag (1 owned by wallet):
@@ -182,7 +186,7 @@ Balance        : ∀ 21.499990 XCR</span></code></pre>
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="../../shared/logo.svg" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h4>Credits sites</h4>

@@ -132,7 +132,7 @@ const PAGES: &[Page] = &[
         title: "Run a node",
         nav: "Run a node",
         group: "Operate",
-        description: "What a Credits node needs, how to install, configure and upgrade it, on the practice network today and mainnet from 1 January 2027.",
+        description: "What a Credits node needs, and how to install, configure and upgrade it on the practice network and get ready for mainnet.",
     },
 ];
 
@@ -500,9 +500,9 @@ const HTTP_DOCS: &[(&str, &str, &str)] = &[
     ("GET", "/api/checkout-status", "Whether a payment for the reference <code>inv</code> has arrived (its memo is the reference, or starts with it and <code>: </code>): <code>{\"paid\":true,\"amount\",\"memo\"}</code> or <code>{\"paid\":false}</code>."),
     ("GET", "/api/pay-button", "A pay button (<code>xcr-pay-button-v1</code> JSON) that pays <code>amount</code> to <code>to</code> with <code>label</code> as the note, plus a 1.00 XCR tip choice."),
     ("GET", "/.well-known/xcr-pay.json", "This wallet's receiving address, so wallets can pay <code>user@your-host</code>."),
-    ("POST", "/rpc", "JSON-RPC 2.0. See the methods above."),
+    ("POST", "/rpc", "JSON-RPC 2.0, on the wallet address (<code>--wallet-http</code>) only. See the methods above."),
     ("POST", "/api/cover-fee", "Takes a customer's <code>xcrfeecover1_…</code> request (the request body), adds the shop's fee and submits the payment. Only payments to this wallet are covered."),
-    ("POST", "/mcp", "Model Context Protocol (<code>MCP 2025-03-26</code> JSON-RPC 2.0) server for AI agents: <code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code> over a scoped agent budget."),
+    ("POST", "/mcp", "Model Context Protocol (<code>MCP 2025-03-26</code> JSON-RPC 2.0) server for AI agents: <code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code> over a scoped agent budget. On the wallet address (<code>--wallet-http</code>) only."),
     ("GET", "/api/402/challenge", "Issues a single-use <code>HTTP 402 Payment Required</code> challenge (<code>WWW-Authenticate: XCR-402 …</code>) for <code>resource</code> at <code>amount</code> or <code>chips</code>."),
     ("GET", "/api/402/verify", "Verifies and redeems a single-use <code>Authorization: XCR-402 …</code> (or <code>X-XCR-Payment</code>) receipt once the matching payment has settled."),
 ];
@@ -2004,7 +2004,7 @@ fn gen_footer() -> String {
     <div class="footer-grid">
       <div>
         <a class="brand" href="https://xcr-credits.com/"><img src="LOGO" alt="" width="28" height="28"><span>Credits</span></a>
-        <p class="muted footer-blurb">Private, instant digital cash. Mainnet launches 1 January 2027.</p>
+        <p class="muted footer-blurb">Private, instant digital cash. Mainnet opens when the network is ready; the date will be announced.</p>
       </div>
       <div>
         <h4>Credits sites</h4>

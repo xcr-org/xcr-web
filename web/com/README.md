@@ -36,16 +36,20 @@ Edit the page sources in `src/`, never the generated `index.html` files, then re
 
 ```sh
 perl web/com/tools/build.pl              # writes every page from src/
-perl web/com/tools/check.pl web/com      # tags, ids, links, headings, CSP, no external files
+perl web/com/tools/check.pl "$PWD/web/com"   # tags, ids, links, headings, CSP, no external files
 ```
 
 Each source is a few `key: value` lines (`path`, `title`, `description`, `nav`), a `---` line and
 the page body. `build.pl` adds the shared head, header and footer (as in
 `../shared/partials.html`) and expands tokens such as `{{i:vault}}` (an inline Phosphor icon from
 `src/icons/`) and `{{shot:home|alt text|device}}` (a light and a dark app screen from `img/`). The
-comment at the top of `build.pl` lists them all. The deploy script leaves `src/` and `tools/` out.
+comment at the top of `build.pl` lists them all. The footer text is in `build.pl`. Give `check.pl`
+an absolute path; with a relative one it reports links to page sections as broken. The deploy
+script leaves `src/` and `tools/` out.
 
-Only claim what's on `main`: check the app code and `docs/` before naming a feature.
+Only claim what's on `main`: check the app code (`xcr-ui`, `xcr-desktop`) and the documents in
+`xcr-core/docs/` before naming a feature. A feature that exists only in `xcr-cli` or the SDK is not
+an app feature.
 
 ### App screens
 
@@ -67,11 +71,9 @@ shows). Render them again whenever the app's look changes; all 28 were last chec
 
 ## Placeholders to fill
 
-- **Download:** macOS, Linux, Google Play and App Store links (each card says "Not available yet"
-  and has a placeholder line), and instructions for checking a release signature yourself once
-  a stand-alone checker exists.
-- **Windows build:** version 0.4.119 and its SHA-256 are written into `download/index.html`;
-  update both with each release (the signed manifest always has the current values).
+- **Download:** Google Play and App Store links (the phone cards say "not available yet").
+- **Desktop downloads:** the page links to `releases/latest/download/` on `xcr-org/xcr-desktop`, so
+  it names no version or checksum. The links work once a desktop release is published there.
 - **Desktop screenshots:** the site shows phone screens only. Credits Desktop renders its own
   snapshots (`crates/xcr-desktop/tests/snapshots/`); add a desktop picture once they are re-rendered
   in the current colours.

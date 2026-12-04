@@ -79,7 +79,7 @@ const PAGES: &[Page] = &[
     Page {
         dir: "",
         title: "The Credits project",
-        description: "Credits (XCR) is an open-source project building private, instant digital cash with a fair launch. Its principles, its documents and the road to mainnet on 1 January 2027.",
+        description: "Credits (XCR) is an open-source project building private, instant digital cash with a fair launch. Its principles, its documents and the road to mainnet.",
         nav: "home",
         body: Body::Hand("home.html"),
     },
@@ -93,7 +93,7 @@ const PAGES: &[Page] = &[
     Page {
         dir: "how-it-works/",
         title: "How it works",
-        description: "How Credits earns new coins, makes payments final in one round trip, keeps payments private and resists quantum computers, in plain words.",
+        description: "How Credits issues new coins, makes payments final in one round trip, keeps payments private and resists quantum computers.",
         nav: "how",
         body: Body::Hand("how-it-works.html"),
     },
@@ -114,14 +114,14 @@ const PAGES: &[Page] = &[
     Page {
         dir: "how-it-works/privacy/",
         title: "Privacy specification",
-        description: "How Credits keeps payments private, and how people can still show a shop or an auditor what it needs: stealth addresses, the private pool, proofs and receipts.",
+        description: "How Credits keeps payments private while letting you show a shop or an auditor what it needs: stealth addresses, the private pool and receipts.",
         nav: "privacy",
         body: Body::Doc { sources: &["docs/ZK_COMPLIANCE.md"], intro: None, outro: None },
     },
     Page {
         dir: "safety/",
         title: "Safety",
-        description: "How Credits protects your money in everyday situations: a stolen phone, a look-alike address, a payment you regret, being forced to unlock, a lost phone.",
+        description: "How Credits protects your money in everyday situations: a stolen or lost phone, a look-alike address, a payment you regret, or being forced to unlock.",
         nav: "safety",
         body: Body::Hand("safety.html"),
     },
@@ -142,7 +142,7 @@ const PAGES: &[Page] = &[
     Page {
         dir: "roadmap/",
         title: "Roadmap and status",
-        description: "What exists today, what lands before mainnet on 1 January 2027, and what follows.",
+        description: "What exists today, what remains before mainnet, and what follows.",
         nav: "roadmap",
         body: Body::Hand("roadmap.html"),
     },
