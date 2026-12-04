@@ -1432,10 +1432,10 @@ fn parse_enum(src: &str, name: &str, table: &str) -> Vec<Variant> {
 
 fn gen_node_rpc(search: &mut Vec<SearchEntry>) -> (String, String) {
     // The enums live in `rpc.rs`; the tag numbers live in the message tables.
-    let src = read("crates/xcr-net/src/rpc.rs");
+    let src = read("crates/xcr-wire/src/rpc.rs");
     let mut tables = Vec::new();
     for (name, label) in [("NodeRpcRequest", "request"), ("NodeRpcResponse", "response")] {
-        let table = read(&format!("crates/xcr-net/src/rpc/{label}_table.rs"));
+        let table = read(&format!("crates/xcr-wire/src/rpc/{label}_table.rs"));
         let vs = parse_enum(&src, name, &table);
         let mut html = String::new();
         let _ = writeln!(html, "<p class=\"ref-count\">{} {label} types in <code>xcr_net::{name}</code>.</p>", vs.len());
