@@ -98,7 +98,7 @@
 </ol>
 <hr>
 <h2 id="2-layer-a-proof-of-network-compute">2. Layer A: Proof of Network Compute <a class="heading-anchor" href="#2-layer-a-proof-of-network-compute" aria-label="Link to this section">#</a></h2>
-<p>PoNC separates <strong>Sybil-resistant participation</strong> from <strong>real-time transaction ordering</strong>. In each 60-second epoch <math><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">E_k</annotation></semantics></math>, participants submit verifiable work. The share format defines four classes of work. Which of them a network accepts is set by its rule table:</p>
+<p>PoNC separates <strong>Sybil-resistant participation</strong> from <strong>real-time transaction ordering</strong>. In each 60-second epoch <math><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">E_k</annotation></semantics></math>, nodes submit verifiable work. The share format defines four classes of work. Which of them a network accepts is set by its rule table:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
 <table>
 <thead><tr><th scope="col">Work class</th><th scope="col">Mainnet at genesis</th><th scope="col">Practice network</th></tr></thead>
@@ -106,11 +106,11 @@
 <tr><td>CPU work (<code>CpuVm</code>, §2.1)</td><td>Accepted</td><td>Accepted</td></tr>
 <tr><td>Proving (<code>RecursiveZkState</code>, §2.2)</td><td>Not accepted (<code>recursive_zk_fold_enabled: false</code>)</td><td>Accepted</td></tr>
 <tr><td>Forwarding traffic (<code>EdgeRelay</code>, §2.3)</td><td>Not accepted</td><td>Not accepted</td></tr>
-<tr><td>Earn-only CPU work (<code>EarnOnlyCpu</code>, §2.4)</td><td>Not accepted (<code>earn_only_cpu_enabled: false</code>)</td><td>Accepted</td></tr>
+<tr><td>Earn-only CPU work (<code>EarnOnlyCpu</code>, §2.4)</td><td>Not accepted (retired)</td><td>Not accepted (retired)</td></tr>
 </tbody>
 </table>
 </div>
-<p>A class that Mainnet does not accept at genesis can be switched on only by a signalled upgrade (<a href="../../upgrades/">UPGRADES.md</a> §3).</p>
+<p>A class that Mainnet does not accept at genesis can be switched on only by a signalled upgrade (<a href="../../upgrades/">UPGRADES.md</a> §3). Earn-only work is retired on every network and has no switch (§2.4).</p>
 <h3 id="21-cpu-work-cpuvm">2.1 CPU work (<code>CpuVm</code>) <a class="heading-anchor" href="#21-cpu-work-cpuvm" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Hardware:</strong> laptops, desktops and standard servers.</li>
@@ -141,14 +141,9 @@
 <li><strong>Nobody can change it.</strong> Once active, the formula, its self-adjusting target and bounds, and the one-half limit are permanent rules (<a href="../../upgrades/">UPGRADES.md</a> §5): no signalled deployment, emergency fix or poll may change them.</li>
 <li><strong>Built to last.</strong> The formula uses integer arithmetic only, counts time in epochs rather than calendar dates, and must not overflow for at least 1,000 years of epochs. Before activation it is simulated over very long periods, including rapid growth, collapse, deliberate slowing of the network to raise forwarding pay, and very high latency, because a permanent rule cannot be corrected later.</li>
 </ol>
-<h3 id="24-earn-only-cpu-work-earnonlycpu">2.4 Earn-only CPU work (<code>EarnOnlyCpu</code>) <a class="heading-anchor" href="#24-earn-only-cpu-work-earnonlycpu" aria-label="Link to this section">#</a></h3>
+<h3 id="24-earn-only-cpu-work-earnonlycpu-retired">2.4 Earn-only CPU work (<code>EarnOnlyCpu</code>): retired <a class="heading-anchor" href="#24-earn-only-cpu-work-earnonlycpu-retired" aria-label="Link to this section">#</a></h3>
 <ul>
-<li><strong>Hardware:</strong> phones and other devices that can't stay online as a node. The practice network accepts this class; Mainnet's genesis rules do not.</li>
-<li><strong>Same work, same pay:</strong> the CPU VM of §2.1 with the network's profile, weighted by the same formula, so a phone earns exactly what a computer earns per hash.</li>
-<li><strong>Never votes:</strong> an author whose only work in an epoch is earn-only is paid in settlement, but is never a committee candidate (§4.1), never takes part in sealing (§4.2) and doesn't count toward the number of authors Epoch 0 needs. A phone that was drawn couldn't vote, and enough of them could stop payments from finalising.</li>
-<li><strong>Can't be relabelled:</strong> the digest is computed for a worker address derived from the author (<code>XCR.PONC.EARN_ONLY_WORKER.V1</code>), so CPU work can't be passed off as earn-only, or the other way round.</li>
-<li><strong>Paid to its author only:</strong> earn-only work commits to no reward address, so under the rule in §3, item 5, the reward key of an earn-only share must be its author key, and an earn-only share that names a reward address is refused. Nodes refuse it otherwise, in gossip, in catch-up sync and in a seal, so the node a phone hands its shares to can't redirect its rewards.</li>
-<li><strong>How phones take part:</strong> a phone asks any node for the epoch's job (<code>GetMiningJob</code>) and hands in nonces (<code>SubmitEarnOnlyShare</code>); the node rebuilds and checks the share before gossiping it. Each address may submit 30 a minute.</li>
+<li><strong>Status:</strong> retired. This class was once for phones, which mined without running a node. Phones don't mine: only nodes do (Credits Desktop and <code>xcr-node</code>), so only work done by a node counts. No network accepts this class: every node refuses it in gossip, in catch-up sync and in a seal (<code>ShareError::EarnOnlyRefused</code>, <code>crates/xcr-ponc/src/epoch_dag.rs</code>), and answers the retired wallet requests <code>GetMiningJob</code> (tag 160) and <code>SubmitEarnOnlyShare</code> (tag 161) with an error. The class and the tags are kept only so that they still decode and are never reused.</li>
 </ul>
 <hr>
 <h2 id="3-the-epoch-share-dag">3. The Epoch Share-DAG <a class="heading-anchor" href="#3-the-epoch-share-dag" aria-label="Link to this section">#</a></h2>
@@ -175,7 +170,7 @@
 <hr>
 <h2 id="4-layer-b-committees-and-settlement">4. Layer B: committees and settlement <a class="heading-anchor" href="#4-layer-b-committees-and-settlement" aria-label="Link to this section">#</a></h2>
 <h3 id="41-electing-the-committee">4.1 Electing the committee <a class="heading-anchor" href="#41-electing-the-committee" aria-label="Link to this section">#</a></h3>
-<p>When epoch <math><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">E_k</annotation></semantics></math> closes, contributors with verified Share-DAG weight become candidates for the next committee <math><semantics><mrow><msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{k+1}</annotation></semantics></math>. Contributors with only earn-only work (§2.4) are paid but are not candidates.</p>
+<p>When epoch <math><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">E_k</annotation></semantics></math> closes, contributors with verified Share-DAG weight become candidates for the next committee <math><semantics><mrow><msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{k+1}</annotation></semantics></math>. Every contributor runs a node (§2.4), so every one can vote if drawn.</p>
 <ul>
 <li><strong>Size.</strong> With 21 or fewer candidates, all serve. Otherwise <strong>21 are drawn by a weighted lottery</strong> without replacement, seeded by the epoch seed. The cap keeps quorum certificates of hybrid (post-quantum) votes small enough for one network packet.</li>
 <li><strong>Weight cap.</strong> When three or more members serve, no single machine's voting weight may exceed one third of the total. Reward payouts are not capped.</li>
