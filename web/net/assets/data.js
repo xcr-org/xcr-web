@@ -16,9 +16,27 @@ export const REFRESH_MS = 60 * 1000;
 export const RAW_SNAPSHOT_URL = SNAPSHOT_URL;
 export const LOOKUPS_AVAILABLE = GATEWAY !== null;
 
+/**
+ * A snapshot file on this site itself, named by `?data=/path` (used to preview a snapshot before
+ * it is published). Anything that resolves to another origin is ignored: a browser reads
+ * "/\\host" and "/<tab>/host" as "//host", so the path is resolved first and its origin checked,
+ * not its first characters.
+ */
+function sameOriginOverride() {
+  const raw = new URLSearchParams(location.search).get("data");
+  if (!raw || !raw.startsWith("/")) return null;
+  let url;
+  try {
+    url = new URL(raw, location.origin);
+  } catch {
+    return null;
+  }
+  return url.origin === location.origin ? url.pathname + url.search : null;
+}
+
 function snapshotUrl() {
-  const override = new URLSearchParams(location.search).get("data");
-  if (override && override.startsWith("/") && !override.startsWith("//")) return override;
+  const override = sameOriginOverride();
+  if (override) return override;
   if (GATEWAY) return `${GATEWAY}/api/explorer`;
   return `${SNAPSHOT_URL}?t=${Math.floor(Date.now() / 60000)}`;
 }
@@ -27,18 +45,20 @@ function amount(s) {
   const m = /([0-9]+(?:\.[0-9]+)?)/.exec(String(s ?? ""));
   return m ? m[1] : "0";
 }
-const count = (n) => (typeof n === "number" ? n : null);
+const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? n : null);
+/** Latest time a snapshot can claim: the largest a Date holds is far beyond any real one. */
+const MAX_UNIX_S = 4102444800; // 2100-01-01
 const isHex64 = (s) => typeof s === "string" && /^[0-9a-f]{64}$/i.test(s);
 
 function normalise(d) {
   const online = d.network_online === true;
   const stateRoot = isHex64(d.canonical_state_root) ? d.canonical_state_root.toLowerCase() : null;
-  const generatedAt = new Date(Number(d.generated_unix) * 1000);
-  const genesis = Date.parse(d.mainnet_genesis_utc);
+  const generatedAt = new Date(d.generated_unix * 1000);
+  const genesis = typeof d.mainnet_genesis_utc === "string" ? Date.parse(d.mainnet_genesis_utc) : NaN;
   return {
     generatedAt,
     ageSeconds: Math.max(0, (Date.now() - generatedAt.getTime()) / 1000),
-    network: String(d.network ?? ""),
+    network: typeof d.network === "string" ? d.network.slice(0, 64) : "",
     mainnetGenesis: Number.isNaN(genesis) ? new Date("2027-01-01T00:00:00Z") : new Date(genesis),
     online,
     synced: d.consensus_synced === true,
@@ -96,7 +116,7 @@ export async function snapshot() {
   const r = await fetch(snapshotUrl(), { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = await r.json();
-  if (!d || typeof d !== "object" || typeof d.generated_unix !== "number") throw new Error("Unexpected snapshot format");
+  if (!d || typeof d !== "object" || !Number.isFinite(d.generated_unix) || d.generated_unix < 0 || d.generated_unix > MAX_UNIX_S) throw new Error("Unexpected snapshot format");
   return normalise(d);
 }
 
