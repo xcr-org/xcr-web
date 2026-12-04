@@ -23,22 +23,22 @@ nav: download
         <h2 id="computer">For your computer</h2>
         <p class="lead-muted">Credits Desktop: the wallet, trading, the Safety Vault, and earning by helping run the network. Each release is published on <a href="https://github.com/xcr-org/xcr-desktop/releases">GitHub Releases</a> with its checksums. If a download link doesn't work, that release hasn't been published yet; check the releases page.</p>
         <div class="download-shot"><figure class="desktop-frame"><div class="desktop-bar" aria-hidden="true"><span></span><span></span><span></span></div><img class="only-light" src="{{root}}img/desktop-home-light.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"><img class="only-dark" src="{{root}}img/desktop-home-dark.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"></figure></div>
-        <div class="grid grid-3">
+        <div class="grid grid-3 platform-grid">
           <article class="card platform-card" id="windows" data-name="Windows" data-summary="Credits Desktop for Windows 10 and 11 (64-bit).">
             <div class="card-top">
               <span class="icon-tile">{{i:windows-logo}}</span>
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>Windows</h3>
-            <p>One file, no installer. Save it somewhere you'll find it and open it.</p>
-            <ul class="facts">
-              <li>Windows 10 or 11, 64-bit (x86-64)</li>
-              <li>Updates itself, and checks every update's signatures and checksum first</li>
-              <li>To install it with Start menu and desktop shortcuts instead, run this in PowerShell: <code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></li>
-            </ul>
+            <p>One file, no installer: save it and open it. It updates itself and checks every update&#39;s signatures and checksum first.</p>
+            <p class="needs">{{i:desktop}}Windows 10 or 11, 64-bit (x86-64)</p>
+            <div class="install">
+              <p class="install-label">Or install with Start menu shortcuts, in PowerShell:</p>
+              <pre class="cmd"><code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-windows-x86_64.exe">{{i:download-simple}}Download for Windows</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
 
@@ -48,14 +48,15 @@ nav: download
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>macOS</h3>
-            <p>For Apple silicon and Intel Macs. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
-            <ul class="facts">
-              <li>Apple silicon and Intel</li>
-              <li>Install from Terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
-            </ul>
+            <p>A native app for Apple silicon and Intel Macs. The installer checks the download against the release&#39;s checksums first.</p>
+            <p class="needs">{{i:desktop}}macOS on Apple silicon or Intel</p>
+            <div class="install">
+              <p class="install-label">Or install from Terminal:</p>
+              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for macOS" href="https://github.com/xcr-org/xcr-desktop/releases/latest">{{i:download-simple}}Download for macOS</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
 
@@ -65,14 +66,15 @@ nav: download
               <span class="chip success for-you">{{i:check-circle}}For this device</span>
             </div>
             <h3>Linux</h3>
-            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
-            <ul class="facts">
-              <li>Linux x86-64, X11 or Wayland</li>
-              <li>Install from a terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
-            </ul>
+            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against the release&#39;s checksums first.</p>
+            <p class="needs">{{i:desktop}}Linux x86-64, X11 or Wayland</p>
+            <div class="install">
+              <p class="install-label">Or install from a terminal:</p>
+              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Linux" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-linux-x86_64">{{i:download-simple}}Download for Linux</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
         </div>

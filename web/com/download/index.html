@@ -79,22 +79,22 @@
         <h2 id="computer">For your computer</h2>
         <p class="lead-muted">Credits Desktop: the wallet, trading, the Safety Vault, and earning by helping run the network. Each release is published on <a href="https://github.com/xcr-org/xcr-desktop/releases">GitHub Releases</a> with its checksums. If a download link doesn't work, that release hasn't been published yet; check the releases page.</p>
         <div class="download-shot"><figure class="desktop-frame"><div class="desktop-bar" aria-hidden="true"><span></span><span></span><span></span></div><img class="only-light" src="../img/desktop-home-light.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"><img class="only-dark" src="../img/desktop-home-dark.webp" width="1200" height="750" alt="Credits Desktop's home: a sidebar of sections, the balance with Send, Receive and Swap, and recent activity" loading="lazy" decoding="async"></figure></div>
-        <div class="grid grid-3">
+        <div class="grid grid-3 platform-grid">
           <article class="card platform-card" id="windows" data-name="Windows" data-summary="Credits Desktop for Windows 10 and 11 (64-bit).">
             <div class="card-top">
               <span class="icon-tile"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></svg></span>
               <span class="chip success for-you"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>For this device</span>
             </div>
             <h3>Windows</h3>
-            <p>One file, no installer. Save it somewhere you'll find it and open it.</p>
-            <ul class="facts">
-              <li>Windows 10 or 11, 64-bit (x86-64)</li>
-              <li>Updates itself, and checks every update's signatures and checksum first</li>
-              <li>To install it with Start menu and desktop shortcuts instead, run this in PowerShell: <code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></li>
-            </ul>
+            <p>One file, no installer: save it and open it. It updates itself and checks every update&#39;s signatures and checksum first.</p>
+            <p class="needs"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg>Windows 10 or 11, 64-bit (x86-64)</p>
+            <div class="install">
+              <p class="install-label">Or install with Start menu shortcuts, in PowerShell:</p>
+              <pre class="cmd"><code>irm https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.ps1 | iex</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Windows" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-windows-x86_64.exe"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Download for Windows</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
 
@@ -104,14 +104,15 @@
               <span class="chip success for-you"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>For this device</span>
             </div>
             <h3>macOS</h3>
-            <p>For Apple silicon and Intel Macs. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
-            <ul class="facts">
-              <li>Apple silicon and Intel</li>
-              <li>Install from Terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
-            </ul>
+            <p>A native app for Apple silicon and Intel Macs. The installer checks the download against the release&#39;s checksums first.</p>
+            <p class="needs"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg>macOS on Apple silicon or Intel</p>
+            <div class="install">
+              <p class="install-label">Or install from Terminal:</p>
+              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for macOS" href="https://github.com/xcr-org/xcr-desktop/releases/latest"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Download for macOS</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
 
@@ -121,14 +122,15 @@
               <span class="chip success for-you"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>For this device</span>
             </div>
             <h3>Linux</h3>
-            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against that release's <code>SHA256SUMS.txt</code> before it installs anything.</p>
-            <ul class="facts">
-              <li>Linux x86-64, X11 or Wayland</li>
-              <li>Install from a terminal: <code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></li>
-            </ul>
+            <p>One 64-bit program for X11 and Wayland desktops. The installer checks the download against the release&#39;s checksums first.</p>
+            <p class="needs"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg>Linux x86-64, X11 or Wayland</p>
+            <div class="install">
+              <p class="install-label">Or install from a terminal:</p>
+              <pre class="cmd"><code>curl --proto '=https' --tlsv1.2 -fsSL https://github.com/xcr-org/xcr-desktop/releases/latest/download/install-desktop.sh | bash</code></pre>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" data-primary data-label="Download for Linux" href="https://github.com/xcr-org/xcr-desktop/releases/latest/download/xcr-desktop-linux-x86_64"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Download for Linux</a>
-              <a class="btn btn-ghost" href="#check">Check it</a>
+              <a class="check-link" href="#check">How to check the download</a>
             </div>
           </article>
         </div>

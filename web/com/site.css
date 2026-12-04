@@ -415,3 +415,22 @@ main { overflow-x: clip; }
 .platform-strip strong { display: block; color: var(--text); font-weight: 600; }
 .apps-actions { justify-content: center; margin-top: var(--space-8); }
 .download-shot { max-width: 880px; margin: var(--space-6) 0 var(--space-8); }
+
+/* ---------- Download: the three desktop cards line up row by row ----------
+ * Each card has the same six parts. With subgrid, every part sits on a row shared by all three
+ * cards, so the requirements, install commands and buttons align however long each text is.
+ */
+.platform-grid .platform-card .needs { display: flex; gap: var(--space-2); align-items: center; font-size: 0.875rem; color: var(--text-muted); }
+.platform-grid .platform-card .needs svg { width: 16px; height: 16px; flex: none; }
+.platform-grid .install { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+.platform-grid .install-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
+.platform-grid .install .cmd { margin: 0; font-size: 0.75rem; line-height: 1.55; }
+.platform-grid .actions { display: grid; gap: var(--space-2); justify-items: center; margin-top: auto; }
+.platform-grid .actions .btn { width: 100%; }
+.platform-grid .check-link { font-size: 0.875rem; font-weight: 500; min-height: 32px; display: inline-flex; align-items: center; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 900px) {
+    .platform-grid .platform-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-4); }
+    .platform-grid .actions { margin-top: 0; align-self: end; }
+  }
+}
