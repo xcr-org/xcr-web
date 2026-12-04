@@ -100,9 +100,9 @@
 </ul>
 
 <h2 id="install">Install</h2>
-<p>Each release has a node-only download for Linux with its SHA-256 checksum. These names always point at the latest release:</p>
-<div class="code-block"><span class="code-title">Linux (use aarch64 in place of x86_64 on ARM64)</span><pre><code>curl -fsSLO https://github.com/xcr-org/xcr-core/releases/latest/download/xcr-node-linux-x86_64.tar.gz
-curl -fsSLO https://github.com/xcr-org/xcr-core/releases/latest/download/xcr-node-linux-x86_64.tar.gz.sha256
+<p>Each release has a node-only download for Linux with its SHA-256 checksum. The commands name the release, so what you download can't change under you; for a newer one from the <a href="https://xcr-credits.net/releases/">network site</a>, change <code>v0.5.2-testnet</code> in both lines:</p>
+<div class="code-block"><span class="code-title">Linux (use aarch64 in place of x86_64 on ARM64)</span><pre><code>curl -fsSLO https://github.com/xcr-org/xcr-core/releases/download/v0.5.2-testnet/xcr-node-linux-x86_64.tar.gz
+curl -fsSLO https://github.com/xcr-org/xcr-core/releases/download/v0.5.2-testnet/xcr-node-linux-x86_64.tar.gz.sha256
 sha256sum -c xcr-node-linux-x86_64.tar.gz.sha256
 tar -xzf xcr-node-linux-x86_64.tar.gz
 ./xcr-node --version</code></pre></div>
@@ -161,9 +161,9 @@ journalctl -u xcr-node -f</code></pre></div>
 <h2 id="upgrade">Upgrade</h2>
 <p>Nodes on <code>xcr-node peer</code> default to <code>--auto-update=canary</code>: they receive post-quantum signed <code>XCR_NODE_RELEASE_V1</code> manifests over the P2P mesh, fetch and Merkle-verify <code>32 KiB</code> chunks from peers without relying on any central server, run <code>--self-check</code> in an isolated subprocess, and roll out in deterministic <code>1% &rarr; 10% &rarr; 100%</code> canary health waves with automatic <code>.prev</code> watchdog rollback. You always stay sovereign via <code>--auto-update=&lt;canary|locked-in|stage|eager|off&gt;</code> (or <code>XCR_AUTO_UPDATE</code>), and can inspect live rollout and 85% compute-signalling progress with <code>xcr-cli node-update-status --node &lt;ip:port&gt;</code>.</p>
 <ul>
-<li><strong>Practice-network nodes (manual script):</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can also run the redeploy script on the server as the user that owns the node. It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
+<li><strong>Practice-network nodes (manual script):</strong> if you run with <code>--auto-update=off</code> or <code>stage</code>, you can also run the redeploy script on the server as the user that owns the node, naming the release to move to (both in the script's address and in <code>XCR_RELEASE</code>). It checks SHA-256, backs up the data directory to <code>~/xcr-backups/</code>, never installs an older build, and restarts the node through its systemd unit.</li>
 </ul>
-<div class="code-block"><pre><code>curl -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/main/scripts/redeploy-testnet-node.sh | sh</code></pre></div>
+<div class="code-block"><pre><code>curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/xcr-org/xcr-core/v0.5.2-testnet/scripts/redeploy-testnet-node.sh | XCR_RELEASE=v0.5.2-testnet sh</code></pre></div>
 <ul>
 <li><strong>Anyone else:</strong> stop the node, install the new release the same way you installed this one, and start it again with the same data directory. Upgrading never needs a fresh sync.</li>
 <li><strong>Upgrade early.</strong> A node that misses a required upgrade stops following the network at the activation epoch and stops earning; installing the current release and restarting lets it catch up.</li>

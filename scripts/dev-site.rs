@@ -2303,6 +2303,13 @@ fn lint_html(name: &str, page: &str) -> Vec<String> {
     if !page.starts_with("<!doctype html>") {
         e("missing <!doctype html>".into());
     }
+    // A command a reader pastes into a shell names a release. A branch or "latest" can change
+    // between the day the page was checked and the day it is run.
+    for moving in ["raw.githubusercontent.com/xcr-org/xcr-core/main/", "raw.githubusercontent.com/xcr-org/xcr-desktop/main/", "/releases/latest/download/"] {
+        if page.contains(moving) {
+            e(format!("downloads from {moving}, which is not a fixed release; name a release tag"));
+        }
+    }
     for need in ["<html lang=\"en\">", "<meta charset=\"utf-8\">", "<title>", "<meta name=\"viewport\""] {
         if !page.contains(need) {
             e(format!("missing {need}"));
