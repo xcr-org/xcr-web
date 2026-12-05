@@ -183,7 +183,7 @@ function renderQuery(s) {
     case "invalid":
       document.title = "No match · Credits Explorer";
       show(banner("danger", "warning", "That doesn't look like something the explorer can find",
-        el("p", {}, "Try an epoch number (", el("span", { class: "mono" }, "1200"), "), an address starting ", el("span", { class: "mono" }, "xcr1_"), ", a transaction id in hexadecimal, or a handle starting ", el("span", { class: "mono" }, "@"), ".")));
+        el("p", {}, "Try an epoch number (", el("span", { class: "mono" }, "1200"), "), an address starting ", el("span", { class: "mono" }, "address:"), ", a transaction id in hexadecimal, or a handle starting ", el("span", { class: "mono" }, "@"), ".")));
       break;
     default:
       break;
