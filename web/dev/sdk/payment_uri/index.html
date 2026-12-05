@@ -92,7 +92,7 @@
 <pre class="sig"><code>pub struct PaymentRequestUri</code></pre>
 <p>Parsed <code>xcr:</code> merchant or peer-to-peer payment request URI.</p>
 <details class="members"><summary>Public fields and methods (12)</summary><ul>
-<li><code>pub recipient: String</code><br><span class="muted">Recipient <code>xcrstealth2_&lt;hex&gt;</code> URI, <code>@handle</code>, or merchant tag.</span></li>
+<li><code>pub recipient: String</code><br><span class="muted">Recipient <code>address/private:&lt;hex&gt;</code> URI, <code>@handle</code>, or merchant tag.</span></li>
 <li><code>pub amount: Option&lt;Amount&gt;</code><br><span class="muted">Optional requested amount in <code>Amount</code> (<code>bits</code> / <code>chips</code> / <code>XCR</code>).</span></li>
 <li><code>pub invoice: Option&lt;String&gt;</code><br><span class="muted">Optional merchant invoice reference (<code>POS-104</code>).</span></li>
 <li><code>pub memo: Option&lt;String&gt;</code><br><span class="muted">Optional human-readable memo encrypted end-to-end via <code>XCR.STEALTH.MEMO_ENC.V1</code>.</span></li>
@@ -102,7 +102,7 @@
 <li><code>pub fn with_invoice(mut self, invoice: impl Into&lt;String&gt;) -&gt; Self</code></li>
 <li><code>pub fn with_memo(mut self, memo: impl Into&lt;String&gt;) -&gt; Self</code></li>
 <li><code>pub fn to_uri(&amp;self) -&gt; String</code><br><span class="muted">Formats a canonical <code>xcr:&lt;recipient&gt;?chips=...&amp;inv=...&amp;memo=...</code> string.</span></li>
-<li><code>pub fn parse(input: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Parses either a full <code>xcr:&lt;recipient&gt;?...</code> URI or a bare <code>xcrstealth2_...</code> URI.</span></li>
+<li><code>pub fn parse(input: &amp;str) -&gt; Option&lt;Self&gt;</code><br><span class="muted">Parses either a full <code>xcr:&lt;recipient&gt;?...</code> URI or a bare <code>address/private:...</code> URI.</span></li>
 <li><code>pub fn to_qr_code(&amp;self) -&gt; Result&lt;QrCode, QrError&gt;</code><br><span class="muted">Encodes this payment request directly into an ISO/IEC 18004 QR code.</span></li>
 </ul></details>
 </article>

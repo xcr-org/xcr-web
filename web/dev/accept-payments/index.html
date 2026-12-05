@@ -109,7 +109,7 @@
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead>
 <tbody>
-<tr><td><code>xcr:&lt;recipient&gt;</code></td><td>An <code>@name.xcr</code> handle, a private receiving address (<code>xcrstealth2_…</code>), or its short code (<code>xcrsid1_…</code>) published on a node.</td></tr>
+<tr><td><code>xcr:&lt;recipient&gt;</code></td><td>An <code>@name.xcr</code> handle, a private receiving address (<code>address/private:…</code>), or its short code (<code>xcrsid1_…</code>) published on a node.</td></tr>
 <tr><td><code>amount</code>, <code>chips</code> or <code>bits</code></td><td>How much: <code>amount=4.95</code> in XCR, or <code>chips=495</code> (1 XCR = 100 chips), or <code>bits=4950000</code> (1 XCR = 1,000,000 bits). Leave it out to let the payer choose.</td></tr>
 <tr><td><code>inv</code> (or <code>invoice</code>)</td><td>Your reference, such as an order number. It travels with the payment, encrypted for you.</td></tr>
 <tr><td><code>memo</code> (or <code>note</code>)</td><td>A note for the payer and for you, also encrypted for you.</td></tr>
@@ -232,7 +232,7 @@ let link = invoice.to_uri(); // xcr:@coffee.xcr?price=15.00&amp;currency=EUR&amp
 Content-Type: application/json
 X-XCR-Signature: t=1798761600,v1=0f78a48ecfe2aa6d75444ae27693491c97139d54bb5353953957e67e26915ea4
 
-{"id":"evt_5f1c0a9e2b7d4c38a6e1f0b9d2c4e7a1","event":"payment.settled","timestamp":1798761600,"invoice":"ORDER-1001","expected_bits":4950000,"received_bits":4950000,"paid":true,"amount":"∀ 4.950000 XCR","bits":4950000,"one_time_address":"xcr1_abc","memo":"ORDER-1001: Flat white"}</code></pre></div>
+{"id":"evt_5f1c0a9e2b7d4c38a6e1f0b9d2c4e7a1","event":"payment.settled","timestamp":1798761600,"invoice":"ORDER-1001","expected_bits":4950000,"received_bits":4950000,"paid":true,"amount":"∀ 4.950000 XCR","bits":4950000,"one_time_address":"address:abc","memo":"ORDER-1001: Flat white"}</code></pre></div>
 <p>The URL must be <code>https://</code>: a notification says which orders were paid, so it must not cross a network in plain text. <code>http://</code> is accepted only for a server on the same computer.</p>
 <p><code>v1</code> is the hex HMAC-SHA256 (the standard one, RFC 2104) of <code>t</code>, a full stop and the body exactly as received, with your webhook secret as the key. The example above was signed with the secret <code>whsec_test</code>, so you can test your check against it. Your endpoint must do three things, in this order:</p>
 <ol>

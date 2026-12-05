@@ -100,7 +100,7 @@
 <article class="ref-item" id="build_stealth_legacy_allocation">
 <h3><code>xcr_sdk::build_stealth_legacy_allocation</code> <span class="chip">fn</span></h3>
 <pre class="sig"><code>pub fn build_stealth_legacy_allocation(recipient: &amp;StealthMetaAddress, share_bps: u16, personal_note: &amp;str, entropy: &amp;[u8; 32]) -&gt; Option&lt;LegacyAllocation&gt;</code></pre>
-<p>Builds a stealth-blinded <code>LegacyAllocation</code> from a recipient's <code>StealthMetaAddress</code> (<code>xcrstealth2_</code>), hiding who the recipient is on-chain while encrypting <code>personal_note</code> exclusively for them via ML-KEM-768 + X25519.</p>
+<p>Builds a stealth-blinded <code>LegacyAllocation</code> from a recipient's <code>StealthMetaAddress</code> (<code>address/private:</code>), hiding who the recipient is on-chain while encrypting <code>personal_note</code> exclusively for them via ML-KEM-768 + X25519.</p>
 </article>
 <article class="ref-item" id="build_direct_legacy_allocation">
 <h3><code>xcr_sdk::build_direct_legacy_allocation</code> <span class="chip">fn</span></h3>

@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>xcr_sdk::cold_sign · Credits for developers</title>
-<meta name="description" content="Cold signing for a key kept on an offline device: transfer requests (xcrunsigned2_, checked against the real recipient on the offline device; xcrunsigned1_ still signs, unchecked), signed replies (xcrsigned2_, quantum-safe only, shown as several QR codes), and claims of private payments (xcrview1_, xcrclaimreq1_, xcrclaimsig1_). The seed signs in software, so the device is only as safe as it is kept offline. Public xcr1_ Pocket recipients and multisig claims are not supported yet, and the note is not covered by the signature.">
+<meta name="description" content="Cold signing for a key kept on an offline device: transfer requests (xcrunsigned2_, checked against the real recipient on the offline device; xcrunsigned1_ still signs, unchecked), signed replies (xcrsigned2_, quantum-safe only, shown as several QR codes), and claims of private payments (xcrview1_, xcrclaimreq1_, xcrclaimsig1_). The seed signs in software, so the device is only as safe as it is kept offline. Public address: Pocket recipients and multisig claims are not supported yet, and the note is not covered by the signature.">
 <link rel="icon" href="../../../shared/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../shared/credits.css">
 <link rel="stylesheet" href="../../assets/dev.css">
@@ -85,7 +85,7 @@
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">SDK reference</a> <span aria-hidden="true">/</span> <span aria-current="page">cold_sign</span></nav>
 <div class="prose wide">
 <h1><code>xcr_sdk::cold_sign</code></h1>
-<p class="lead">Cold signing for a key kept on an offline device: transfer requests (<code>xcrunsigned2_</code>, checked against the real recipient on the offline device; <code>xcrunsigned1_</code> still signs, unchecked), signed replies (<code>xcrsigned2_</code>, quantum-safe only, shown as several QR codes), and claims of private payments (<code>xcrview1_</code>, <code>xcrclaimreq1_</code>, <code>xcrclaimsig1_</code>). The seed signs in software, so the device is only as safe as it is kept offline. Public <code>xcr1_</code> Pocket recipients and multisig claims are not supported yet, and the note is not covered by the signature.</p>
+<p class="lead">Cold signing for a key kept on an offline device: transfer requests (<code>xcrunsigned2_</code>, checked against the real recipient on the offline device; <code>xcrunsigned1_</code> still signs, unchecked), signed replies (<code>xcrsigned2_</code>, quantum-safe only, shown as several QR codes), and claims of private payments (<code>xcrview1_</code>, <code>xcrclaimreq1_</code>, <code>xcrclaimsig1_</code>). The seed signs in software, so the device is only as safe as it is kept offline. Public <code>address:</code> Pocket recipients and multisig claims are not supported yet, and the note is not covered by the signature.</p>
 <p class="muted">Generated from <code>crates/xcr-sdk/src/cold_sign.rs</code>. Items re-exported at the crate root are shown with their short path.</p>
 <h2 id="types">Types</h2>
 <article class="ref-item" id="ColdSignError">
@@ -200,7 +200,7 @@
 <li><code>pub entropy: [u8; 32]</code><br><span class="muted">The randomness the online device drew for this payment's one-time address.</span></li>
 <li><code>pub memo: String</code><br><span class="muted">The note sent to the recipient with the payment (at most 64 bytes, possibly empty).</span></li>
 <li><code>pub const PREFIX: &amp;'static str</code></li>
-<li><code>pub const RECIPIENT_PRIVATE: u8</code><br><span class="muted">Recipient kind byte for a private (<code>xcrstealth2_</code>) address, the only kind a <code>FastTransfer</code> pays. Other values are reserved and refused.</span></li>
+<li><code>pub const RECIPIENT_PRIVATE: u8</code><br><span class="muted">Recipient kind byte for a private (<code>address/private:</code>) address, the only kind a <code>FastTransfer</code> pays. Other values are reserved and refused.</span></li>
 <li><code>pub const MIN_RAW_LEN: usize</code><br><span class="muted">Shortest body: no note.</span></li>
 <li><code>pub const MAX_RAW_LEN: usize</code><br><span class="muted">Longest body: a 64-byte note.</span></li>
 <li><code>pub fn prepare(from: Address, nonce: u64, recipient: StealthMetaAddress, amount: Amount, fee: Amount, memo: &amp;str, entropy: [u8; 32]) -&gt; Result&lt;(Self, ColdPaymentOutput), ColdSignError&gt;</code><br><span class="muted">The online device's side: builds the request for a transfer of <code>amount</code> (plus <code>fee</code>) from <code>from</code> at <code>nonce</code> to <code>recipient</code>, and the output it pays, which the online device needs for the range proof and the announcement.</span></li>
