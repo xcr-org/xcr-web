@@ -82,9 +82,9 @@
 
   // The kinds of recipient the app recognises, in the words the app uses.
   function recipientKind(to) {
-    if (/^xcrstealth2_[0-9a-f]{64,}$/i.test(to)) return "Private address";
+    if (/^address/private:[0-9a-f]{64,}$/i.test(to)) return "Private address";
     if (/^xcrsid1_[0-9a-f]{64}$/i.test(to)) return "Private address (short code)";
-    if (/^xcr1_[0-9a-f]{12}$/i.test(to) || /^[0-9a-f]{64}$/i.test(to)) return "Public address";
+    if (/^address:[0-9a-f]{12,72}$/i.test(to) || /^[0-9a-f]{64}$/i.test(to)) return "Public address";
     if (/^@?[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+(:[0-9]{1,5})?$/i.test(to) ||
         /^\$[a-z0-9-]+(\.[a-z0-9-]+)+(:[0-9]{1,5})?$/i.test(to)) return "Domain handle: paid privately";
     if (/^@[a-z0-9][a-z0-9._-]{0,62}$/i.test(to) || /^[a-z0-9][a-z0-9._-]{0,62}\.xcr$/i.test(to)) return "Handle: paid privately when possible";

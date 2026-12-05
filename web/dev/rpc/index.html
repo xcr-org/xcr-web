@@ -89,8 +89,8 @@
 <h2 id="jsonrpc">Gateway JSON-RPC</h2>
 <p>Send JSON-RPC 2.0 to <code>POST /rpc</code> on the gateway's wallet address, which is on only when you start it with <code>--wallet-http</code> (for example <code>--testnet --wallet-http 127.0.0.1:8081</code>) and listens on this computer only. The public <code>--http</code> address answers 404 for <code>/rpc</code>. Parameters go in a <code>params</code> object. The wallet address sends no CORS headers, so call it from a program on the same computer, not from a web page.</p>
 <div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8081/rpc -d '{"jsonrpc":"2.0","id":1,"method":"xcr_chainInfo"}'</code></pre></div>
-<pre class="output"><code><span class="out">{"jsonrpc":"2.0","id":1,"result":{"epoch":4078,"circulating_supply":"∀ 407799.688607 XCR","total_burned":"∀ 0.311393 XCR","finalized_txs":689,"active_miners":9,"connected_peers":3,"peers_seen_24h":3,"validator":"xcr1_5ae7f33f781c","state_root":"f32f01b3…c9b705"}}</span></code></pre>
-<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8081/rpc -d '{"jsonrpc":"2.0","id":2,"method":"xcr_getBalance","params":{"address":"xcr1_…"}}'</code></pre></div>
+<pre class="output"><code><span class="out">{"jsonrpc":"2.0","id":1,"result":{"epoch":4078,"circulating_supply":"∀ 407799.688607 XCR","total_burned":"∀ 0.311393 XCR","finalized_txs":689,"active_miners":9,"connected_peers":3,"peers_seen_24h":3,"validator":"address:5ae7f33f781c","state_root":"f32f01b3…c9b705"}}</span></code></pre>
+<div class="code-block"><span class="code-title">Shell</span><pre><code>curl -s http://127.0.0.1:8081/rpc -d '{"jsonrpc":"2.0","id":2,"method":"xcr_getBalance","params":{"address":"address:…"}}'</code></pre></div>
 <p>Amounts in results are text such as <code>"∀ 4.950000 XCR"</code>, with exact bits alongside where a method gives them (<code>balance_bits</code>). Errors use the usual JSON-RPC <code>error</code> object.</p>
 <!-- gen:rpc-jsonrpc -->
 <article class="ref-item" id="m-xcr_chainInfo">

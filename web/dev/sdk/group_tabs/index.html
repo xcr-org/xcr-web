@@ -152,7 +152,7 @@
 <li><code>pub fn is_member(&amp;self, address: &amp;Address) -&gt; bool</code></li>
 <li><code>pub fn member_name(&amp;self, address: &amp;Address) -&gt; Option&lt;&amp;str&gt;</code><br><span class="muted">The name the group knows <code>address</code> by.</span></li>
 <li><code>pub fn label(&amp;self, address: &amp;Address) -&gt; String</code><br><span class="muted">A member's name, or their short address if they aren't in the roster.</span></li>
-<li><code>pub fn resolve_member(&amp;self, text: &amp;str) -&gt; Result&lt;Address, TabError&gt;</code><br><span class="muted">Finds a member by full address (hex, with or without <code>xcr1_</code>) or by name, ignoring case.</span></li>
+<li><code>pub fn resolve_member(&amp;self, text: &amp;str) -&gt; Result&lt;Address, TabError&gt;</code><br><span class="muted">Finds a member by full address (hex, with or without <code>address:</code>) or by name, ignoring case.</span></li>
 <li><code>pub fn add_member(&amp;mut self, address: Address, name: &amp;str) -&gt; Result&lt;bool, TabError&gt;</code><br><span class="muted">Adds a member. <code>Ok(false)</code> if they were already in the group (their name is kept).</span></li>
 <li><code>pub fn merge(&amp;mut self, other: &amp;Group) -&gt; Result&lt;usize, TabError&gt;</code><br><span class="muted">Takes in the members another device knows for the same group, and returns how many were new. Rosters only grow, so merging in any order ends with the same members everywhere.</span></li>
 <li><code>pub fn to_invite(&amp;self) -&gt; String</code><br><span class="muted">The invitation code: everything a joiner needs, including the members known so far.</span></li>

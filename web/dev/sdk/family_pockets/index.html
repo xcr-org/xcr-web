@@ -115,7 +115,7 @@
 <article class="ref-item" id="FamilyAsk">
 <h3><code>xcr_sdk::family_pockets::FamilyAsk</code> <span class="chip">struct</span></h3>
 <pre class="sig"><code>pub struct FamilyAsk</code></pre>
-<p>A child's signed request for the parent to pay something larger than the Family Pocket allows. <code>recipient</code> is what the child typed (an @handle, an <code>xcr1_</code> address or a private <code>xcrstealth2_</code> address); the parent's app pays it the way it pays anyone.</p>
+<p>A child's signed request for the parent to pay something larger than the Family Pocket allows. <code>recipient</code> is what the child typed (an @handle, an <code>address:</code> address or a private <code>address/private:</code> address); the parent's app pays it the way it pays anyone.</p>
 <details class="members"><summary>Public fields and methods (13)</summary><ul>
 <li><code>pub session_id: Hash32</code></li>
 <li><code>pub recipient: String</code></li>
@@ -167,7 +167,7 @@
 <article class="ref-item" id="MAX_ASK_RECIPIENT_BYTES">
 <h3><code>xcr_sdk::family_pockets::MAX_ASK_RECIPIENT_BYTES</code> <span class="chip">const</span></h3>
 <pre class="sig"><code>pub const MAX_ASK_RECIPIENT_BYTES: usize</code></pre>
-<p>Longest recipient text in a request: a private <code>xcrstealth2_</code> address fits.</p>
+<p>Longest recipient text in a request: a private <code>address/private:</code> address fits.</p>
 </article>
 </div>
 </main>

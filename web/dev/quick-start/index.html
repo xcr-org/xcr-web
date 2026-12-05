@@ -118,7 +118,7 @@ cargo build --release -p xcr-cli -p xcr-node</code></pre></div>
 <h2 id="check">Check the network</h2>
 <p>Ask a practice-network node how things stand. <code>--testnet</code> picks a node from your wallet's own list of practice-network nodes (saved beside the wallet; the built-in nodes only introduce it to others); <code>--node &lt;ip:port&gt;</code> picks one yourself.</p>
 <div class="code-block"><pre><code>xcr-cli status --testnet</code></pre></div>
-<pre class="output"><code><span class="out">Node              : 203.0.113.7:9501 (xcr1_5ae7f33f781c)
+<pre class="output"><code><span class="out">Node              : 203.0.113.7:9501 (address:5ae7f33f781c)
 Epoch             : 4077
 Circulating Supply: ∀ 407699.688684 XCR
 Total Burned (15%): ∀ 0.311316 XCR
@@ -132,7 +132,7 @@ Peers             : 3 online now, 3 seen in the last 24 h</span></code></pre>
 <div class="code-block"><pre><code>xcr-cli init-wallet --testnet --wallet alice.wallet
 xcr-cli init-wallet --testnet --wallet bob.wallet</code></pre></div>
 <pre class="output"><code><span class="out">Initialized wallet : alice.wallet
-Pocket Address     : xcr1_d844813a2ecc
+Pocket Address     : address:d844813a2ecc
 Balance            : ∀ 20.000000 XCR
 Nonce              : 0
 
@@ -156,15 +156,15 @@ Memo               : First payment</span></code></pre>
 Tx ID             : 442ca03fb7e0d4a1790f43155ec97d66f04b07232e82e8a67f916fd63e5a8cf6
 1-RTT WAN Latency : 243 ms (672B Bulletproof)
 Fee Split         : worker=0.000350 XCR | burned=0.000075 XCR</span></code></pre>
-<p>The payment is final when the command returns, in a fraction of a second. <code>pay</code> also takes an <code>@handle</code> or a private receiving address (<code>xcrstealth2_…</code>) with <code>--amount</code>. To pay a public <code>xcr1_</code> address, use <a href="../cli/#cmd-pay-free"><code>pay-free</code></a>.</p>
+<p>The payment is final when the command returns, in a fraction of a second. <code>pay</code> also takes an <code>@handle</code> or a private receiving address (<code>address/private:…</code>) with <code>--amount</code>. To pay a public <code>address:</code> address, use <a href="../cli/#cmd-pay-free"><code>pay-free</code></a>.</p>
 
 <h2 id="receive">Receive it</h2>
 <p>Private payments wait for the recipient to claim them. A claim is confirmed when the current epoch is sealed, within a minute. Bob claims, then checks his balance. To keep claiming as payments arrive, use <a href="../cli/#cmd-watch"><code>watch</code></a>.</p>
 <div class="code-block"><pre><code>xcr-cli claim-stealth --testnet --wallet bob.wallet
 xcr-cli balance --testnet --wallet bob.wallet</code></pre></div>
 <pre class="output"><code><span class="out">Scanned 1 unspent stealth outputs via 1-byte view tag (1 owned by wallet):
-  [CLAIMED] xcr1_6ed576ad780e -&gt; +∀ 1.499990 XCR (New Pocket Balance: ∀ 21.499990 XCR) | Memo: "FIRST-1: First payment"
-Pocket Address : xcr1_352aae92934f (registered=true)
+  [CLAIMED] address:6ed576ad780e -&gt; +∀ 1.499990 XCR (New Pocket Balance: ∀ 21.499990 XCR) | Memo: "FIRST-1: First payment"
+Pocket Address : address:352aae92934f (registered=true)
 Balance        : ∀ 21.499990 XCR</span></code></pre>
 <p>Claiming costs a very small fee, which is why Bob receives a little under 1.50.</p>
 

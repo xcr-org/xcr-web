@@ -156,7 +156,7 @@ export function classify(raw) {
   const q = String(raw ?? "").trim();
   if (!q) return { kind: "empty", value: "" };
   if (/^@[a-z0-9_.-]{1,64}$/i.test(q)) return { kind: "handle", value: q.toLowerCase() };
-  if (/^xcr1_[0-9a-f]{6,134}$/i.test(q)) return { kind: "address", value: q.toLowerCase() };
+  if (/^address:[0-9a-f]{6,134}$/i.test(q)) return { kind: "address", value: q.toLowerCase() };
   const epoch = /^(?:epoch\s*|#)?([0-9]{1,15})$/i.exec(q);
   if (epoch) return { kind: "epoch", value: Number(epoch[1]) };
   const hex = /^(?:0x)?([0-9a-f]{6,140})$/i.exec(q);

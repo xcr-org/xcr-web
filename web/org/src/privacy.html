@@ -43,7 +43,7 @@
       <div class="see">
         <span class="icon-tile">{{icon:storefront}}</span>
         <h3>Public address</h3>
-        <p class="for">An <code>@handle</code> or <code>xcr1_</code> address. Good for shops, fundraising and anything you want on the record.</p>
+        <p class="for">An <code>@handle</code> or <code>address:</code> address. Good for shops, fundraising and anything you want on the record.</p>
         <dl>
           <div><dt>Who paid</dt><dd><span class="chip shown">{{icon:eye}}Shown</span></dd></div>
           <div><dt>Who was paid</dt><dd><span class="chip shown">{{icon:eye}}Shown</span></dd></div>
@@ -157,7 +157,7 @@
       <summary>Read more: how it works underneath</summary>
       <div class="readmore-body">
         <ul>
-          <li><strong>Private addresses</strong> (<code>xcrstealth2_</code>) combine a classical X25519 key exchange and a post-quantum ML-KEM-768 one into a shared secret that gives each payment its own one-time address.</li>
+          <li><strong>Private addresses</strong> (<code>address/private:</code>) combine a classical X25519 key exchange and a post-quantum ML-KEM-768 one into a shared secret that gives each payment its own one-time address.</li>
           <li><strong>The private balance</strong> is the quantum-safe shielded pool: zero-knowledge STARK proofs show a payment is valid without revealing it. Viewing keys (<code>xcrivk1_</code>, <code>xcrfvk1_</code>) let an auditor read without spending. It hasn't been independently audited yet.</li>
           <li><strong>Proofs that money is clean</strong> (Proof of Innocence) are zero-knowledge STARK proofs that the private notes a payment spends are on a list of clean deposits that others publish, without showing which ones. Only the party receiving the proof checks it; the network stays neutral.</li>
           <li><strong>Receipts</strong> (<code>xcrreceipt1_</code>) are sealed to the shop's private address and never touch a node.</li>
